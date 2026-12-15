@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="生生 · Eve of RSI — Autonomous Self-Growing Skill Cells (ASC 2.0) Light Blueprint Banner">
+  <defs>
+    <pattern id="swiss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="0.9"/>
+    </pattern>
+    <marker id="b-arr-sig" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0.5 1.5 L 9.2 5 L 0.5 8.5 z" fill="#C2410C"/>
+    </marker>
+  </defs>
+
+  <style>
+    .sans { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+  </style>
+
+  <!-- Crisp Swiss drafting board -->
+  <rect x="0" y="0" width="1200" height="320" fill="#FFFFFF"/>
+  <rect x="16" y="16" width="1168" height="288" fill="url(#swiss-grid)" stroke="#0F172A" stroke-width="1.6"/>
+
+  <!-- Structural drafting dividers -->
+  <line x1="792" y1="16" x2="792" y2="304" stroke="#0F172A" stroke-width="1.2"/>
+  <line x1="16" y1="74" x2="792" y2="74" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="16" y1="258" x2="792" y2="258" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Architectural corner brackets (top-left & bottom-right of main title frame) -->
+  <g stroke="#C2410C" stroke-width="2.4" fill="none">
+    <path d="M 10 34 L 10 10 L 34 10"/>
+    <path d="M 1166 10 L 1190 10 L 1190 34"/>
+    <path d="M 10 286 L 10 310 L 34 310"/>
+    <path d="M 1166 310 L 1190 310 L 1190 286"/>
+  </g>
+
+  <!-- Top eyebrow engineering bar -->
+  <rect x="48" y="34" width="212" height="22" fill="#0F172A"/>
+  <text x="154" y="49" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#FFFFFF">SPEC // ASC 2.0 · EVE OF RSI</text>
+  <text x="278" y="49" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#64748B">GIT-NATIVE · OKF 0.3 · ATOMIC RULES</text>
+
+  <!-- Main Title -->
+  <text x="46" y="162" class="sans" font-size="68" font-weight="800" letter-spacing="6" fill="#0F172A">生生</text>
+  <text x="210" y="160" class="serif" font-size="36" font-weight="500" letter-spacing="1.2" fill="#334155">·  Eve of RSI</text>
+
+  <!-- Vermilion accent bar -->
+  <rect x="48" y="180" width="96" height="3.5" fill="#C2410C"/>
+  <rect x="148" y="180" width="28" height="3.5" fill="#1E3A5F"/>
+
+  <!-- Tagline -->
+  <text x="48" y="218" class="sans" font-size="18.5" font-weight="600" fill="#0F172A">生生之谓易 — 站在递归自进化前夜，造出可验证的自生长 Agent 技能细胞</text>
+  <text x="48" y="242" class="mono" font-size="12" fill="#475569">Verifiable, Git-backed Autonomous Self-Growing Skill Cells · Resumable Tasks · Atomic Rule Evolution</text>
+
+  <!-- Bottom metadata strip -->
+  <text x="48" y="285" class="mono" font-size="10.5" font-weight="700" fill="#C2410C">LOOP: RUN → VERIFY → OKF → LIVE</text>
+  <text x="764" y="285" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">NODE.JS 24+ · ZERO CORE DEPS · APACHE-2.0</text>
+
+  <!-- Right Panel: Blueprint Geometric Recursive Cell Schematic -->
+  <g transform="translate(988, 160)">
+    <!-- Crosshair axes -->
+    <line x1="-168" y1="0" x2="168" y2="0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="0" y1="-124" x2="0" y2="124" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+
+    <!-- Outer technical orbit -->
+    <circle cx="0" cy="0" r="102" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 5"/>
+    <!-- Vermilion recursive evolution loop -->
+    <circle cx="0" cy="0" r="74" fill="none" stroke="#C2410C" stroke-width="2"/>
+    <!-- Inner validation square with architectural corners -->
+    <rect x="-32" y="-32" width="64" height="64" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+    <rect x="-14" y="-14" width="28" height="28" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.6"/>
+    <circle cx="0" cy="0" r="5" fill="#C2410C"/>
+
+    <!-- Directional ticks on loop -->
+    <g class="mono" font-size="10" font-weight="700">
+      <!-- Top: RUN -->
+      <rect x="-22" y="-102" width="44" height="18" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.1"/>
+      <text x="0" y="-89.5" text-anchor="middle" fill="#0F172A">RUN</text>
+      <circle cx="0" cy="-74" r="4.5" fill="#0F172A"/>
+
+      <!-- Right: VERIFY -->
+      <rect x="82" y="-9" width="54" height="18" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.1"/>
+      <text x="109" y="3.5" text-anchor="middle" fill="#1E3A5F">VERIFY</text>
+      <circle cx="74" cy="0" r="4.5" fill="#1E3A5F"/>
+
+      <!-- Bottom: OKF -->
+      <rect x="-24" y="84" width="48" height="18" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.2"/>
+      <text x="0" y="96.5" text-anchor="middle" fill="#C2410C">OKF</text>
+      <circle cx="0" cy="74" r="4.5" fill="#C2410C"/>
+
+      <!-- Left: LIVE -->
+      <rect x="-134" y="-9" width="48" height="18" fill="#C2410C"/>
+      <text x="-110" y="3.5" text-anchor="middle" fill="#FFFFFF">LIVE</text>
+      <circle cx="-74" cy="0" r="4.5" fill="#C2410C"/>
+    </g>
+
+    <!-- Corner drawing label -->
+    <text x="172" y="-122" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#64748B">CELL // 01</text>
+    <text x="172" y="130" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#C2410C">refs/asc/live</text>
+  </g>
+</svg>

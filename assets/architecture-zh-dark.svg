@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1160" width="960" height="1160" role="img" aria-label="生生 · Eve of RSI 自生长闭环架构（深色蓝图）">
+  <defs>
+    <pattern id="swiss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#162033" stroke-width="0.9"/>
+    </pattern>
+    <marker id="arr-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0.5 1.5 L 9.2 5 L 0.5 8.5 z" fill="#E2E8F0"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0.5 1.5 L 9.2 5 L 0.5 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr-signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0.5 1.5 L 9.2 5 L 0.5 8.5 z" fill="#F97316"/>
+    </marker>
+  </defs>
+
+  <style>
+    .sans { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+  </style>
+
+  <rect x="0" y="0" width="960" height="1160" fill="#0B1120"/>
+  <rect x="24" y="24" width="912" height="1112" fill="url(#swiss-grid)" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <g stroke="#475569" stroke-width="1.2">
+    <line x1="24" y1="146" x2="936" y2="146"/>
+    <line x1="690" y1="24" x2="690" y2="146"/>
+  </g>
+
+  <g transform="translate(52, 54)">
+    <text x="0" y="0" class="mono" font-size="11" font-weight="700" letter-spacing="1.6" fill="#F97316">FIG. 01 // ASC 2.0 SYSTEM ARCHITECTURE BLUEPRINT</text>
+    <text x="0" y="42" class="sans" font-size="30" font-weight="800" letter-spacing="1.5" fill="#F8FAFC">生生 · 自生长闭环架构</text>
+    <text x="0" y="70" class="sans" font-size="13.5" fill="#94A3B8">独立 Git 技能细胞 · 项目检查点隔离 · 门禁驱动的原子规则演进</text>
+  </g>
+
+  <g transform="translate(710, 50)" class="mono" font-size="10.5" fill="#CBD5E1">
+    <text x="0" y="8" font-weight="700" fill="#F8FAFC">SPEC: ASC 2.0</text>
+    <text x="0" y="28">UNIT: SKILL CELL (GIT)</text>
+    <text x="0" y="48">KNOWLEDGE: OKF 0.3</text>
+    <text x="0" y="68" fill="#F97316" font-weight="700">REF: refs/asc/live</text>
+  </g>
+
+  <!-- TIER 01 -->
+  <g id="tier-1">
+    <rect x="72" y="174" width="756" height="196" fill="#0F172A" stroke="#475569" stroke-width="1.2"/>
+    <rect x="72" y="174" width="246" height="24" fill="#F8FAFC"/>
+    <text x="84" y="190" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#0B1120">01 // 派生与封装 GENESIS &amp; PACK</text>
+
+    <rect x="94" y="216" width="194" height="66" fill="#0B1120" stroke="#475569" stroke-width="1.2"/>
+    <text x="108" y="238" class="mono" font-size="10" font-weight="700" fill="#94A3B8">01.A TEMPLATE</text>
+    <text x="108" y="259" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">母版 · 生生 (ASC 2.0)</text>
+    <text x="108" y="274" class="sans" font-size="11" fill="#94A3B8">规范 · 内核模板 · 验收用例</text>
+
+    <rect x="94" y="300" width="194" height="52" fill="#0F1B2E" stroke="#38BDF8" stroke-width="1.4"/>
+    <rect x="94" y="300" width="5" height="52" fill="#38BDF8"/>
+    <text x="110" y="321" class="sans" font-size="13.5" font-weight="700" fill="#38BDF8">主心跳 heartbeat</text>
+    <text x="110" y="340" class="mono" font-size="10.5" fill="#94A3B8">12h / 24h 巡检门限</text>
+
+    <rect x="342" y="216" width="214" height="136" fill="#0B1120" stroke="#64748B" stroke-width="1.4"/>
+    <text x="356" y="238" class="mono" font-size="10" font-weight="700" fill="#F97316">01.B CREATOR CELL</text>
+    <text x="356" y="261" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">母细胞 skills-creat</text>
+    <line x1="356" y1="272" x2="542" y2="272" stroke="#1E293B" stroke-width="1"/>
+    <text x="356" y="292" class="sans" font-size="12" fill="#CBD5E1">· 显式清单校验输入边界</text>
+    <text x="356" y="311" class="sans" font-size="12" fill="#CBD5E1">· 阻断未声明凭据与 .env</text>
+    <rect x="356" y="322" width="186" height="20" fill="#1E293B"/>
+    <text x="449" y="336" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F8FAFC">asc.mjs pack → git init</text>
+
+    <rect x="610" y="216" width="196" height="136" fill="#0B1120" stroke="#475569" stroke-width="1.2"/>
+    <text x="624" y="238" class="mono" font-size="10" font-weight="700" fill="#94A3B8">01.C INPUT PACKAGE</text>
+    <text x="624" y="261" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">领域包 domain/</text>
+    <line x1="624" y1="272" x2="792" y2="272" stroke="#1E293B" stroke-width="1"/>
+    <text x="624" y="292" class="sans" font-size="12" fill="#CBD5E1">· skill.json 清单</text>
+    <text x="624" y="310" class="sans" font-size="12" fill="#CBD5E1">· adapter.mjs 适配器</text>
+    <text x="624" y="328" class="sans" font-size="12" fill="#CBD5E1">· 验收测试 &amp; 初始 OKF</text>
+    <text x="624" y="344" class="sans" font-size="11.5" fill="#94A3B8">· 锁环境依赖声明</text>
+
+    <path d="M 191 282 L 191 297" fill="none" stroke="#CBD5E1" stroke-width="1.4" marker-end="url(#arr-light)"/>
+    <path d="M 288 249 L 339 249" fill="none" stroke="#CBD5E1" stroke-width="1.4" marker-end="url(#arr-light)"/>
+    <text x="314" y="241" text-anchor="middle" class="mono" font-size="9.5" fill="#94A3B8">create</text>
+    <path d="M 610 284 L 559 284" fill="none" stroke="#CBD5E1" stroke-width="1.4" marker-end="url(#arr-light)"/>
+    <text x="584" y="276" text-anchor="middle" class="mono" font-size="9.5" fill="#94A3B8">input</text>
+  </g>
+
+  <!-- TIER 02 -->
+  <g id="tier-2">
+    <rect x="72" y="432" width="756" height="258" fill="#0F172A" stroke="#475569" stroke-width="1.2"/>
+    <rect x="72" y="432" width="290" height="24" fill="#F8FAFC"/>
+    <text x="84" y="448" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#0B1120">02 // 调度与归属边界 RUNTIME BOUNDARY</text>
+
+    <rect x="94" y="484" width="180" height="178" fill="#0B1120" stroke="#475569" stroke-width="1.2"/>
+    <text x="108" y="506" class="mono" font-size="10" font-weight="700" fill="#94A3B8">02.A HARNESS</text>
+    <text x="108" y="529" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">Agent 宿主</text>
+    <line x1="108" y1="540" x2="260" y2="540" stroke="#1E293B" stroke-width="1"/>
+    <text x="108" y="560" class="sans" font-size="12" fill="#CBD5E1">Codex / WorkBuddy</text>
+    <text x="108" y="579" class="sans" font-size="12" fill="#CBD5E1">Claude Code / Antigravity</text>
+    <text x="108" y="610" class="mono" font-size="10" font-weight="700" fill="#94A3B8">THIN ENTRY</text>
+    <rect x="108" y="618" width="152" height="26" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+    <text x="184" y="635" text-anchor="middle" class="mono" font-size="10" fill="#F8FAFC">SKILL.md → GUIDE.md</text>
+
+    <rect x="320" y="476" width="256" height="194" fill="#0B1120" stroke="#F8FAFC" stroke-width="2.2"/>
+    <g stroke="#F97316" stroke-width="2.6" fill="none">
+      <path d="M 314 488 L 314 470 L 332 470"/>
+      <path d="M 564 470 L 582 470 L 582 488"/>
+      <path d="M 314 658 L 314 676 L 332 676"/>
+      <path d="M 564 676 L 582 676 L 582 658"/>
+    </g>
+    <rect x="336" y="490" width="136" height="20" fill="#F8FAFC"/>
+    <text x="404" y="504" text-anchor="middle" class="mono" font-size="10" font-weight="700" letter-spacing="0.8" fill="#0B1120">02.B SKILL CELL</text>
+    <text x="336" y="534" class="sans" font-size="17" font-weight="800" fill="#F8FAFC">独立技能细胞（Git 仓）</text>
+    <text x="336" y="554" class="sans" font-size="11.5" fill="#94A3B8">脱离母版独立存在 · 任意主机 Git 冷启动</text>
+
+    <rect x="336" y="568" width="108" height="44" fill="#111C30" stroke="#64748B" stroke-width="1"/>
+    <text x="390" y="586" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F8FAFC">domain/</text>
+    <text x="390" y="603" text-anchor="middle" class="sans" font-size="10.5" fill="#94A3B8">代码 · 验收 · 锁环境</text>
+
+    <rect x="452" y="568" width="108" height="44" fill="#2A1508" stroke="#F97316" stroke-width="1.2"/>
+    <text x="506" y="586" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F97316">rules.json</text>
+    <text x="506" y="603" text-anchor="middle" class="mono" font-size="10" fill="#FDBA74">refs/asc/live</text>
+
+    <rect x="336" y="620" width="224" height="34" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+    <text x="448" y="641" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#F8FAFC">asc.mjs · plan / run / resume / pulse</text>
+
+    <rect x="624" y="484" width="184" height="178" fill="#0F1B2E" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="638" y="506" class="mono" font-size="10" font-weight="700" fill="#38BDF8">02.C USER PROJECT</text>
+    <text x="638" y="529" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">业务项目边界</text>
+    <line x1="638" y1="540" x2="794" y2="540" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="638" y="560" class="sans" font-size="12" fill="#CBD5E1">· 原始输入与业务交付</text>
+    <text x="638" y="579" class="sans" font-size="12" fill="#CBD5E1">· 检查点与产物摘要</text>
+    <text x="638" y="598" class="sans" font-size="12" fill="#CBD5E1">· 跨会话 / 跨模型续跑</text>
+    <rect x="638" y="610" width="156" height="38" fill="#0B1120" stroke="#38BDF8" stroke-width="1.1"/>
+    <text x="716" y="626" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#38BDF8">.asc/tasks/&lt;id&gt;/</text>
+    <text x="716" y="641" text-anchor="middle" class="mono" font-size="9.8" fill="#94A3B8">task.json + SHA-256</text>
+
+    <path d="M 274 573 L 311 573" fill="none" stroke="#E2E8F0" stroke-width="1.5" marker-end="url(#arr-light)"/>
+    <text x="293" y="564" text-anchor="middle" class="mono" font-size="9.5" fill="#94A3B8">invoke</text>
+
+    <path d="M 582 556 L 621 556" fill="none" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arr-sky)"/>
+    <text x="601" y="547" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#38BDF8">交付</text>
+
+    <path d="M 624 594 L 585 594" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-light)"/>
+    <text x="604" y="610" text-anchor="middle" class="mono" font-size="9.5" fill="#94A3B8">resume</text>
+  </g>
+
+  <!-- TIER 03 -->
+  <g id="tier-3">
+    <rect x="72" y="760" width="756" height="232" fill="#0F172A" stroke="#F97316" stroke-width="1.6"/>
+    <rect x="72" y="760" width="334" height="24" fill="#F97316"/>
+    <text x="84" y="776" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#0B1120">03 // 递归自进化闭环 EVOLUTION GATE</text>
+
+    <rect x="94" y="806" width="212" height="162" fill="#2A1508" stroke="#F97316" stroke-width="1.5"/>
+    <text x="108" y="828" class="mono" font-size="10.5" font-weight="700" fill="#F97316">03.3 ATOMIC PROMOTION</text>
+    <text x="108" y="852" class="sans" font-size="15.5" font-weight="800" fill="#F8FAFC">Git 原子激活</text>
+    <line x1="108" y1="864" x2="292" y2="864" stroke="#9A3412" stroke-width="1"/>
+    <text x="108" y="886" class="sans" font-size="12" fill="#E2E8F0">· 限定提交 rules.json</text>
+    <text x="108" y="906" class="sans" font-size="12" fill="#E2E8F0">· update-ref refs/asc/live</text>
+    <text x="108" y="926" class="sans" font-size="12" fill="#E2E8F0">· 崩溃可恢复 · 支持单条撤回</text>
+    <rect x="108" y="938" width="184" height="20" fill="#0B1120" stroke="#9A3412" stroke-width="1"/>
+    <text x="200" y="952" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#F97316">ATOMIC GIT REF SWITCH</text>
+
+    <rect x="344" y="806" width="212" height="162" fill="#0B1120" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="358" y="828" class="mono" font-size="10.5" font-weight="700" fill="#E2E8F0">03.2 ACCEPTANCE GATE</text>
+    <text x="358" y="852" class="sans" font-size="15.5" font-weight="800" fill="#F8FAFC">领域组合验收门禁</text>
+    <line x1="358" y1="864" x2="542" y2="864" stroke="#1E293B" stroke-width="1"/>
+    <text x="358" y="886" class="sans" font-size="12" fill="#CBD5E1">· SQLite 写锁串行复核基线</text>
+    <text x="358" y="906" class="sans" font-size="12" fill="#CBD5E1">· 叠加规则重跑全量领域用例</text>
+    <text x="358" y="926" class="sans" font-size="12" font-weight="700" fill="#FB923C">· 未通过则拦截，保持原版</text>
+    <rect x="358" y="938" width="184" height="20" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+    <text x="450" y="952" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#F8FAFC">apply / queue → verify</text>
+
+    <rect x="594" y="806" width="212" height="162" fill="#0B1120" stroke="#64748B" stroke-width="1.3"/>
+    <text x="608" y="828" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8">03.1 OKF KNOWLEDGE</text>
+    <text x="608" y="852" class="sans" font-size="15.5" font-weight="800" fill="#F8FAFC">细胞 OKF 经验库</text>
+    <line x1="608" y1="864" x2="792" y2="864" stroke="#1E293B" stroke-width="1"/>
+    <text x="608" y="886" class="sans" font-size="12" fill="#CBD5E1">· 记录复现条件、方法与证据</text>
+    <text x="608" y="906" class="sans" font-size="12" fill="#CBD5E1">· 提交主题与索引至本仓 Git</text>
+    <text x="608" y="926" class="sans" font-size="12" fill="#CBD5E1">· 提供候选规则的溯源依据</text>
+    <rect x="608" y="938" width="184" height="20" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+    <text x="700" y="952" text-anchor="middle" class="mono" font-size="9.8" font-weight="600" fill="#CBD5E1">domain/okf/*.md</text>
+
+    <path d="M 594 888 L 559 888" fill="none" stroke="#F97316" stroke-width="1.8" marker-end="url(#arr-signal)"/>
+    <text x="576" y="878" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#F97316">提案</text>
+
+    <path d="M 344 888 L 309 888" fill="none" stroke="#F97316" stroke-width="1.8" marker-end="url(#arr-signal)"/>
+    <text x="326" y="878" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#F97316">通过</text>
+  </g>
+
+  <!-- CROSS-TIER CONNECTORS (TOPMOST Z-ORDER) -->
+  <g id="connectors">
+    <path d="M 448 352 L 448 467" fill="none" stroke="#E2E8F0" stroke-width="1.8" marker-end="url(#arr-light)"/>
+    <rect x="380" y="388" width="136" height="22" fill="#0B1120" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="448" y="403" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#F8FAFC">asc.mjs pack</text>
+
+    <path d="M 716 662 L 716 803" fill="none" stroke="#F97316" stroke-width="1.8" marker-end="url(#arr-signal)"/>
+    <rect x="596" y="711" width="240" height="24" fill="#2A1508" stroke="#F97316" stroke-width="1.1"/>
+    <text x="716" y="727" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#FDBA74">验收通过 → 交付前复盘 learn</text>
+
+    <path d="M 94 326 L 46 326 L 46 716 L 392 716 L 392 679" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr-sky)"/>
+    <g transform="translate(46, 524) rotate(-90)">
+      <rect x="-86" y="-11" width="172" height="22" fill="#0F1B2E" stroke="#38BDF8" stroke-width="1.1"/>
+      <text x="0" y="4" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#38BDF8">定时 pulse 自愈入口与锁环境</text>
+    </g>
+
+    <path d="M 200 968 L 200 1040 L 882 1040 L 882 400 L 538 400 L 538 467" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linejoin="miter" marker-end="url(#arr-signal)"/>
+
+    <rect x="330" y="1026" width="390" height="28" fill="#F97316"/>
+    <text x="525" y="1044" text-anchor="middle" class="sans" font-size="12" font-weight="700" letter-spacing="0.5" fill="#0B1120">递归自进化回环 · 新任务生效已验收规则，旧任务锁定历史基线</text>
+
+    <g transform="translate(882, 720) rotate(90)">
+      <rect x="-86" y="-11" width="172" height="22" fill="#0B1120" stroke="#F97316" stroke-width="1.2"/>
+      <text x="0" y="4" text-anchor="middle" class="mono" font-size="10" font-weight="700" letter-spacing="0.8" fill="#F97316">RECURSIVE FEEDBACK</text>
+    </g>
+  </g>
+
+  <g transform="translate(24, 1086)">
+    <line x1="0" y1="0" x2="912" y2="0" stroke="#475569" stroke-width="1.2"/>
+    <rect x="28" y="18" width="14" height="4" fill="#F97316"/>
+    <text x="50" y="24" class="sans" font-size="11.5" font-weight="600" fill="#E2E8F0">递归演化主环（OKF → 门禁 → Git 原子激活）</text>
+
+    <line x1="350" y1="20" x2="376" y2="20" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="384" y="24" class="sans" font-size="11.5" font-weight="600" fill="#38BDF8">项目归属隔离与心跳自愈轨</text>
+
+    <text x="884" y="24" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#94A3B8">生生 · EVE OF RSI | ASC 2.0</text>
+  </g>
+</svg>

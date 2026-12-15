@@ -1,0 +1,6 @@
+{
+  "interpreter": "python",
+  "minimum": [3, 10],
+  "provider": "https://www.python.org/downloads/",
+  "packages": []
+}

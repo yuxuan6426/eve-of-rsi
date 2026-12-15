@@ -1,0 +1,5 @@
+{
+  "name": "python-lines",
+  "description": "在独立 Python 环境里对 UTF-8 文本按原顺序逐行去重。需要保留首次出现顺序时使用。",
+  "files": ["environment.json", "unique.py"]
+}

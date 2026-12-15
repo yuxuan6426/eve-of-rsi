@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1160" width="960" height="1160" role="img" aria-label="ShengSheng · Eve of RSI Self-Growing Architecture (Light Blueprint)">
+  <defs>
+    <pattern id="swiss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="0.9"/>
+    </pattern>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0.5 1.5 L 9.2 5 L 0.5 8.5 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0.5 1.5 L 9.2 5 L 0.5 8.5 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arr-signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0.5 1.5 L 9.2 5 L 0.5 8.5 z" fill="#C2410C"/>
+    </marker>
+  </defs>
+
+  <style>
+    .sans { font-family: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+    .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+  </style>
+
+  <rect x="0" y="0" width="960" height="1160" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="912" height="1112" fill="url(#swiss-grid)" stroke="#0F172A" stroke-width="1.5"/>
+
+  <g stroke="#0F172A" stroke-width="1.2">
+    <line x1="24" y1="146" x2="936" y2="146"/>
+    <line x1="690" y1="24" x2="690" y2="146"/>
+  </g>
+
+  <g transform="translate(52, 54)">
+    <text x="0" y="0" class="mono" font-size="11" font-weight="700" letter-spacing="1.6" fill="#C2410C">FIG. 01 // ASC 2.0 SYSTEM ARCHITECTURE BLUEPRINT</text>
+    <text x="0" y="42" class="sans" font-size="29" font-weight="800" letter-spacing="0.4" fill="#0F172A">ShengSheng · Self-Growing Loop</text>
+    <text x="0" y="70" class="sans" font-size="13" fill="#475569">Independent Git Skill Cells · Project Checkpoint Isolation · Gate-Driven Atomic Evolution</text>
+  </g>
+
+  <g transform="translate(710, 50)" class="mono" font-size="10.5" fill="#334155">
+    <text x="0" y="8" font-weight="700" fill="#0F172A">SPEC: ASC 2.0</text>
+    <text x="0" y="28">UNIT: SKILL CELL (GIT)</text>
+    <text x="0" y="48">KNOWLEDGE: OKF 0.3</text>
+    <text x="0" y="68" fill="#C2410C" font-weight="700">REF: refs/asc/live</text>
+  </g>
+
+  <!-- TIER 01 -->
+  <g id="tier-1">
+    <rect x="72" y="174" width="756" height="196" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+    <rect x="72" y="174" width="246" height="24" fill="#0F172A"/>
+    <text x="84" y="190" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#FFFFFF">01 // GENESIS &amp; PACKAGING</text>
+
+    <rect x="94" y="216" width="194" height="66" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+    <text x="108" y="238" class="mono" font-size="10" font-weight="700" fill="#64748B">01.A TEMPLATE</text>
+    <text x="108" y="258" class="sans" font-size="14" font-weight="700" fill="#0F172A">Template · ASC 2.0</text>
+    <text x="108" y="274" class="sans" font-size="11" fill="#475569">Spec · Kernel · Test Suite</text>
+
+    <rect x="94" y="300" width="194" height="52" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.4"/>
+    <rect x="94" y="300" width="5" height="52" fill="#1E3A5F"/>
+    <text x="110" y="321" class="sans" font-size="13.5" font-weight="700" fill="#1E3A5F">Master Heartbeat</text>
+    <text x="110" y="340" class="mono" font-size="10.2" fill="#475569">12h / 24h pulse policy</text>
+
+    <rect x="342" y="216" width="214" height="136" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
+    <text x="356" y="238" class="mono" font-size="10" font-weight="700" fill="#C2410C">01.B CREATOR CELL</text>
+    <text x="356" y="260" class="sans" font-size="14.5" font-weight="700" fill="#0F172A">Creator (skills-creat)</text>
+    <line x1="356" y1="272" x2="542" y2="272" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="356" y="292" class="sans" font-size="11.8" fill="#334155">· Strict manifest boundary</text>
+    <text x="356" y="310" class="sans" font-size="11.8" fill="#334155">· Excludes secrets &amp; .env</text>
+    <rect x="356" y="322" width="186" height="20" fill="#F1F5F9"/>
+    <text x="449" y="336" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#0F172A">asc.mjs pack → git init</text>
+
+    <rect x="610" y="216" width="196" height="136" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+    <text x="624" y="238" class="mono" font-size="10" font-weight="700" fill="#64748B">01.C INPUT PACKAGE</text>
+    <text x="624" y="260" class="sans" font-size="14.5" font-weight="700" fill="#0F172A">Domain (domain/)</text>
+    <line x1="624" y1="272" x2="792" y2="272" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="624" y="292" class="sans" font-size="11.8" fill="#334155">· skill.json manifest</text>
+    <text x="624" y="310" class="sans" font-size="11.8" fill="#334155">· adapter.mjs steps</text>
+    <text x="624" y="328" class="sans" font-size="11.8" fill="#334155">· Tests &amp; seed OKF</text>
+    <text x="624" y="344" class="sans" font-size="11.2" fill="#64748B">· Locked runtime spec</text>
+
+    <path d="M 191 282 L 191 297" fill="none" stroke="#0F172A" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+    <path d="M 288 249 L 339 249" fill="none" stroke="#0F172A" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+    <text x="314" y="241" text-anchor="middle" class="mono" font-size="9.5" fill="#475569">create</text>
+    <path d="M 610 284 L 559 284" fill="none" stroke="#0F172A" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+    <text x="584" y="276" text-anchor="middle" class="mono" font-size="9.5" fill="#475569">input</text>
+  </g>
+
+  <!-- TIER 02 -->
+  <g id="tier-2">
+    <rect x="72" y="432" width="756" height="258" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+    <rect x="72" y="432" width="290" height="24" fill="#0F172A"/>
+    <text x="84" y="448" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#FFFFFF">02 // RUNTIME &amp; OWNERSHIP BOUNDARY</text>
+
+    <rect x="94" y="484" width="180" height="178" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+    <text x="108" y="506" class="mono" font-size="10" font-weight="700" fill="#64748B">02.A HARNESS</text>
+    <text x="108" y="529" class="sans" font-size="15" font-weight="700" fill="#0F172A">Agent Harness</text>
+    <line x1="108" y1="540" x2="260" y2="540" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="108" y="560" class="sans" font-size="12" fill="#334155">Codex / WorkBuddy</text>
+    <text x="108" y="579" class="sans" font-size="12" fill="#334155">Claude Code / Antigravity</text>
+    <text x="108" y="610" class="mono" font-size="10" font-weight="700" fill="#475569">THIN ENTRY</text>
+    <rect x="108" y="618" width="152" height="26" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="184" y="635" text-anchor="middle" class="mono" font-size="10" fill="#0F172A">SKILL.md → GUIDE.md</text>
+
+    <rect x="320" y="476" width="256" height="194" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+    <g stroke="#C2410C" stroke-width="2.6" fill="none">
+      <path d="M 314 488 L 314 470 L 332 470"/>
+      <path d="M 564 470 L 582 470 L 582 488"/>
+      <path d="M 314 658 L 314 676 L 332 676"/>
+      <path d="M 564 676 L 582 676 L 582 658"/>
+    </g>
+    <rect x="336" y="490" width="136" height="20" fill="#0F172A"/>
+    <text x="404" y="504" text-anchor="middle" class="mono" font-size="10" font-weight="700" letter-spacing="0.8" fill="#FFFFFF">02.B SKILL CELL</text>
+    <text x="336" y="534" class="sans" font-size="16" font-weight="800" fill="#0F172A">Independent Cell (Git)</text>
+    <text x="336" y="554" class="sans" font-size="11.2" fill="#475569">Standalone repo · Cold-boot on any host</text>
+
+    <rect x="336" y="568" width="108" height="44" fill="#F8FAFC" stroke="#0F172A" stroke-width="1"/>
+    <text x="390" y="586" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#0F172A">domain/</text>
+    <text x="390" y="603" text-anchor="middle" class="sans" font-size="10.2" fill="#475569">Code · Tests · Env</text>
+
+    <rect x="452" y="568" width="108" height="44" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.2"/>
+    <text x="506" y="586" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#C2410C">rules.json</text>
+    <text x="506" y="603" text-anchor="middle" class="mono" font-size="10" fill="#9A3412">refs/asc/live</text>
+
+    <rect x="336" y="620" width="224" height="34" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="448" y="641" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" fill="#0F172A">asc.mjs · plan / run / resume / pulse</text>
+
+    <rect x="624" y="484" width="184" height="178" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="638" y="506" class="mono" font-size="10" font-weight="700" fill="#1E3A5F">02.C USER PROJECT</text>
+    <text x="638" y="529" class="sans" font-size="15" font-weight="700" fill="#0F172A">Project Boundary</text>
+    <line x1="638" y1="540" x2="794" y2="540" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="638" y="560" class="sans" font-size="11.6" fill="#334155">· Inputs &amp; deliverables</text>
+    <text x="638" y="579" class="sans" font-size="11.6" fill="#334155">· Checkpoints &amp; hashes</text>
+    <text x="638" y="598" class="sans" font-size="11.6" fill="#334155">· Cross-session resume</text>
+    <rect x="638" y="610" width="156" height="38" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.1"/>
+    <text x="716" y="626" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#1E3A5F">.asc/tasks/&lt;id&gt;/</text>
+    <text x="716" y="641" text-anchor="middle" class="mono" font-size="9.8" fill="#475569">task.json + SHA-256</text>
+
+    <path d="M 274 573 L 311 573" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+    <text x="293" y="564" text-anchor="middle" class="mono" font-size="9.5" fill="#475569">invoke</text>
+
+    <path d="M 582 556 L 621 556" fill="none" stroke="#1E3A5F" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+    <text x="601" y="547" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#1E3A5F">deliver</text>
+
+    <path d="M 624 594 L 585 594" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+    <text x="604" y="610" text-anchor="middle" class="mono" font-size="9.5" fill="#475569">resume</text>
+  </g>
+
+  <!-- TIER 03 -->
+  <g id="tier-3">
+    <rect x="72" y="760" width="756" height="232" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.6"/>
+    <rect x="72" y="760" width="334" height="24" fill="#C2410C"/>
+    <text x="84" y="776" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#FFFFFF">03 // SELF-GROWING EVOLUTION GATE</text>
+
+    <rect x="94" y="806" width="212" height="162" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5"/>
+    <text x="108" y="828" class="mono" font-size="10.5" font-weight="700" fill="#C2410C">03.3 ATOMIC PROMOTION</text>
+    <text x="108" y="852" class="sans" font-size="15" font-weight="800" fill="#0F172A">Atomic Git Live</text>
+    <line x1="108" y1="864" x2="292" y2="864" stroke="#FDBA74" stroke-width="1"/>
+    <text x="108" y="886" class="sans" font-size="11.6" fill="#334155">· Commit rules.json only</text>
+    <text x="108" y="906" class="sans" font-size="11.6" fill="#334155">· update-ref refs/asc/live</text>
+    <text x="108" y="926" class="sans" font-size="11.6" fill="#334155">· Crash-safe &amp; single retract</text>
+    <rect x="108" y="938" width="184" height="20" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+    <text x="200" y="952" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#C2410C">ATOMIC GIT REF SWITCH</text>
+
+    <rect x="344" y="806" width="212" height="162" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="358" y="828" class="mono" font-size="10.5" font-weight="700" fill="#0F172A">03.2 ACCEPTANCE GATE</text>
+    <text x="358" y="852" class="sans" font-size="15" font-weight="800" fill="#0F172A">Domain Test Gate</text>
+    <line x1="358" y1="864" x2="542" y2="864" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="358" y="886" class="sans" font-size="11.6" fill="#334155">· SQLite lock &amp; base check</text>
+    <text x="358" y="906" class="sans" font-size="11.6" fill="#334155">· Full combined test suite</text>
+    <text x="358" y="926" class="sans" font-size="11.6" font-weight="700" fill="#C2410C">· Reject failures; keep live</text>
+    <rect x="358" y="938" width="184" height="20" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="450" y="952" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#0F172A">apply / queue → verify</text>
+
+    <rect x="594" y="806" width="212" height="162" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
+    <text x="608" y="828" class="mono" font-size="10.5" font-weight="700" fill="#64748B">03.1 OKF KNOWLEDGE</text>
+    <text x="608" y="852" class="sans" font-size="15" font-weight="800" fill="#0F172A">Cell OKF Store</text>
+    <line x1="608" y1="864" x2="792" y2="864" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="608" y="886" class="sans" font-size="11.6" fill="#334155">· Conditions, method, proof</text>
+    <text x="608" y="906" class="sans" font-size="11.6" fill="#334155">· Commit topic &amp; index</text>
+    <text x="608" y="926" class="sans" font-size="11.6" fill="#334155">· Provenance for rules</text>
+    <rect x="608" y="938" width="184" height="20" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="700" y="952" text-anchor="middle" class="mono" font-size="9.8" font-weight="600" fill="#334155">domain/okf/*.md</text>
+
+    <path d="M 594 888 L 559 888" fill="none" stroke="#C2410C" stroke-width="1.8" marker-end="url(#arr-signal)"/>
+    <text x="576" y="878" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#C2410C">propose</text>
+
+    <path d="M 344 888 L 309 888" fill="none" stroke="#C2410C" stroke-width="1.8" marker-end="url(#arr-signal)"/>
+    <text x="326" y="878" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#C2410C">pass</text>
+  </g>
+
+  <!-- CROSS-TIER CONNECTORS -->
+  <g id="connectors">
+    <path d="M 448 352 L 448 467" fill="none" stroke="#0F172A" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+    <rect x="380" y="388" width="136" height="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="1"/>
+    <text x="448" y="403" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#0F172A">asc.mjs pack</text>
+
+    <path d="M 716 662 L 716 803" fill="none" stroke="#C2410C" stroke-width="1.8" marker-end="url(#arr-signal)"/>
+    <rect x="590" y="711" width="252" height="24" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.1"/>
+    <text x="716" y="727" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#C2410C">verified → post-task learn</text>
+
+    <path d="M 94 326 L 46 326 L 46 716 L 392 716 L 392 679" fill="none" stroke="#1E3A5F" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr-slate)"/>
+    <g transform="translate(46, 524) rotate(-90)">
+      <rect x="-92" y="-11" width="184" height="22" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.1"/>
+      <text x="0" y="4" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#1E3A5F">periodic pulse self-heal</text>
+    </g>
+
+    <path d="M 200 968 L 200 1040 L 882 1040 L 882 400 L 538 400 L 538 467" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="miter" marker-end="url(#arr-signal)"/>
+
+    <rect x="304" y="1026" width="442" height="28" fill="#C2410C"/>
+    <text x="525" y="1044" text-anchor="middle" class="mono" font-size="11" font-weight="700" letter-spacing="0.4" fill="#FFFFFF">RECURSIVE LOOP · NEW TASKS USE VERIFIED RULES, OLD STAY PINNED</text>
+
+    <g transform="translate(882, 720) rotate(90)">
+      <rect x="-86" y="-11" width="172" height="22" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.2"/>
+      <text x="0" y="4" text-anchor="middle" class="mono" font-size="10" font-weight="700" letter-spacing="0.8" fill="#C2410C">RECURSIVE FEEDBACK</text>
+    </g>
+  </g>
+
+  <g transform="translate(24, 1086)">
+    <line x1="0" y1="0" x2="912" y2="0" stroke="#0F172A" stroke-width="1.2"/>
+    <rect x="28" y="18" width="14" height="4" fill="#C2410C"/>
+    <text x="50" y="24" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Self-Growing Loop (OKF → Gate → Atomic Live)</text>
+
+    <line x1="364" y1="20" x2="390" y2="20" stroke="#1E3A5F" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="398" y="24" class="sans" font-size="11.5" font-weight="600" fill="#1E3A5F">Project Boundary &amp; Pulse Rail</text>
+
+    <text x="884" y="24" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#475569">EVE OF RSI | ASC 2.0</text>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "eve-of-rsi",
+  "version": "2.0.0",
+  "description": "生生 · Eve of RSI — Verifiable, Git-backed self-growing skill cells for AI agents (ASC 2.0).",
+  "license": "Apache-2.0",
+  "homepage": "https://yuxuan6426.github.io/eve-of-rsi/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yuxuan6426/eve-of-rsi.git"
+  },
+  "type": "module",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "create": "node create.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "acceptance": "node --test --test-concurrency=1 test/*.test.mjs",
+    "verify": "node verify.mjs"
+  }
+}
