@@ -387,14 +387,14 @@ const PROMPTS = {
   },
   en: {
     quickstart: {
-      hint: 'TARGET // main · SPEC.md + AGENTS.md + WINDOWS.md',
+      hint: 'TARGET // main · SPEC.en.md + AGENTS.md + WINDOWS.en.md',
       body: `Please set up and walk me through "ShengSheng · Eve of RSI (ASC 2.0)".
 
 [Reference Paths]
-- Repository: ${REPO}
-- Formal Spec: ${REPO}/blob/main/SPEC.md
+- Repository: ${REPO}/blob/main/README.en.md
+- Formal Spec: ${REPO}/blob/main/SPEC.en.md
 - Agent Conventions: ${REPO}/blob/main/AGENTS.md
-- Windows Quickstart: ${REPO}/blob/main/docs/WINDOWS.md
+- Windows Quickstart: ${REPO}/blob/main/docs/WINDOWS.en.md
 
 [Steps]
 1. Verify Node.js 24+, Git, and Git identity; clone and pass npm run verify.
@@ -409,7 +409,7 @@ const PROMPTS = {
       body: `Clone and cold-boot the 6-cell reference production workspace (workspace-showcase) of "ShengSheng · Eve of RSI".
 
 [Reference Paths]
-- Branch Guide: ${REPO}/blob/workspace-showcase/README.md
+- Branch Guide: ${REPO}/blob/workspace-showcase/README.en.md
 - Cold Bootstrap: ${REPO}/blob/workspace-showcase/maintenance/bootstrap-showcase.mjs
 - Fault Recovery Drill: ${REPO}/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
 
@@ -523,6 +523,11 @@ function applyLang() {
   const d = I18N[lang];
   document.querySelectorAll('[data-i18n]').forEach(el => {
     if (d[el.dataset.i18n]) el.innerHTML = d[el.dataset.i18n];
+  });
+  const specLink = document.querySelector('[data-i18n="linkSpec"]');
+  if (specLink) specLink.href = `${REPO}/blob/main/${lang === 'en' ? 'SPEC.en.md' : 'SPEC.md'}`;
+  document.querySelectorAll('[data-i18n="linkShowcase"], [data-i18n="cellsLink"]').forEach(el => {
+    el.href = lang === 'en' ? `${REPO}/blob/workspace-showcase/README.en.md` : `${REPO}/tree/workspace-showcase`;
   });
   document.getElementById('langToggle').textContent = lang === 'zh' ? 'EN' : '中文';
   updateBlueprint();
