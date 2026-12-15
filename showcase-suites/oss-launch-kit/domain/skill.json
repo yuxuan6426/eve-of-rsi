@@ -1,0 +1,18 @@
+{
+  "name": "oss-launch-kit",
+  "description": "End-to-end zero-to-launch open-source release conductor (design alignment, privacy/license/link preflight gates, bilingual docs, private staging review, single-commit public launch, GitHub Pages & Release live checks, and social launch packs) with loose composition of grill-me and blueprint cells.",
+  "files": [
+    "lib/launch-audit.mjs",
+    "preflight.mjs",
+    "verify-live.mjs",
+    "check-social-copy.mjs",
+    "references/six-stage-playbook.md",
+    "references/git-and-github-gates.md",
+    "okf/license-exact-text.md",
+    "okf/private-review-before-public.md",
+    "okf/permanent-root-in-prompts.md",
+    "fixtures/sample-repo/LICENSE",
+    "fixtures/sample-repo/README.md",
+    "fixtures/sample-repo/README.en.md"
+  ]
+}

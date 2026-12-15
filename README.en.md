@@ -9,7 +9,7 @@
 
 ## AI-Native One-Command Cold Boot (Paste into Any Coding Agent)
 
-Paste the prompt below into **Codex / Claude Code / Antigravity / WorkBuddy / Cursor** to clone this reference workspace into a permanent local directory, initialize all 6 standalone Git skill cells, run a full master heartbeat, and drill lock-crash rule recovery:
+Paste the prompt below into **Codex / Claude Code / Antigravity / WorkBuddy / Cursor** to clone this reference workspace into a permanent local directory, initialize all 7 standalone Git skill cells, run a full master heartbeat, and drill lock-crash rule recovery:
 
 ```text
 Clone and cold-boot the "ShengSheng · Eve of RSI" production reference workspace (workspace-showcase), then run a full master heartbeat and rule-recovery drill.
@@ -24,9 +24,9 @@ Clone and cold-boot the "ShengSheng · Eve of RSI" production reference workspac
 1. Verify Node.js 24+, Git, a configured Git identity, Python 3.10+, and Chrome/Edge (used by blueprint-figure-svg and blueprint-pages-kit for 2x headless rendering checks).
 2. NEVER clone a permanent ASC workspace into a temp folder, chat date folder (e.g. Documents/Codex/YYYY-MM-DD/), or outputs/! Confirm or use a fixed permanent root first (Windows: D:\ASC or %USERPROFILE%\ASC; macOS/Linux: ~/ASC), then run:
    git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git <permanent-root>
-3. Inside that permanent root, run `node maintenance/bootstrap-showcase.mjs` (built-in guard blocks ephemeral/outputs paths; pass `--allow-ephemeral` only for disposable sandbox trials) to initialize all 6 standalone Git cells under `suites/`, register `registry.json`, and run `heartbeat.mjs run`.
+3. Inside that permanent root, run `node maintenance/bootstrap-showcase.mjs` (built-in guard blocks ephemeral/outputs paths; pass `--allow-ephemeral` only for disposable sandbox trials) to initialize all 7 standalone Git cells under `suites/`, register `registry.json`, and run `heartbeat.mjs run`.
 4. Run `node maintenance/verify-rule-recovery.mjs "<Your Full Harness>" "<Your Full Model>"` to verify lock-crash recovery and single-rule retraction.
-5. Report the permanent workspace path, all 6 cell commit hashes, heartbeat digest, and drill outcome. Before binding real `~/.agents/skills`, run `check-host` for every skill to prevent duplicate entries.
+5. Report the permanent workspace path, all 7 cell commit hashes, heartbeat digest, and drill outcome. Before binding real `~/.agents/skills`, run `check-host` for every skill to prevent duplicate entries.
 ```
 
 ## What Lives in This Branch?
@@ -49,16 +49,17 @@ A real production ASC root stays spotless—holding no private project files and
 ├── workflows/
 │   ├── project-tasks.md                  # Cross-session project invocation & checkpoint resume conventions
 │   └── workspace-maintenance.md          # Host discovery, runtime boundaries & data ownership policy
-└── showcase-suites/                      # 6 browsable reference skill-cell snapshots
+└── showcase-suites/                      # 7 browsable reference skill-cell snapshots
     ├── skills-creat/                     # Meta-creator cell + multi-root host deduplication (lib/discovery.mjs) + OKF notes
     ├── no-negative-echo/                 # End-to-end OKF → gated rule promotion / crash recovery / single-rule retract + replay.mjs
     ├── agent-letters/                    # Engineering postmortem & reusable GitHub case-bundle author cell
     ├── blueprint-figure-svg/             # Swiss Grid Figure 1 pure-vector SVG authoring, lint gate & 2x Chrome verification cell
     ├── blueprint-pages-kit/              # Zero-CDN Swiss Blueprint A2 GitHub Pages product-site scaffold, lint & 2x capture cell
-    └── grill-me/                         # Cross-harness structured design-interview cell (explore first, 1 question/turn, DAG brief compiler)
+    ├── grill-me/                         # Cross-harness structured design-interview cell (explore first, 1 question/turn, DAG brief compiler)
+    └── oss-launch-kit/                   # 6-stage zero-to-launch open-source release conductor (5 hard preflight gates + live smoke + social copy verifier)
 ```
 
-## Six Curated Reference Cells
+## Seven Curated Reference Cells
 
 | Cell | Role & Highlights | Key Files to Inspect |
 | :--- | :--- | :--- |
@@ -68,6 +69,7 @@ A real production ASC root stays spotless—holding no private project files and
 | **`blueprint-figure-svg`** | **Dogfooded publication-grade blueprint diagrammer**. Designs, lints, and 2× headless-verifies Swiss Grid / research-paper Figure 1 pure-vector SVGs (light/dark, ZH/EN) with routing OKF; generated all banners and architecture diagrams on `main`. | [Style Spec](showcase-suites/blueprint-figure-svg/domain/references/style-spec.md) · [lib/blueprint.mjs](showcase-suites/blueprint-figure-svg/domain/lib/blueprint.mjs) · [OKF: Routing](showcase-suites/blueprint-figure-svg/domain/okf/routing-and-readability.md) |
 | **`blueprint-pages-kit`** | **Dogfooded Swiss Blueprint A2 product-site kit**. Scaffolds, lints, and 2× verifies zero-CDN, bilingual, light/dark static product sites (blocking external CDNs, broken assets & vanity hero counters); built and verified the [live interactive product site](https://yuxuan6426.github.io/eve-of-rsi/?lang=en). | [Story Spec](showcase-suites/blueprint-pages-kit/domain/references/product-story-spec.md) · [A2 Design System](showcase-suites/blueprint-pages-kit/domain/references/a2-design-system.md) · [lib/site-audit.mjs](showcase-suites/blueprint-pages-kit/domain/lib/site-audit.mjs) |
 | **`grill-me`** | **Cross-harness structured design-interview cell**. Enforces "explore codebase first → walk decision tree one question at a time → lead with `(Recommended)` → compile DAG-verified alignment brief", bringing Antigravity-style `/grill-me` natively into Codex (`$grill-me`), Claude Code, and terminal workflows. | [Interview Protocol](showcase-suites/grill-me/domain/references/interview-protocol.md) · [Harness Tool Map](showcase-suites/grill-me/domain/references/harness-tool-map.md) · [lib/decision-tree.mjs](showcase-suites/grill-me/domain/lib/decision-tree.mjs) |
+| **`oss-launch-kit`** | **Flagship 6-stage zero-to-launch release conductor**. Turns this repository's entire open-source launch workflow into 5 deterministic preflight gates (privacy/staging leaks, canonical SPDX `LICENSE`, links & bilingual parity, permanent-root prompt guard, two-stage private-review gate) plus live post-publish & social-copy CLIs, loosely composing `grill-me` and both `blueprint` cells. | [6-Stage Playbook](showcase-suites/oss-launch-kit/domain/references/six-stage-playbook.md) · [lib/launch-audit.mjs](showcase-suites/oss-launch-kit/domain/lib/launch-audit.mjs) · [OKF: SPDX Exactness](showcase-suites/oss-launch-kit/domain/okf/license-exact-text.md) |
 
 ## Manual Cold-Boot Commands
 
@@ -79,7 +81,7 @@ Requires **Node.js 24+**, **Git**, a configured Git identity, **Python 3.10+** (
 git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git ~/ASC
 cd ~/ASC
 
-# 1. Initialize all 6 standalone Git cells under suites/, register registry.json & run master heartbeat
+# 1. Initialize all 7 standalone Git cells under suites/, register registry.json & run master heartbeat
 # (Pass --allow-ephemeral ONLY for disposable sandbox trials, and never bind real host folders)
 node maintenance/bootstrap-showcase.mjs
 
@@ -172,6 +174,25 @@ Before writing any code, run the grill-me cell protocol from this workspace to a
 1. Explore the codebase and configs first—never ask questions you can answer by reading files.
 2. Walk down the design decision tree strictly one question per turn with 2-4 clear options and `(Recommended)` first.
 3. Once all blocking branches are resolved, summarize the locked plan (or compile a verified brief via `suites/grill-me/domain/compile-brief.mjs --strict`) before starting execution.
+```
+
+</details>
+
+<details>
+<summary><strong>AI-Native Prompt: Launch my project open-source from zero with oss-launch-kit</strong></summary>
+
+```text
+Use the oss-launch-kit cell in this workspace to walk my local project through the 6-stage zero-to-launch open-source release pipeline.
+
+[Reference Paths]
+- Cell Guide: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/showcase-suites/oss-launch-kit/domain/guide.md
+- 6-Stage Playbook: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/showcase-suites/oss-launch-kit/domain/references/six-stage-playbook.md
+- Git/GitHub Gates: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/showcase-suites/oss-launch-kit/domain/references/git-and-github-gates.md
+
+[Requirements]
+1. Start with grill-me alignment to lock project brand, SPDX license, active modules (core/bilingual/visuals/pages/social), and staging repo name.
+2. Run `suites/oss-launch-kit/domain/preflight.mjs --stage private --strict` and push to a private staging repo for review first—NEVER create or push a public repo until I explicitly approve.
+3. After approval, switch links to public, run `preflight.mjs --stage public --approved --strict`, squash branches to single initial commits, publish, and verify via `verify-live.mjs`.
 ```
 
 </details>

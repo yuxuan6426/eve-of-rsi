@@ -9,7 +9,7 @@
 
 ## AI-Native 一键冷启动（复制给任意 Coding Agent）
 
-把下面的 Prompt 直接贴给 **Codex / Claude Code / Antigravity / WorkBuddy / Cursor**，即可自动拉取本分支、初始化 6 颗独立 Git 技能细胞、跑通全量主心跳与规则故障恢复演练：
+把下面的 Prompt 直接贴给 **Codex / Claude Code / Antigravity / WorkBuddy / Cursor**，即可自动拉取本分支、初始化 7 颗独立 Git 技能细胞、跑通全量主心跳与规则故障恢复演练：
 
 ```text
 请为我克隆并冷启动「生生 · Eve of RSI」的生产参考工作区（workspace-showcase），并完成全量主心跳与规则故障恢复演练。
@@ -24,9 +24,9 @@
 1. 核对本机具备 Node.js 24+、Git、有效 Git 提交身份、Python 3.10+ 与本机 Chrome/Edge（供 blueprint-figure-svg 与 blueprint-pages-kit 2× 无头渲染验收）。
 2. **严禁克隆在临时目录、对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！**先确认或采用固定永久根目录（Windows 推荐 D:\ASC 或 %USERPROFILE%\ASC，macOS/Linux 推荐 ~/ASC），再执行：
    git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git <固定永久路径>
-3. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（脚本内置临时/outputs 目录守卫；仅一次性沙箱演练可显式加 --allow-ephemeral），将 showcase-suites/ 初始化为 suites/ 下的六颗独立 Git 细胞，自动登记 registry.json 并完成首轮 heartbeat.mjs run。
+3. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（脚本内置临时/outputs 目录守卫；仅一次性沙箱演练可显式加 --allow-ephemeral），将 showcase-suites/ 初始化为 suites/ 下的七颗独立 Git 细胞，自动登记 registry.json 并完成首轮 heartbeat.mjs run。
 4. 运行 node maintenance/verify-rule-recovery.mjs "<当前 Harness 全称>" "<当前模型全称>" 验证锁冲突中断恢复与单条规则撤回。
-5. 汇报固定工作区绝对路径、六颗细胞的提交哈希、主心跳回执与演练结果；若需绑定正式 ~/.agents/skills，请先逐项执行 check-host 避免重名覆盖。
+5. 汇报固定工作区绝对路径、七颗细胞的提交哈希、主心跳回执与演练结果；若需绑定正式 ~/.agents/skills，请先逐项执行 check-host 避免重名覆盖。
 ```
 
 ## 这个分支展示什么？
@@ -49,16 +49,17 @@
 ├── workflows/
 │   ├── project-tasks.md                  # 跨会话项目调用与检查点接续约定
 │   └── workspace-maintenance.md          # 宿主发现、运行环境与数据边界维护规范
-└── showcase-suites/                      # 6 颗可直接在线浏览源码的精选示范细胞快照
+└── showcase-suites/                      # 7 颗可直接在线浏览源码的精选示范细胞快照
     ├── skills-creat/                     # 元封装细胞 + 跨宿主多发现根去重 (lib/discovery.mjs) + OKF 经验
     ├── no-negative-echo/                 # OKF 经验 → 规则原子激活 / 故障恢复 / 单条撤回完整闭环 + replay.mjs
     ├── agent-letters/                    # Agent Letters 工程复盘与可复用 GitHub 案例包制作细胞
     ├── blueprint-figure-svg/             # 瑞士网格论文 Figure 1 纯矢量蓝图 SVG 制作、Lint 与 Chrome 2× 实拍验收细胞
     ├── blueprint-pages-kit/              # 瑞士蓝图 A2 零依赖 GitHub Pages 产品页脚手架、Lint 门禁与 2× 实拍验收细胞
-    └── grill-me/                         # 跨宿主结构化深度对齐访谈细胞（先查代码库、逐支单题追问、DAG 校验与决策简报编译）
+    ├── grill-me/                         # 跨宿主结构化深度对齐访谈细胞（先查代码库、逐支单题追问、DAG 校验与决策简报编译）
+    └── oss-launch-kit/                   # 从零到开源首发 6 阶段总控细胞（5 道发布前硬门禁 + 线上验活 + 社媒字数校验 + 松耦合协同）
 ```
 
-## 六颗精选示范细胞
+## 七颗精选示范细胞
 
 | 细胞 | 角色与亮点 | 可直接阅读的精华文件 |
 | :--- | :--- | :--- |
@@ -68,6 +69,7 @@
 | **`blueprint-figure-svg`** | **自举诞生的出版级蓝图制图细胞**。设计并审计瑞士网格 / 顶会论文 Figure 1 风格纯矢量 SVG（浅/深双主题、中英对等），内置纯矢量/零阴影 Lint 门禁、Chrome/Edge 无头 2× 渲染验收与避障路由 OKF；`main` 分支的头图与架构图即由本细胞自举产出。 | [视觉规范](showcase-suites/blueprint-figure-svg/domain/references/style-spec.md) · [lib/blueprint.mjs](showcase-suites/blueprint-figure-svg/domain/lib/blueprint.mjs) · [OKF: 连线避障](showcase-suites/blueprint-figure-svg/domain/okf/routing-and-readability.md) |
 | **`blueprint-pages-kit`** | **自举诞生的 A2 蓝图产品页细胞**。脚手架生成、Lint 审计并 2× 无头验收零外部 CDN、浅深双色、中英双语且聚焦真实用户价值的静态产品页（内置外部 CDN 拦截、断链拦截与虚荣指标守卫）；本项目 [在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/)（[`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages)）即由本细胞验收交付。 | [产品叙事规范](showcase-suites/blueprint-pages-kit/domain/references/product-story-spec.md) · [A2 视觉系统](showcase-suites/blueprint-pages-kit/domain/references/a2-design-system.md) · [lib/site-audit.mjs](showcase-suites/blueprint-pages-kit/domain/lib/site-audit.mjs) |
 | **`grill-me`** | **跨宿主深度对齐访谈细胞**。把“先查代码库 → 沿设计依赖树一次只问 1 题 → 首项给 `(Recommended)` 推荐”封装成通用细胞，自带 Codex / Antigravity / Claude Code / 终端适配表、DAG 依赖拓扑校验器与决策简报编译器，让 Codex 等宿主也能直接用 `$grill-me` 零偏差对齐复杂设计。 | [访谈协议](showcase-suites/grill-me/domain/references/interview-protocol.md) · [跨宿主适配表](showcase-suites/grill-me/domain/references/harness-tool-map.md) · [lib/decision-tree.mjs](showcase-suites/grill-me/domain/lib/decision-tree.mjs) |
+| **`oss-launch-kit`** | **从零到开源首发 6 阶段旗舰总控细胞**。把本项目从零打磨开源的全流程沉淀为 5 道确定性门禁（本地路径/私有链接泄露拦截、SPDX 官方 License 原文精确核验、Markdown 断链与双语互链、永久根目录与虚荣指标守卫、先私后公人工 Review 闸门）+ 线上验活与社媒字数校验 CLI，松耦合接力 `grill-me` 与 `blueprint` 双细胞。 | [六阶段手册](showcase-suites/oss-launch-kit/domain/references/six-stage-playbook.md) · [lib/launch-audit.mjs](showcase-suites/oss-launch-kit/domain/lib/launch-audit.mjs) · [OKF: SPDX 原文](showcase-suites/oss-launch-kit/domain/okf/license-exact-text.md) |
 
 ## 手动冷启动命令
 
@@ -78,7 +80,7 @@
 git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git ~/ASC
 cd ~/ASC
 
-# 1. 初始化 6 个独立 Git 套件到 suites/、登记 registry.json 并执行全量主心跳
+# 1. 初始化 7 个独立 Git 套件到 suites/、登记 registry.json 并执行全量主心跳
 # （如仅在临时目录做一次性沙箱试验，请显式追加 --allow-ephemeral 且勿绑定正式宿主）
 node maintenance/bootstrap-showcase.mjs
 
@@ -172,6 +174,25 @@ node maintenance/verify-rule-recovery.mjs "Your Harness" "Your Full Model Name"
 1. 任何能通过读当前代码库/配置查明的事实先自己查，禁止反问我。
 2. 沿设计依赖树从上游到下游逐支追问，每回合严格只问 1 个问题，提供 2–4 个互斥选项并把 (Recommended) 放在第 1 项。
 3. 全部关键分叉对齐且无阻塞未决项后，整理精炼的已锁定方案摘要（复杂任务用 suites/grill-me/domain/compile-brief.mjs --strict 校验落盘），经我确认后再开工。
+```
+
+</details>
+
+<details>
+<summary><strong>AI-Native Prompt：用 oss-launch-kit 把我的本地项目从零打包开源发布</strong></summary>
+
+```text
+请使用本工作区的 oss-launch-kit 细胞，带我把当前项目按 6 阶段流水线从零整理、私有预审并正式开源发布。
+
+【参考路径】
+- 细胞指南：https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/showcase-suites/oss-launch-kit/domain/guide.md
+- 六阶段手册：https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/showcase-suites/oss-launch-kit/domain/references/six-stage-playbook.md
+- Git/GitHub 门禁：https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/showcase-suites/oss-launch-kit/domain/references/git-and-github-gates.md
+
+【要求】
+1. 先按 grill-me 逐题与我对齐品牌名、开源协议、启用模块（代码/双语/蓝图/Pages/社媒）与私有预审边界。
+2. 净化后运行 suites/oss-launch-kit/domain/preflight.mjs --stage private --strict，先推私有暂存仓供我审阅；未经我明确批准禁止创建或推送公开仓库。
+3. 获批切链公开后，运行 preflight.mjs --stage public --approved --strict 与 verify-live.mjs 验证公开可见、SPDX License 徽章与 Pages HTTP 200。
 ```
 
 </details>
