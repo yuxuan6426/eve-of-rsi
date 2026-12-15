@@ -127,20 +127,21 @@ Simple prompts rarely expose why protocol-level isolation matters; complex, heav
 
 ## Reference Workspace & Ecosystem
 
-The orphan branch **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md)** mirrors a real sanitized workspace root (upgraded master heartbeat, Windows scheduled-task setup, multi-root host deduplication, and crash-recovery drill) with six browsable cells:
+The orphan branch **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md)** mirrors a real sanitized workspace root (upgraded master heartbeat, Windows scheduled-task setup, multi-root host deduplication, and crash-recovery drill) with seven browsable cells:
 
 - **`skills-creat`**: Creator cell upgraded with multi-root discovery deduplication (`lib/discovery.mjs`) so shared host folders never load duplicate skills;
 - **`no-negative-echo`** (upstream: [`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)): Reference cell for OKF → gated rule promotion → crash recovery → single-rule withdrawal;
 - **`agent-letters`** (upstream: [`yuxuan6426/agent-letters`](https://github.com/yuxuan6426/agent-letters) · journal: [letters.yuxuan.wiki](https://letters.yuxuan.wiki)): Turns solved local engineering lessons into public articles and reusable GitHub case bundles;
 - **`blueprint-figure-svg`**: Dogfooded Swiss Grid Figure 1 pure-vector SVG cell (with vector lint gates, 2× headless Chrome rendering, and routing OKF notes);
 - **`blueprint-pages-kit`**: Dogfooded Swiss Blueprint A2 GitHub Pages product-site cell (zero-CDN / broken-asset / vanity-metric lint gates and 2× headless browser verification—used to build and verify this repository's [live interactive product site](https://yuxuan6426.github.io/eve-of-rsi/) on the [`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages) branch);
-- **`grill-me`**: Cross-harness structured design-interview cell (explore codebase first → walk the decision tree one question at a time → lead with `(Recommended)` → compile a DAG-validated alignment brief) bringing Antigravity-style `/grill-me` cleanly into Codex (`$grill-me`), Claude Code, and terminal workflows.
+- **`grill-me`**: Cross-harness structured design-interview cell (explore codebase first → walk the decision tree one question at a time → lead with `(Recommended)` → compile a DAG-validated alignment brief) bringing Antigravity-style `/grill-me` cleanly into Codex (`$grill-me`), Claude Code, and terminal workflows;
+- **`oss-launch-kit`**: Flagship 6-stage zero-to-launch open-source release conductor (5 hard preflight gates covering privacy/staging leaks, canonical SPDX `LICENSE`, links & bilingual parity, permanent-root prompts, and private-review gate, plus live post-publish & social-copy CLIs—loosely composing `grill-me` and both `blueprint` cells).
 
 <details>
-<summary><strong>AI-Native Prompt: Cold-boot the 6-cell reference workspace in one command</strong></summary>
+<summary><strong>AI-Native Prompt: Cold-boot the 7-cell reference workspace in one command</strong></summary>
 
 ```text
-Clone and bootstrap the "ShengSheng · Eve of RSI" 6-cell reference workspace (`workspace-showcase`) to see heartbeat self-check and crash-safe rule recovery in action.
+Clone and bootstrap the "ShengSheng · Eve of RSI" 7-cell reference workspace (`workspace-showcase`) to see heartbeat self-check and crash-safe rule recovery in action.
 
 [Reference Paths]
 - Branch Guide: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md
@@ -150,7 +151,7 @@ Clone and bootstrap the "ShengSheng · Eve of RSI" 6-cell reference workspace (`
 [Steps]
 1. NEVER clone a permanent ASC workspace into a temp directory, chat date folder (e.g. `Documents/Codex/YYYY-MM-DD/`), or `outputs/`! Confirm a permanent root first (Windows: `D:\ASC` or `%USERPROFILE%\ASC`; macOS/Linux: `~/ASC`), then run:
    `git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git <permanent-root>`
-2. Execute `node maintenance/bootstrap-showcase.mjs` inside that permanent root (the script guards against ephemeral/outputs paths; pass `--allow-ephemeral` only for disposable CI/sandbox trials) to initialize all six independent Git cells under `suites/` and run the master heartbeat.
+2. Execute `node maintenance/bootstrap-showcase.mjs` inside that permanent root (the script guards against ephemeral/outputs paths; pass `--allow-ephemeral` only for disposable CI/sandbox trials) to initialize all seven independent Git cells under `suites/` and run the master heartbeat.
 3. Run `node maintenance/verify-rule-recovery.mjs "<Your Full Harness>" "<Your Full Model>"` to watch lock-crash recovery and single-rule withdrawal succeed.
 ```
 

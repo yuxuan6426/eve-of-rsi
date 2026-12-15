@@ -127,20 +127,21 @@
 
 ## 生产参考工作区与生态联动
 
-独立分支 **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase)** 1:1 复刻脱敏后的真实工作区根目录（升级版主心跳、Windows 定时巡检注册、跨宿主同名入口去重、规则故障恢复演练），内置六颗开箱可浏览源码的示范细胞：
+独立分支 **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase)** 1:1 复刻脱敏后的真实工作区根目录（升级版主心跳、Windows 定时巡检注册、跨宿主同名入口去重、规则故障恢复演练），内置七颗开箱可浏览源码的示范细胞：
 
 - **`skills-creat`**：造细胞的母细胞，自带跨宿主多发现根去重 `lib/discovery.mjs`，避免同一技能在 `~/.agents/skills` 与 `~/.codex/skills` 重复加载；
 - **`no-negative-echo`**（上游开源仓：[`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)）：完整演示 OKF 经验 → 规则原子启用 → 锁冲突自愈 → 单条撤回的演进标杆；
 - **`agent-letters`**（上游开源仓：[`yuxuan6426/agent-letters`](https://github.com/yuxuan6426/agent-letters) · 在线期刊：[letters.yuxuan.wiki](https://letters.yuxuan.wiki)）：把日常攻克的工程难题与 Agent 协作心得外溢为公开文章与可复用 GitHub 案例包；
 - **`blueprint-figure-svg`**：本项目现场自举诞生的瑞士网格论文 Figure 1 纯矢量蓝图细胞（内置纯矢量 Lint 门禁、Chrome/Edge 2× 实拍渲染与路由避障 OKF）；
 - **`blueprint-pages-kit`**：本项目现场自举诞生的瑞士蓝图 A2 零依赖 GitHub Pages 产品页细胞（内置零外部 CDN / 断链 / 虚荣指标守卫与 2× 无头截图验收，直接构建并验收了本项目的 [在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/) / [`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages) 分支）；
-- **`grill-me`**：跨宿主结构化深度对齐访谈细胞（先查代码库 → 沿设计依赖树一次只问 1 题 → 首项给 `(Recommended)` 推荐 → 内置 Codex / Antigravity / Claude Code / 终端适配表与 DAG 决策简报编译器），让 Codex 也能直接用 `$grill-me` 无偏移对齐复杂方案。
+- **`grill-me`**：跨宿主结构化深度对齐访谈细胞（先查代码库 → 沿设计依赖树一次只问 1 题 → 首项给 `(Recommended)` 推荐 → 内置 Codex / Antigravity / Claude Code / 终端适配表与 DAG 决策简报编译器），让 Codex 也能直接用 `$grill-me` 无偏移对齐复杂方案；
+- **`oss-launch-kit`**：从零到开源首发 6 阶段旗舰总控细胞（内置 5 道发布前硬门禁、官方 SPDX `LICENSE` 原文校验、先私后公 Review 闸门、发布后线上验活与社媒字数校验 CLI，松耦合接力 `grill-me` 与两颗 `blueprint` 细胞）。
 
 <details>
-<summary><strong>AI-Native Prompt：一键冷启动 6 细胞生产参考工作区并体验心跳自检</strong></summary>
+<summary><strong>AI-Native Prompt：一键冷启动 7 细胞生产参考工作区并体验心跳自检</strong></summary>
 
 ```text
-请为我克隆并冷启动「生生 · Eve of RSI」的生产参考工作区分支（workspace-showcase），体验六颗独立细胞的主心跳巡检与规则故障自愈。
+请为我克隆并冷启动「生生 · Eve of RSI」的生产参考工作区分支（workspace-showcase），体验七颗独立细胞的主心跳巡检与规则故障自愈。
 
 【参考路径】
 - 分支主页与说明：https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.md
@@ -150,7 +151,7 @@
 【执行步骤】
 1. 严禁把正式工作区克隆在临时目录、当前对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！先确认固定永久根目录（Windows 推荐 D:\ASC 或 %USERPROFILE%\ASC，macOS/Linux 推荐 ~/ASC），再执行：
    git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git <固定永久路径>
-2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（脚本内置临时/outputs 目录路径守卫，确保工作区落在正式路径；一次性沙箱演练可显式加 --allow-ephemeral），将 showcase-suites/ 初始化为 suites/ 下的六颗独立 Git 细胞并执行全量主心跳。
+2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（脚本内置临时/outputs 目录路径守卫，确保工作区落在正式路径；一次性沙箱演练可显式加 --allow-ephemeral），将 showcase-suites/ 初始化为 suites/ 下的七颗独立 Git 细胞并执行全量主心跳。
 3. 运行 node maintenance/verify-rule-recovery.mjs "<当前 Harness 全称>" "<当前模型全称>" 体验锁冲突自动恢复与单条规则撤回。
 ```
 
