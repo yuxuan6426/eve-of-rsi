@@ -1,13 +1,63 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, realpathSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { command, ensure, git, label, parse, read, repo, safe } from '../io.mjs';
+import { command, ensure, git, label, parse, read, repo, safe, within } from '../io.mjs';
 
 const root = realpathSync(join(import.meta.dirname, '..'));
-const options = parse(process.argv.slice(2));
-const force = Boolean(options.force);
+const rawArgs = process.argv.slice(2);
+const flagNames = new Set(['--force', '--allow-ephemeral']);
+const flags = new Set();
+const kvArgs = [];
+for (let i = 0; i < rawArgs.length; i++) {
+  if (flagNames.has(rawArgs[i])) {
+    flags.add(rawArgs[i]);
+    if (rawArgs[i + 1] && /^(?:true|1|yes)$/i.test(rawArgs[i + 1])) i++;
+  } else {
+    kvArgs.push(rawArgs[i]);
+  }
+}
+const options = parse(kvArgs);
+const force = flags.has('--force');
+const allowEphemeral = flags.has('--allow-ephemeral');
 const harness = String(options.harness || process.env.ASC_HARNESS || 'Local Showcase').trim();
 const model = String(options.model || process.env.ASC_MODEL || 'Reference Bootstrap').trim();
 const snapshotsDir = safe(root, 'showcase-suites');
+
+function detectEphemeralReason(targetPath) {
+  let sysTmp = '';
+  try { sysTmp = realpathSync(tmpdir()); } catch { sysTmp = tmpdir(); }
+  if (sysTmp && within(sysTmp, targetPath)) {
+    return `inside system temp directory (${sysTmp})`;
+  }
+  const segments = targetPath.split(/[\\/]+/).filter(Boolean);
+  for (const seg of segments) {
+    if (/^(?:temp|tmp|outputs|output|downloads|desktop|scratch|cache)$/i.test(seg)) {
+      return `contains ephemeral/delivery directory segment "${seg}"`;
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(seg)) {
+      return `contains date-stamped chat session folder "${seg}"`;
+    }
+  }
+  if (/[\\/]Documents[\\/](?:Codex|Claude|Antigravity|Cursor)(?:[\\/]|$)/i.test(targetPath)) {
+    return 'inside an agent chat-session Documents folder';
+  }
+  return null;
+}
+
+const ephemeralReason = detectEphemeralReason(root);
+if (ephemeralReason && !allowEphemeral) {
+  throw new Error([
+    'Refusing to bootstrap a permanent ASC workspace inside an ephemeral/session path:',
+    `  Current path : ${root}`,
+    `  Reason       : ${ephemeralReason}`,
+    '',
+    'Please clone workspace-showcase into a fixed permanent root first:',
+    '  Windows     : D:\\ASC  (or %USERPROFILE%\\ASC)',
+    '  macOS/Linux : ~/ASC',
+    '',
+    'Only for disposable sandbox/CI trials (never bind real ~/.agents/skills), pass --allow-ephemeral.'
+  ].join('\n'));
+}
 
 repo(root);
 ensure(existsSync(snapshotsDir), 'Missing showcase-suites directory');

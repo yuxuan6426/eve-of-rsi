@@ -20,10 +20,11 @@
 
 【执行步骤】
 1. 核对本机具备 Node.js 24+、Git、有效 Git 提交身份、Python 3.10+ 与本机 Chrome/Edge（供 blueprint-figure-svg 与 blueprint-pages-kit 2× 无头渲染验收）。
-2. 执行 git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git eve-of-rsi-workspace。
-3. 进入工作区运行 node maintenance/bootstrap-showcase.mjs，将 showcase-suites/ 初始化为 suites/ 下的五颗独立 Git 细胞，自动登记 registry.json 并完成首轮 heartbeat.mjs run。
+2. **严禁克隆在临时目录、对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！**先确认或采用固定永久根目录（Windows 推荐 D:\ASC 或 %USERPROFILE%\ASC，macOS/Linux 推荐 ~/ASC），再执行：
+   git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git <固定永久路径>
+3. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（脚本内置临时/outputs 目录守卫；仅一次性沙箱演练可显式加 --allow-ephemeral），将 showcase-suites/ 初始化为 suites/ 下的五颗独立 Git 细胞，自动登记 registry.json 并完成首轮 heartbeat.mjs run。
 4. 运行 node maintenance/verify-rule-recovery.mjs "<当前 Harness 全称>" "<当前模型全称>" 验证锁冲突中断恢复与单条规则撤回。
-5. 汇报五颗细胞的提交哈希、主心跳回执与演练结果。
+5. 汇报固定工作区绝对路径、五颗细胞的提交哈希、主心跳回执与演练结果；若需绑定正式 ~/.agents/skills，请先逐项执行 check-host 避免重名覆盖。
 ```
 
 ## 这个分支展示什么？
@@ -69,10 +70,12 @@
 需要 **Node.js 24+**、**Git**、已配置的 Git 提交身份、**Python 3.10+**（供 `no-negative-echo` 运行）与 **Chrome / Edge**（供 `blueprint-figure-svg` 与 `blueprint-pages-kit` 无头 2× 渲染验收，可通过 `ASC_BROWSER` 覆盖路径）。
 
 ```bash
-git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git eve-of-rsi-workspace
-cd eve-of-rsi-workspace
+# 请选择固定永久目录（Windows 推荐 D:/ASC 或 ~/ASC，macOS/Linux 推荐 ~/ASC；严禁放在 temp / outputs / 对话日期目录）
+git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git ~/ASC
+cd ~/ASC
 
 # 1. 初始化 5 个独立 Git 套件到 suites/、登记 registry.json 并执行全量主心跳
+# （如仅在临时目录做一次性沙箱试验，请显式追加 --allow-ephemeral 且勿绑定正式宿主）
 node maintenance/bootstrap-showcase.mjs
 
 # 2. 查看主心跳登记与最近体检状态
