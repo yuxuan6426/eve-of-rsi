@@ -1,5 +1,7 @@
 # 生生 · Eve of RSI — ASC 2.0 正式规范
 
+> **简体中文** · [English](SPEC.en.md)
+
 **生生 · Eve of RSI** 以 **ASC 2.0（Autonomous Self-Growing Skill Cell，自主自生长技能细胞）** 作为核心能力单元，定义能独立部署、接受项目调用、积累经验并在验证门禁下自我演化的技能套件。本文规定可观察行为。目录、进程与文件格式给出本仓库的参考实现。
 
 ## 1. 归属与调用

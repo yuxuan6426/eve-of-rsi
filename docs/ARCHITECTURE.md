@@ -1,5 +1,7 @@
 # 架构与数据流 · 生生（ASC 2.0）
 
+> **简体中文** · [English](ARCHITECTURE.en.md)
+
 ## 系统图
 
 <p align="center">

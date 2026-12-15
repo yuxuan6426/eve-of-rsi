@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://yuxuan6426.github.io/eve-of-rsi/">Interactive Product Site</a> · <a href="SPEC.md">ASC 2.0 Spec (ZH)</a> · <a href="https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase">Reference Workspace (workspace-showcase)</a>
+  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://yuxuan6426.github.io/eve-of-rsi/?lang=en">Interactive Product Site</a> · <a href="SPEC.en.md">ASC 2.0 Spec</a> · <a href="https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md">Reference Workspace (workspace-showcase)</a>
 </p>
 
 <p align="center">
@@ -48,9 +48,9 @@ Please set up and walk me through "ShengSheng · Eve of RSI (ASC 2.0)" in an iso
 
 [Reference Paths]
 - Repository: https://github.com/yuxuan6426/eve-of-rsi
-- Formal Spec: https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.md
+- Formal Spec: https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.en.md
 - Agent Conventions: https://github.com/yuxuan6426/eve-of-rsi/blob/main/AGENTS.md
-- Windows Quickstart: https://github.com/yuxuan6426/eve-of-rsi/blob/main/docs/WINDOWS.md
+- Windows Quickstart: https://github.com/yuxuan6426/eve-of-rsi/blob/main/docs/WINDOWS.en.md
 
 [Steps]
 1. Verify Node.js 24+, Git, and Git author config; clone the repo and run `npm run verify`.
@@ -89,7 +89,7 @@ Help me package a complex workflow from my current workspace into a portable, th
 - Domain Authoring Contract: https://github.com/yuxuan6426/eve-of-rsi/blob/main/creator/AUTHORING.md
 - Zero-Dep Text Example: https://github.com/yuxuan6426/eve-of-rsi/tree/main/examples/text-report
 - Python Locked-Env Example: https://github.com/yuxuan6426/eve-of-rsi/tree/main/examples/python-lines
-- Architecture & Data Flow: https://github.com/yuxuan6426/eve-of-rsi/blob/main/docs/ARCHITECTURE.md
+- Architecture & Data Flow: https://github.com/yuxuan6426/eve-of-rsi/blob/main/docs/ARCHITECTURE.en.md
 
 [Requirements]
 1. Define the explicit domain/ manifest (`skill.json`, `adapter.mjs`, `guide.md`, `okf/index.md`), keeping runtime/temp workspaces inside the cell and user files in projects.
@@ -108,7 +108,7 @@ Inside a disposable clone of my deployed ASC 2.0 cell, walk through one full loo
 [Reference Paths]
 - Runtime & Learning Contract: https://github.com/yuxuan6426/eve-of-rsi/blob/main/cell/ASC-RUN.md
 - Maintenance & Learn Walkthrough: https://github.com/yuxuan6426/eve-of-rsi/blob/main/docs/MAINTENANCE.md
-- Formal Rule Spec: https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.md
+- Formal Rule Spec: https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.en.md
 
 [Requirements]
 1. Keep my production cell untouched by working strictly in a temporary clone.
@@ -127,7 +127,7 @@ Simple prompts rarely expose why protocol-level isolation matters; complex, heav
 
 ## Reference Workspace & Ecosystem
 
-The orphan branch **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase)** mirrors a real sanitized workspace root (upgraded master heartbeat, Windows scheduled-task setup, multi-root host deduplication, and crash-recovery drill) with six browsable cells:
+The orphan branch **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md)** mirrors a real sanitized workspace root (upgraded master heartbeat, Windows scheduled-task setup, multi-root host deduplication, and crash-recovery drill) with six browsable cells:
 
 - **`skills-creat`**: Creator cell upgraded with multi-root discovery deduplication (`lib/discovery.mjs`) so shared host folders never load duplicate skills;
 - **`no-negative-echo`** (upstream: [`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)): Reference cell for OKF → gated rule promotion → crash recovery → single-rule withdrawal;
@@ -143,7 +143,7 @@ The orphan branch **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-
 Clone and bootstrap the "ShengSheng · Eve of RSI" 6-cell reference workspace (`workspace-showcase`) to see heartbeat self-check and crash-safe rule recovery in action.
 
 [Reference Paths]
-- Branch Guide: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.md
+- Branch Guide: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md
 - One-Command Bootstrap: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/maintenance/bootstrap-showcase.mjs
 - Crash-Recovery Drill: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
 
@@ -158,7 +158,7 @@ Clone and bootstrap the "ShengSheng · Eve of RSI" 6-cell reference workspace (`
 
 ## 3-Minute Manual Quickstart (Node.js 24+ & Git, Zero Core External Deps)
 
-On Windows PowerShell 7, see [docs/WINDOWS.md](docs/WINDOWS.md). In Bash / Git Bash:
+On Windows PowerShell 7, see [docs/WINDOWS.en.md](docs/WINDOWS.en.md). In Bash / Git Bash:
 
 ```bash
 git clone https://github.com/yuxuan6426/eve-of-rsi.git eve-of-rsi
@@ -198,10 +198,10 @@ You will see the tiny `SKILL.md` stub (1 instruction line, 7 lines total with fr
 
 | Document | Scope |
 | :--- | :--- |
-| [SPEC.md](SPEC.md) | Formal ASC 2.0 specification: ownership, thin entries, checkpoints, OKF & rule transactions |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture blueprint, data flow, and maintenance contracts |
+| [SPEC.en.md](SPEC.en.md) ([ZH](SPEC.md)) | Formal ASC 2.0 specification: ownership, thin entries, checkpoints, OKF & rule transactions |
+| [docs/ARCHITECTURE.en.md](docs/ARCHITECTURE.en.md) ([ZH](docs/ARCHITECTURE.md)) | Architecture blueprint, data flow, and maintenance contracts |
 | [creator/AUTHORING.md](creator/AUTHORING.md) | Authoring portable domain packages and rule proposals |
-| [docs/WINDOWS.md](docs/WINDOWS.md) | Windows PowerShell 7 quickstart and WorkBuddy / Codex binding |
+| [docs/WINDOWS.en.md](docs/WINDOWS.en.md) ([ZH](docs/WINDOWS.md)) | Windows PowerShell 7 quickstart and Codex / Antigravity / WorkBuddy binding |
 | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | Compatibility scope and production practice summaries |
 | [docs/VERIFICATION.md](docs/VERIFICATION.md) | Automated verification matrix and replay log |
 | [docs/MAINTENANCE.md](docs/MAINTENANCE.md) | Change ownership, verification checklist, and `learn` walkthrough |
@@ -214,7 +214,7 @@ Read the specification and maintenance conventions of "ShengSheng · Eve of RSI"
 
 [Required Reading]
 - Agent Conventions: https://github.com/yuxuan6426/eve-of-rsi/blob/main/AGENTS.md
-- Formal Spec: https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.md
+- Formal Spec: https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.en.md
 - Change Ownership: https://github.com/yuxuan6426/eve-of-rsi/blob/main/docs/MAINTENANCE.md
 
 [Constraints]
