@@ -1,5 +1,7 @@
 # 生生 · Eve of RSI — 生产参考工作区 (`workspace-showcase`)
 
+> **简体中文** · [English](README.en.md) · [核心母版 (`main`)](https://github.com/yuxuan6426/eve-of-rsi/tree/main) · [在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/)
+
 > 本分支为独立 orphan 分支，1:1 展示基于 **「生生 · Eve of RSI」（ASC 2.0）** 搭建的脱敏生产级工作区根目录。
 > 寻找核心规范、通用细胞母版与自动化验收，请切换回 **[`main` 分支](https://github.com/yuxuan6426/eve-of-rsi/tree/main)**；体验零依赖交互产品页，请访问 **[在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/)**（源码见 [`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages)）。
 
