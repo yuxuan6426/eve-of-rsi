@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Blueprint A2 Starter Architecture">
+  <defs>
+    <pattern id="grid24" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C2410C"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="420" fill="#FFFFFF"/>
+  <rect width="1200" height="420" fill="url(#grid24)"/>
+
+  <rect x="24" y="24" width="1152" height="372" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="48" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#C2410C">SWISS ENGINEERING BLUEPRINT // A2 STARTER PLACEHOLDER</text>
+  <text x="48" y="88" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Three-Layer Self-Growing Product Loop</text>
+
+  <g>
+    <rect x="48" y="132" width="320" height="196" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6"/>
+    <path d="M48 148 V132 H64 M352 132 H368 V148 M48 312 V328 H64 M352 328 H368 V312" fill="none" stroke="#C2410C" stroke-width="2.5"/>
+    <text x="72" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#C2410C">01 // THIN ENTRY</text>
+    <text x="72" y="202" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Host Discovery Pointer</text>
+    <text x="72" y="234" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">3-line SKILL.md bound once</text>
+    <text x="72" y="258" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">Shared across Codex &amp; Antigravity</text>
+    <text x="72" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1E3A5F">ZERO CONTEXT BLOAT</text>
+  </g>
+
+  <g>
+    <rect x="440" y="132" width="320" height="196" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.8"/>
+    <text x="464" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#C2410C">02 // ISOLATED CELL</text>
+    <text x="464" y="202" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Deterministic Runtime</text>
+    <text x="464" y="234" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">Lint · 2x Headless Capture</text>
+    <text x="464" y="258" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">Checkpoints inside cell directory</text>
+    <text x="464" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#C2410C">REVERSIBLE RULES + OKF</text>
+  </g>
+
+  <g>
+    <rect x="832" y="132" width="320" height="196" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.6"/>
+    <text x="856" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1E3A5F">03 // STATIC DELIVERY</text>
+    <text x="856" y="202" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Zero-CDN Product Page</text>
+    <text x="856" y="234" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">Light/Dark · Bilingual ZH/EN</text>
+    <text x="856" y="258" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">Verified before gh-pages push</text>
+    <text x="856" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1E3A5F">PULSE + SELF-HEAL READY</text>
+  </g>
+
+  <line x1="368" y1="230" x2="436" y2="230" stroke="#0F172A" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="760" y1="230" x2="828" y2="230" stroke="#0F172A" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 992 328 V 364 H 600 V 332" fill="none" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow-accent)"/>
+  <text x="796" y="356" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#C2410C">AUDIT FEEDBACK &amp; RULE UPDATE</text>
+</svg>

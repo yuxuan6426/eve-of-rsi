@@ -1,0 +1,25 @@
+{
+  "name": "no-negative-echo",
+  "description": "Keep agent answers, collaboration, public drafts and engineering changes focused on the accepted result. Use for direct answers, corrections, progress reports, artifact writing, commits, PRs and root-cause repairs.",
+  "files": [
+    "okf/paths.md",
+    "baseline.json",
+    "original/delivery.json",
+    "original/LICENSE",
+    "original/SKILL.md",
+    "original/agents/openai.yaml",
+    "original/assets/decision-boundary.png",
+    "original/assets/icon-400.png",
+    "original/assets/icon.png",
+    "original/references/en/collaboration.md",
+    "original/references/en/engineering.md",
+    "original/references/en/expression.md",
+    "original/references/en/public-copy.md",
+    "original/references/high-assurance-finalization.md",
+    "original/references/zh-CN/collaboration.md",
+    "original/references/zh-CN/engineering.md",
+    "original/references/zh-CN/expression.md",
+    "original/references/zh-CN/public-copy.md",
+    "original/scripts/check_surface.py"
+  ]
+}

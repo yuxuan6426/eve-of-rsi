@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blueprint A2 Product Page Starter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title" data-i18n="brand.title">工程蓝图产品页</span>
+        <span class="brand-tag">A2 BLUEPRINT</span>
+      </div>
+      <nav class="nav-actions" aria-label="Controls">
+        <a class="nav-link" href="#value" data-i18n="nav.value">核心价值</a>
+        <a class="nav-link" href="#architecture" data-i18n="nav.arch">运行机制</a>
+        <a class="nav-link" href="#prompt" data-i18n="nav.prompt">AI 接入</a>
+        <button id="lang-toggle" class="ctrl-btn" type="button">EN</button>
+        <button id="theme-toggle" class="ctrl-btn" type="button">DARK</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="value">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">REGISTERED IN ANY HARNESS</p>
+          <h1 data-i18n="hero.title">让能力像独立细胞一样运行、隔离并持续进化</h1>
+          <p class="lead" data-i18n="hero.lead">
+            不靠冗长说明书祈祷模型不跑偏，也不向用户展示无关的内部测试计数。直接讲清用户为什么需要它、用上之后立刻省去什么麻烦。
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#prompt" data-i18n="hero.ctaPrimary">复制 AI 接入指令</a>
+            <a class="btn btn-ghost" href="#architecture" data-i18n="hero.ctaSecondary">查看运行架构</a>
+          </div>
+        </div>
+
+        <aside class="blueprint-card cornered" aria-label="Key Value">
+          <div class="card-meta">SPEC // USER VALUE</div>
+          <ul class="value-list">
+            <li>
+              <strong data-i18n="v1.t">跨宿主一致执行</strong>
+              <span data-i18n="v1.d">同一套脚本、规则与门禁，换工具也不走样。</span>
+            </li>
+            <li>
+              <strong data-i18n="v2.t">极简入口按需读取</strong>
+              <span data-i18n="v2.d">常驻描述保持克制，重细节全部留在独立域内。</span>
+            </li>
+            <li>
+              <strong data-i18n="v3.t">零依赖离线秒开</strong>
+              <span data-i18n="v3.d">不拉外部字体或 CDN，克隆即可在任意环境打开。</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">SYSTEM DIAGRAM // PURE VECTOR</span>
+          <h2 data-i18n="arch.title">纯矢量架构蓝图与交互链路</h2>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" type="button" data-tab="execute" data-i18n="tab.execute">01 隔离执行</button>
+          <button class="tab" type="button" data-tab="grow" data-i18n="tab.grow">02 规则沉淀</button>
+          <button class="tab" type="button" data-tab="heal" data-i18n="tab.heal">03 巡检自愈</button>
+        </div>
+
+        <div class="tab-panel" id="tab-desc" data-i18n="panel.execute">
+          所有代码、缓存与检查点隔离在细胞独立目录中，绝不污染用户业务工作区。
+        </div>
+
+        <figure class="diagram-frame">
+          <img
+            id="starter-diagram"
+            src="assets/placeholder-blueprint.svg"
+            alt="Swiss Engineering Blueprint Architecture Diagram"
+            width="1200"
+            height="420"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="prompt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">AI-NATIVE PROMPT BAY</span>
+          <h2 data-i18n="prompt.title">一句话交给你的 AI Agent 启动</h2>
+        </div>
+        <div class="prompt-box">
+          <pre id="prompt-text" data-i18n="prompt.body">请阅读本项目 README 与设计规范，帮我在本地初始化并验收一个零外部依赖、支持浅深双色与中英双语的 A2 蓝图静态产品页。</pre>
+          <button id="copy-prompt" class="btn btn-primary" type="button" data-i18n="prompt.copy">复制指令</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.note">Zero-CDN · Pure Vector · Swiss Engineering Blueprint A2</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

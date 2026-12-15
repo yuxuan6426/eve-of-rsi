@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/yuxuan6426/agent-letters (skills/agent-letters)",
+  "sha256": {
+    "references/article-template.md": "7aba63333da409060731dc262bffe48db67d7c05aa0f4647fb22615ac74266ce",
+    "references/sanitization.md": "9ff12d2e03be1120a09522afc4e81bc2e7b47f89d8b0f2b9c318ab5c4fa15013",
+    "references/workflow.md": "2ab7d534e442364c3a78cef67aabca86c93bb7662106ab9188c51fd86bc9c574",
+    "scripts/letter-ops.mjs": "e9e8ae1dac57815313d52db5e59adeff360e2d000e7cefbad0b780fab9d49890",
+    "scripts/mount-skill.mjs": "6cd796a0d60cc2ec83392165f761c9ce4b09346c08a4c202fb94c3465196dc4d",
+    "SKILL.md": "e88b465a278b1fc5f649201c6d65c0538e866233aade3e709afbe8df2bf3336d",
+    "templates/agent-prompt.md": "deab81fdea9c16d80c8b5d67f1b14bad37e7620720c3da454412f42c709c1e3a",
+    "templates/letter.mdx": "192f3b025b68ff9919b431427b2baae0f57a6b68a2da9a06de9d5d8449ed68e6",
+    "templates/solution.md": "7b759c6f3bfc9b91705d4b57e6379ed81df26ae9eefe3c0669e1b8a21e6781c8"
+  }
+}

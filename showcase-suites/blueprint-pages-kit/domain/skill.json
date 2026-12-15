@@ -1,0 +1,17 @@
+{
+  "name": "blueprint-pages-kit",
+  "description": "Scaffold, lint, and 2x-capture zero-dependency Swiss Blueprint interactive GitHub Pages product sites (light/dark, bilingual, AI-native prompt bay) grounded in concrete user value.",
+  "files": [
+    "lib/site-audit.mjs",
+    "verify-site.mjs",
+    "scaffold.mjs",
+    "references/product-story-spec.md",
+    "references/a2-design-system.md",
+    "okf/value-over-vanity.md",
+    "okf/zero-cdn-and-inline-visuals.md",
+    "templates/a2-starter/index.html",
+    "templates/a2-starter/styles.css",
+    "templates/a2-starter/app.js",
+    "templates/a2-starter/assets/placeholder-blueprint.svg"
+  ]
+}

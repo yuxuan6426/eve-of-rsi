@@ -1,0 +1,6 @@
+{
+  "commands": {
+    "letter": "scripts/letter-ops.mjs"
+  },
+  "test": "letters"
+}

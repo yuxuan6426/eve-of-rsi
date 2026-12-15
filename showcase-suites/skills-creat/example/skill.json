@@ -1,0 +1,5 @@
+{
+  "name": "text-report",
+  "description": "统计 UTF-8 文本的非空行数和字符数，生成可核对的 JSON 报告。需要文本计数或格式检查时使用。",
+  "files": ["okf/prefix.md"]
+}

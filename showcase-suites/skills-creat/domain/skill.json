@@ -1,0 +1,5 @@
+{
+  "name": "skills-creat",
+  "description": "从领域工具、用法与验收用例构建独立的 ASC Git 套件。创建或重新封装技能时使用。",
+  "files": ["AUTHORING.md", "okf/host-discovery.md"]
+}

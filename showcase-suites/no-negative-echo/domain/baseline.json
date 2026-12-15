@@ -1,0 +1,22 @@
+{
+  "version": "2.1.1",
+  "checksums": {
+    "delivery.json": "62efd9edb69d4ccfa3425cb332f65ff2b78b7cba3ff6ce4c0cc182d3c22ad4ca",
+    "LICENSE": "49f90d79b088ae3836e6c97dc805143015762acc0e6975f75d18c2316dabc221",
+    "SKILL.md": "12017302d68b345471668aaa1cc885a53132db2cc875cca9291ee251bcfba4a6",
+    "agents/openai.yaml": "a337c5887cddd05371b434b643d34a6743a704ddeec3e550252fb89ae9e272d6",
+    "assets/decision-boundary.png": "3c80021dc245b4a3fe02a18434fc200fae0db3810c8fd451acc25bfb2e831d7a",
+    "assets/icon-400.png": "9ba3b39b106a1f6b6a376a4ccf91373e8f80923d87ca244892c35c7f95a1a121",
+    "assets/icon.png": "052b7bf0101ab53cbfe2a909155d36df7554acbfbefeefbe94f00e5cf2e74b74",
+    "references/en/collaboration.md": "fe347f8bf5a60f5af03d29f0d487b8014c5f90cf43f14f03f89614b296545ec8",
+    "references/en/engineering.md": "419a6f814dfd2c5fc68269e532d42296ee8a73e2afe6e4f8af7831ae26debd24",
+    "references/en/expression.md": "2b5f843b15c4d9ae54a73f4181ba16e5cb221e839e9943316972096244b06991",
+    "references/en/public-copy.md": "7e26d58d6a0f3068472c7fe63c380e2f339a4b2b7b90414eda204daad9e909a0",
+    "references/high-assurance-finalization.md": "63e0e888249a008937abb06162623f4f5434b99733e673445e86cd7bbcb48d1a",
+    "references/zh-CN/collaboration.md": "ce4829cb69fade780cf5ecf309d1d9407f93ccb697faa686e59517fbc33971fe",
+    "references/zh-CN/engineering.md": "901526cf2335be29d55a90a55fb8c6abc3a2c6a46efd4cb849890b7abf9f4211",
+    "references/zh-CN/expression.md": "f5aa6431c38096f0b4bfbbe68972805d9e435cd5c42347c95dd549b417445f10",
+    "references/zh-CN/public-copy.md": "5cb05b7e7fa1319c593bf8e9d6d54bb9c946546c5706dc115d88533f38105439",
+    "scripts/check_surface.py": "d63a03fb1052706e1e5d1b23d413251dff5690e0c3e837c069826de6fe06661b"
+  }
+}

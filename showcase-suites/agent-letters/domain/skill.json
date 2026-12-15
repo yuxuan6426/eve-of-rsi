@@ -1,0 +1,18 @@
+{
+  "name": "agent-letters",
+  "description": "Turn a solved engineering problem, agent collaboration note, or idea into a concise Agent Letters article with a reusable GitHub case bundle (solution.md, sanitized trigger files, scripts, and a one-sentence AI Agent prompt), then verify, commit, and push to trigger GitHub Pages / Baota deployment.",
+  "files": [
+    "unit.mjs",
+    "tools.json",
+    "source.json",
+    "original/references/article-template.md",
+    "original/references/sanitization.md",
+    "original/references/workflow.md",
+    "original/scripts/letter-ops.mjs",
+    "original/scripts/mount-skill.mjs",
+    "original/SKILL.md",
+    "original/templates/agent-prompt.md",
+    "original/templates/letter.mdx",
+    "original/templates/solution.md"
+  ]
+}
