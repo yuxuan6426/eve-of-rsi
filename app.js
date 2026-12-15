@@ -1,0 +1,561 @@
+const REPO = 'https://github.com/yuxuan6426/eve-of-rsi';
+
+const I18N = {
+  zh: {
+    brandCn: '生生',
+    navDiff: '30 天命运',
+    navAnatomy: '工作逻辑',
+    navBlueprint: '系统蓝图',
+    navPractice: '复杂任务实践',
+    navAi: 'AI-Native 接入',
+    eyebrowMeta: '一次封装 · 全宿主零偏移 · 永远 3 行入口',
+    heroTitleMain: '生生',
+    heroThesis: '简单任务根本不需要 Skill；真正需要 Skill 的，都是最怕理解偏移的复杂长链路。',
+    heroLead: '你在 Codex 里跑通并封好的复杂技能，换到 Antigravity 或 Claude Code 一调用就容易理解跑偏；技能装多了，<code>SKILL.md</code> 越写越长把上下文塞爆。生生（ASC 2.0）把复杂能力封装成独立运转、永远 3 行薄入口、会安全成长且自带心跳自愈的 Git 技能细胞——让你少踩重复坑，把秩序与平静还给人。',
+    heroCtaCopy: '一键复制 AI-Native 接入 Prompt',
+    heroCtaExplore: '体验 4 大工作逻辑 ↓',
+    linkShowcase: '5 细胞生产参考工作区 ↗',
+    linkSpec: 'ASC 2.0 正式规范 ↗',
+    thinOldTag: '传统裸写 Skill',
+    thinOldText: '几千字塞进系统提示词 · 换宿主靠猜意图 · 装十个就开始降智',
+    thinNewTag: '生生 ASC 2.0 薄入口',
+    thinNewText: '注册入口永远极简 · 命中才按需读指南与经验 · 全宿主走同一确定性协议',
+    diffTitle: '第一天都能跑，真正拉开差距的是第三十天',
+    diffSub: '切换时间节点，看看传统 Skill 和生生细胞在真实高频使用后的截然不同走向。',
+    diffOldLabel: '传统裸写 SKILL',
+    diffNewLabel: '生生 · ASC 2.0 技能细胞',
+    anatTitle: '四大核心工作逻辑 · 互动解剖台',
+    anatSub: '点开下面 4 个真实场景，直观搞懂“为什么这样设计”以及“用了之后到底省了多少心”。',
+    tab1: '跨宿主零偏移 & 按需加载',
+    tab2: '套件内跑工作区，业务留项目',
+    tab3: '能力安全成长 & 单条撤回',
+    tab4: '亲手“搞破坏”看心跳自愈',
+    p1Head: '你在 Codex 跑通的复杂链路，切到 Antigravity 为什么绝不跑偏？',
+    p1Body: '普通 Skill 把一切塞进冗长自然语言，换个宿主、换个模型就会产生理解偏差。ASC 2.0 把宿主职责压缩到“发现 3 行入口 → 按统一协议读取指南并调用确定性 CLI”。试着切换不同宿主与状态：',
+    modeIdle: '平时空闲（常驻上下文）',
+    modeActive: '命中任务（按需逐层展开）',
+    p2Head: '为什么必须在“套件内工作区”跑环境，而把业务留在用户项目？',
+    p2Body: '把技能依赖、缓存与脚本全塞进项目仓库，很快就会依赖冲突、Git 满屏垃圾甚至误传私密文件。生生画清两块互不侵犯的领地：',
+    bProjTitle: '业务项目只保留与你有关的文件',
+    bProjNote: '不掺杂任何 Conda 环境、node_modules 或技能脚本；随时换终端或换另一款 AI 接着跑。',
+    bCellTitle: '细胞内部独自消化所有重依赖与临时杂物',
+    bCellNote: '装 30 个不同 Python 版本的技能也零冲突；换新电脑只需克隆细胞 Git 仓，私有隐私绝不进技能包。',
+    w1t: '项目零污染', w1d: '删改业务目录绝不伤技能',
+    w2t: '依赖不打架', w2d: '每颗细胞独享锁定运行时',
+    w3t: '隐私零外泄', w3d: '显式清单自动阻断 .env',
+    w4t: '迁机秒复现', w4d: '脱离母版也能从 Git 冷启动',
+    p3Head: '能力怎么越用越强，同时绝不把昨天好好的流程改坏？',
+    p3Body: '生生把“记笔记（经验）”和“改行为（规则）”明确拆成两级安全门禁——点击下方三个阶段体会可逆成长的掌控感：',
+    g0Tab: '① 验收后记一笔 OKF',
+    g1Tab: '② 升级规则先闯测试门禁',
+    g2Tab: '③ 不满意随时单条撤回',
+    p4Head: '亲手试着“搞破坏”，看心跳与自修复怎么帮你兜底',
+    p4Body: '长期跑几十个技能最怕当环境保姆。点下面任意一个“故障按钮”，看看单个细胞的 <code>pulse</code>、主心跳 <code>heartbeat</code> 与检查点如何静默救场，且故障严格隔离不连累其他技能：',
+    fHost: '模拟：宿主升级把 SKILL.md 入口弄丢',
+    fEnv: '模拟：误删细胞虚拟环境或换了旧 Node',
+    fCrash: '模拟：复杂任务跑一半断电强退',
+    bpTitle: '一张图纸看全整套协作闭环',
+    bpSub: '这张纯矢量瑞士蓝图随你右上角的中英文与明暗开关实时切换——它本身就是我们刚封装的独立细胞 <code>blueprint-figure-svg</code> 自举画出、注册进 Codex 与 Antigravity 共享 3 行薄入口后的首个成果。',
+    bpCapLeft: 'FIG. 01 · 纯矢量瑞士蓝图，零外部图床、明暗与双语自适应',
+    bpCapRight: '查看 blueprint-figure-svg 细胞源码 ↗',
+    pracTitle: '为什么复杂真实任务天生需要生生？',
+    pracSub: '越是步骤多、依赖重、容错低的真实产线，越能感受到协议化隔离与可逆成长带来的踏实感。',
+    p1CardTitle: '剪映视频自动剪辑',
+    p1CardDesc: '多轨语音、字幕、原创器乐 BGM、原生剪映专业版草稿读写、独立 Conda/Python 锁环境与时间线协议校验（<code>draft doctor</code> / <code>draft validate</code>）。装进独立细胞后，重型多模态产线不再因为换宿主或环境变动而崩盘。',
+    p1CardExtra: '全链路教学视频实践：teaching-experiment-video ↗',
+    p2CardTitle: 'targeted-resume · 会跟着你长的职业经历库',
+    p2CardDesc: '私有履历与联系方式严格锁在本地数据边界，日常新成果跨会话通过 <code>growth</code> 持续入账并随时可撤回；按真实招聘 JD 硬判据输出纯黑白 A4 单页 PDF 与离线 HTML，由 <code>audit:copy</code> 与 <code>inspect:pdf</code> 守住底线。',
+    p2CardExtra: '私有数据零外泄 · 规则与工具持续演进',
+    cellsTitle: '参考工作区分支 <code>workspace-showcase</code> · 5 颗可一键冷启动的示范细胞',
+    cellsLink: '浏览分支源码 ↗',
+    cell1: '造细胞的母细胞，内置跨宿主多发现根同名去重检查，避免重复加载冲突。',
+    cell2: '完整演示 OKF 经验 → 规则过门禁启用 → 锁冲突自愈 → 单条撤回的标杆细胞。',
+    cell3: '联动 <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a>，把单机沉淀的工程解法外溢为公开文章与可复用案例包。',
+    cell4: '现场自举诞生的纯矢量瑞士蓝图细胞，Codex 与 Antigravity 共享 3 行入口，画出了本页全部图纸。',
+    cell5: '现场自举诞生的产品页蓝图细胞，以零 CDN、双语与 A2 视觉门禁构筑并验收了你眼前的这个页面。',
+    aiTitle: '人看懂为什么好用，干活直接交给 Agent',
+    aiSub: '选好场景，复制带精确 GitHub 路径链接的 AI-Native Prompt，贴给 Codex / Antigravity / Claude Code / WorkBuddy 即可上手。',
+    ptab1: '01 · 3 分钟沙箱体验薄入口与断点续跑',
+    ptab2: '02 · 一键冷启动 5 细胞生产参考工作区',
+    ptab3: '03 · 把你现有的复杂流程封成第一颗细胞',
+    btnCopy: '复制 Prompt',
+    btnCopied: '已复制 ✓'
+  },
+  en: {
+    brandCn: 'ShengSheng',
+    navDiff: 'Day 1 → 30',
+    navAnatomy: 'How It Works',
+    navBlueprint: 'Blueprint',
+    navPractice: 'Complex Cases',
+    navAi: 'AI-Native',
+    eyebrowMeta: 'Pack Once · Zero Drift Across Harnesses · Always 3 Lines',
+    heroTitleMain: 'ShengSheng',
+    heroThesis: 'Simple tasks never needed skills. Complex workflows do—and complex workflows cannot survive semantic drift.',
+    heroLead: 'A complex workflow packaged inside Codex often drifts the moment you invoke it from Antigravity or Claude Code; meanwhile, bloated <code>SKILL.md</code> files eat your context window before work even starts. ASC 2.0 turns complex capabilities into standalone, 3-line-entry, self-growing, self-healing Git skill cells.',
+    heroCtaCopy: 'Copy AI-Native Onboarding Prompt',
+    heroCtaExplore: 'Explore 4 Core Mechanics ↓',
+    linkShowcase: '5-Cell Production Reference Workspace ↗',
+    linkSpec: 'ASC 2.0 Formal Spec ↗',
+    thinOldTag: 'Raw Prose Skill',
+    thinOldText: 'Thousands of words permanently in context · Every harness guesses differently',
+    thinNewTag: 'ASC 2.0 Thin Entry',
+    thinNewText: 'Always 3 lines registered · Loads depth strictly on demand · Same deterministic protocol everywhere',
+    diffTitle: 'Any Skill Works on Day 1. Day 30 Separates Toys from Systems.',
+    diffSub: 'Switch across time to compare how raw prompt skills decay versus how ASC cells compound.',
+    diffOldLabel: 'RAW PROMPT SKILL',
+    diffNewLabel: 'SHENGSHENG · ASC 2.0 CELL',
+    anatTitle: 'Four Operating Mechanics · Interactive Anatomy',
+    anatSub: 'Inspect each design decision hands-on to see exactly what headaches it eliminates.',
+    tab1: 'Zero-Drift & On-Demand Load',
+    tab2: 'Isolated Cell vs. Clean Project',
+    tab3: 'Reversible Growth & Retract',
+    tab4: 'Break It & Watch Self-Heal',
+    p1Head: 'Why Does a Complex Codex Cell Run Identically in Antigravity?',
+    p1Body: 'Instead of making each harness interpret long prose, ASC 2.0 keeps only a 3-line stub in host directories and runs the workflow through one deterministic protocol & CLI. Toggle harnesses and states:',
+    modeIdle: 'Idle (Always-On Context)',
+    modeActive: 'Triggered (On-Demand Load)',
+    p2Head: 'Why Run Environments Inside the Cell Instead of Inside Your Project?',
+    p2Body: 'Mixing skill dependencies and scratch files into user repos causes runtime collisions, messy git trees, and secret leaks. ASC 2.0 draws a clean boundary:',
+    bProjTitle: 'Your Project Stays Spotless',
+    bProjNote: 'No Conda envs, no node_modules clutter, no skill scripts—pick up progress from any terminal or model.',
+    bCellTitle: 'Each Cell Absorbs Its Own Dependencies & Scratch Work',
+    bCellNote: 'Run 30 conflicting Python/Node stacks side-by-side; cold-boot on a new machine from Git without touching private project files.',
+    w1t: 'Spotless Repos', w1d: 'Editing projects never breaks cells',
+    w2t: 'Zero Dependency Clashes', w2d: 'Isolated locked runtime per cell',
+    w3t: 'No Secret Leaks', w3d: 'Explicit manifests exclude .env',
+    w4t: 'Instant Migration', w4d: 'Cold-boot anywhere from Git alone',
+    p3Head: 'How Do Capabilities Grow Without Breaking Yesterday’s Pipeline?',
+    p3Body: 'ShengSheng separates reusable notes (OKF) from active behavioral rules behind an acceptance gate. Click through the three moments:',
+    g0Tab: '① Capture Verified OKF Note',
+    g1Tab: '② Gate Behavioral Rules',
+    g2Tab: '③ Retract Any Single Rule',
+    p4Head: 'Try Breaking Something—Watch Heartbeat & Checkpoints Recover',
+    p4Body: 'Stop babysitting broken skills. Click any fault below to see how pulse, heartbeat, and checkpoints heal cleanly while isolating failures to one cell:',
+    fHost: 'Simulate: Host upgrade wiped SKILL.md',
+    fEnv: 'Simulate: Deleted venv or outdated Node',
+    fCrash: 'Simulate: Hard crash mid-pipeline',
+    bpTitle: 'The Complete Self-Growing Loop on One Sheet',
+    bpSub: 'This pure-vector Swiss blueprint tracks your language and theme toggles live—dogfooded by our own <code>blueprint-figure-svg</code> cell shared via one 3-line entry across Codex and Antigravity.',
+    bpCapLeft: 'FIG. 01 · Pure-vector Swiss blueprint, zero external images, dark/light adaptive',
+    bpCapRight: 'Inspect blueprint-figure-svg source ↗',
+    pracTitle: 'Why Complex Real Pipelines Naturally Need ASC 2.0',
+    pracSub: 'The heavier the dependencies and the longer the chain, the more you feel the calm of deterministic boundaries.',
+    p1CardTitle: 'Automated Jianying Pro Video Editing',
+    p1CardDesc: 'Multi-track voice, captions, original instrumental BGM, native Jianying draft I/O, locked Conda/Python runtimes, and timeline checks (<code>draft doctor</code> / <code>draft validate</code>) staying portable across hosts.',
+    p1CardExtra: 'Full teaching pipeline: teaching-experiment-video ↗',
+    p2CardTitle: 'targeted-resume · Living Career Fact Ledger',
+    p2CardDesc: 'Private career history stays strictly isolated while new shipped milestones accumulate via <code>growth</code> (with instant revert); exports tailored A4 PDFs/HTML gated by <code>audit:copy</code> and <code>inspect:pdf</code>.',
+    p2CardExtra: 'Private facts stay local · Tooling & rules keep evolving',
+    cellsTitle: 'Reference Branch <code>workspace-showcase</code> · 5 One-Command Cells',
+    cellsLink: 'Browse Branch ↗',
+    cell1: 'Creator cell with multi-root discovery deduplication so shared host folders never load duplicate skills.',
+    cell2: 'Benchmark cell for OKF → gated rule activation → lock-crash recovery → single-rule withdrawal.',
+    cell3: 'Paired with <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a> to share local engineering fixes as public articles and case bundles.',
+    cell4: 'Dogfooded Swiss blueprint SVG cell shared via 3-line entry across Codex & Antigravity—author of this page’s figures.',
+    cell5: 'Dogfooded product-page cell enforcing zero-CDN, bilingual, and A2 blueprint gates—builder and verifier of this very site.',
+    aiTitle: 'Clear Value for Humans. One-Click Execution for Agents.',
+    aiSub: 'Choose a goal and paste the repo-linked AI-native prompt straight into Codex, Antigravity, Claude Code, or WorkBuddy.',
+    ptab1: '01 · Try Thin Entry & Resume in 3 Min',
+    ptab2: '02 · Boot 5-Cell Reference Workspace',
+    ptab3: '03 · Pack Your Own Complex Workflow',
+    btnCopy: 'Copy Prompt',
+    btnCopied: 'Copied ✓'
+  }
+};
+
+const TIMELINE = {
+  zh: [
+    {
+      oldTitle: 'Day 1：在当前工具里勉强跑通',
+      oldItems: [
+        '写了几百行自然语言提示词和零散脚本，在 Codex 里调通了一次。',
+        '所有依赖装在全局环境，临时文件直接落在业务目录里。',
+        '看起来挺省事——只要永远不换工具、不升级、不出错。'
+      ],
+      newTitle: 'Day 1：边界清晰、薄入口就绪',
+      newItems: [
+        '母细胞按显式清单封装出独立 Git 细胞，顺手挡掉未声明的 .env。',
+        '注册进宿主目录的只有 3 行极简 SKILL.md，不占常驻上下文。',
+        '项目只管输入和检查点，依赖和临时区关在细胞自己的 .local/ 里。'
+      ]
+    },
+    {
+      oldTitle: 'Day 7：换宿主就跑偏，上下文开始发胀',
+      oldItems: [
+        '把 Codex 封的 Skill 拿去 Antigravity / Claude Code 用，步骤理解出现细微偏移，复杂产线悄悄出错。',
+        '装了 15 个技能后，每条 SKILL.md 越补越长，还没开口干活就被吃掉几万 Token。',
+        'A 技能要 Python 3.10、B 技能要 Python 3.13，全局环境互相打架。'
+      ],
+      newTitle: 'Day 7：跨宿主同义执行，装几十个仍轻盈',
+      newItems: [
+        'Codex、Antigravity、Claude Code 共享同一份 3 行薄入口，触发后走同一套确定性协议与 CLI，绝不靠猜。',
+        '空闲时常驻上下文几乎为零，命中才按需读取指南与相关 OKF 经验。',
+        '每颗细胞自带私有锁定环境，30 个技能并行零冲突，业务目录一尘不染。'
+      ]
+    },
+    {
+      oldTitle: 'Day 30：失忆循环 + 不敢动旧脚本',
+      oldItems: [
+        '昨晚熬夜踩平的坑沉在聊天记录里，今天新窗口照样踩一遍。',
+        '想优化一条规则顺手改了提示词，结果把昨天稳定跑通的老任务搞崩，无从回滚。',
+        '宿主升级把入口覆盖、或者虚拟环境损坏，直到急着交付时才当场炸开。'
+      ],
+      newTitle: 'Day 30：越用越稳，省心不操心',
+      newItems: [
+        '每次交付前把真经验沉淀进细胞 OKF，跨会话跨宿主直接复用，不再重复交学费。',
+        '想改变运行行为必须先过全量测试门禁，随时可单条撤回，在途旧任务完全不受影响。',
+        '主心跳按 12h/24h 静默巡检并自动修复漂移入口与损坏环境，坏一颗也不连累全局。'
+      ]
+    }
+  ],
+  en: [
+    {
+      oldTitle: 'Day 1: Works Once in One Tool',
+      oldItems: [
+        'Long natural-language instructions and ad-hoc scripts get a workflow working inside Codex.',
+        'Dependencies land in global Python/Node; scratch files spill into the user project.',
+        'Feels fast—as long as you never switch tools, never upgrade, and never crash.'
+      ],
+      newTitle: 'Day 1: Clean Boundaries & 3-Line Entry',
+      newItems: [
+        'skills-creat packs a standalone Git cell from an explicit manifest, automatically blocking .env secrets.',
+        'Host registration is just a 3-line SKILL.md stub—almost zero always-on context cost.',
+        'Projects keep only inputs and checkpoints; locked runtimes stay inside the cell’s .local/.'
+      ]
+    },
+    {
+      oldTitle: 'Day 7: Harness Drift & Context Bloat',
+      oldItems: [
+        'Invoking a Codex-authored skill from Antigravity or Claude Code causes subtle step drift in complex pipelines.',
+        'After installing 15 skills, bloated SKILL.md files burn tens of thousands of tokens before you even ask.',
+        'Conflicting Python/Node versions fight across global environments.'
+      ],
+      newTitle: 'Day 7: Zero-Drift Portability at Scale',
+      newItems: [
+        'Codex, Antigravity, Claude Code, and WorkBuddy share the same 3-line entry and execute the same deterministic CLI.',
+        'Full guides and matching OKF notes load strictly on demand—dozens of cells stay feather-light.',
+        'Each cell runs its own locked runtime and temp workspace; user repos stay spotless.'
+      ]
+    },
+    {
+      oldTitle: 'Day 30: Amnesia Loop & Fear of Editing',
+      oldItems: [
+        'Hard-won fixes stay trapped in closed chats and repeat every week.',
+        'Tweaking a prompt to fix a new edge case silently breaks yesterday’s workflow with no clean rollback.',
+        'Host updates wipe entries or corrupt venvs right before an urgent deadline.'
+      ],
+      newTitle: 'Day 30: Calm Compounding & Hands-Off Resilience',
+      newItems: [
+        'Verified lessons live in cell-owned OKF knowledge and transfer across sessions and harnesses.',
+        'Behavioral rule changes must clear the full test gate before promotion and remain individually retractable.',
+        'Heartbeat patrols on a 12h/24h cadence, auto-repairing entries and environments with strict fault isolation.'
+      ]
+    }
+  ]
+};
+
+const GROWTH_STEPS = {
+  zh: [
+    {
+      tag: 'LEVEL 1 · EXPERIENCE (OKF 0.3)',
+      title: '先记经验，不偷偷改代码',
+      what: '任务验收通过、交付前复盘：如果这次踩到了可跨项目复用的新坑（比如“多发现根同名冲突”或“反馈线绕行防穿卡”），Agent 把复现条件、解法与证据通过 learn 写入细胞自有的 domain/okf/*.md。',
+      why: '好处：明天不管你在 Codex 还是 Antigravity 开启新会话，宿主都会按需读到这条经验，不再交重复学费；同时它只作知识参考，绝不会擅自改动可执行代码。'
+    },
+    {
+      tag: 'LEVEL 2 · GATED RULE PROMOTION',
+      title: '想真正改变行为？先闯全量测试门禁',
+      what: '当某条经验成熟到需要固化为程序行为（比如让扫描器默认覆盖文件夹相对路径），Agent 提交一条带 OKF 溯源的规则候选。细胞锁住写入，将新规则叠加到现有规则上重跑全量领域用例——全部绿灯后才原子提交并切换生效版本。',
+      why: '好处：门禁不过则原生效版本纹丝不动；正在跑的旧任务继续锁定开工时的历史规则，新任务才自动启用新规则，绝不“改一个新需求顺手炸了老流程”。'
+    },
+    {
+      tag: 'LEVEL 3 · SINGLE-RULE RETRACTION',
+      title: '发现早年某条规则过时了？精准单条撤回',
+      what: '不同于暴力 git reset 把后面所有好改动一起抹掉，ASC 支持提交一条 remove 撤回事件，仅撤销指定的早期规则，重新验收剩余全部规则组合通过后原子生效。',
+      why: '好处：保留之后所有依然有效的成长成果，让“AI 自我进化”变成一件完全可控、可审、可逆的安心事。'
+    }
+  ],
+  en: [
+    {
+      tag: 'LEVEL 1 · EXPERIENCE (OKF 0.3)',
+      title: 'Capture Verified Knowledge Without Silent Code Mutation',
+      what: 'Right after domain checks pass and before final reply, the agent records genuinely reusable fixes (conditions, method, proof) into cell-owned domain/okf/*.md via learn.',
+      why: 'Benefit: Whether tomorrow’s session runs in Codex or Antigravity, the lesson loads on demand—while never secretly altering runtime code.'
+    },
+    {
+      tag: 'LEVEL 2 · GATED RULE PROMOTION',
+      title: 'Changing Behavior Requires Clearing the Full Test Gate',
+      what: 'When an OKF insight graduates into an active rule, a signed proposal runs the full combined domain suite under a write lock. Only passing sets commit rules.json and atomically advance refs/asc/live.',
+      why: 'Benefit: Failing proposals leave live behavior untouched; in-flight tasks stay pinned to their starting rules while new tasks pick up the upgrade.'
+    },
+    {
+      tag: 'LEVEL 3 · SINGLE-RULE RETRACTION',
+      title: 'Outdated Early Rule? Retract Just That One',
+      what: 'Instead of destructive git resets that wipe newer improvements, submit a remove event targeting one earlier rule ID, revalidate the remaining active set, and promote cleanly.',
+      why: 'Benefit: Keep every newer gain intact while rolling back one bad assumption—making agent self-growth calm and reversible.'
+    }
+  ]
+};
+
+const FAULTS = {
+  zh: {
+    host: {
+      incident: '故障现场：宿主客户端升级或误操作删掉了 ~/.agents/skills/my-cell/SKILL.md，或被写入了残缺内容。',
+      action: '自愈动作：主心跳 heartbeat（或单细胞 asc.mjs pulse）检测到已登记宿主入口缺失/漂移，校验归属标记 asc-owner 且确认全发现根无同名外部冲突后，自动原地重建 3 行薄入口。',
+      outcome: '结果：零人工干预恢复发现；若发现该位置已被外部其他技能占用，则礼貌停手报错、绝不覆盖他人文件，且其余细胞巡检继续正常通过。'
+    },
+    env: {
+      incident: '故障现场：细胞私有 Python/npm 依赖环境被误删、损坏，或 Windows PATH 首位切到了不兼容的旧版 Node.js。',
+      action: '自愈动作：Windows 启动器自动跳过不兼容旧版 Node 定位合格运行时；pulse 核对运行环境指纹异常后，按 Git 锁定的版本声明在隔离临时目录重建新环境，跑通领域验收后才原子替换。',
+      outcome: '结果：上游断网或安装失败时，原可用环境不会被中途毁掉；任何历史提交的环境都可通过 rebuild --ref 精确复原。'
+    },
+    crash: {
+      incident: '故障现场：多阶段复杂长任务跑到第 2 步时遭遇断电、网络断开、或者 Token 耗尽强行退出。',
+      action: '自愈动作：新终端或另一款 Agent 读取项目内 .asc/tasks/<id>/task.json，逐一校验输入与已完成阶段文件的 SHA-256 指纹，自动清理细胞残留临时区，从检查点直接 resume 剩余步骤。',
+      outcome: '结果：零重复算力浪费、不从头返工；若中间文件被人为篡改则立刻拒绝并提示，守住交付真实性。'
+    }
+  },
+  en: {
+    host: {
+      incident: 'Incident: A host upgrade deleted ~/.agents/skills/my-cell/SKILL.md or corrupted the stub.',
+      action: 'Self-Heal: heartbeat / pulse checks the asc-owner ownership marker, verifies zero duplicate conflicts across discovery roots, and cleanly restores the 3-line thin entry.',
+      outcome: 'Outcome: Host discovery recovers hands-off; if an external skill owns that path, ASC refuses to overwrite it while all other cells keep passing.'
+    },
+    env: {
+      incident: 'Incident: A cell’s private Python/npm runtime was deleted or Windows PATH put an outdated Node first.',
+      action: 'Self-Heal: The launcher bypasses incompatible Node versions; pulse rebuilds the locked environment in a staging directory from Git config and swaps only after domain tests pass.',
+      outcome: 'Outcome: Upstream outages never wreck the working runtime, and any past commit’s environment can be recreated via rebuild --ref.'
+    },
+    crash: {
+      incident: 'Incident: Power loss, network drop, or context limit killed a complex multi-stage run halfway through.',
+      action: 'Self-Heal: Any fresh terminal or harness reads .asc/tasks/<id>/task.json, verifies completed stage SHA-256 hashes, sweeps stale cell temp jobs, and resumes only remaining steps.',
+      outcome: 'Outcome: Zero wasted rework; tampered stage artifacts are rejected immediately to protect delivery integrity.'
+    }
+  }
+};
+
+const PROMPTS = {
+  zh: {
+    quickstart: {
+      hint: 'TARGET // main · SPEC.md + AGENTS.md + WINDOWS.md',
+      body: `请为我部署并体验「生生 · Eve of RSI（ASC 2.0）」自生长技能细胞环境。
+
+【参考来源】
+- 仓库主页：${REPO}
+- 正式规范：${REPO}/blob/main/SPEC.md
+- 代理约定：${REPO}/blob/main/AGENTS.md
+- Windows 指引：${REPO}/blob/main/docs/WINDOWS.md
+
+【执行步骤】
+1. 核对本机具备 Node.js 24+、Git 与有效 Git 提交身份；克隆仓库并执行 npm run verify。
+2. 将 ASC_HARNESS 与 ASC_MODEL 设为本次实际 Harness 全称与完整模型名。
+3. 在独立实验目录派生 skills-creat 与 hub，封装示例文本细胞（text-report），绑定临时宿主目录并给我看生成的 3 行薄入口 SKILL.md，完成首轮心跳体检。
+4. 运行示例任务到 normalize 检查点后暂停，另起进程 status → resume 完成交付，确认业务目录保持干净。`
+    },
+    showcase: {
+      hint: 'TARGET // workspace-showcase · 5 Curated Cells + Self-Heal',
+      body: `请为我克隆并冷启动「生生 · Eve of RSI」的 5 细胞生产参考工作区（workspace-showcase）。
+
+【参考路径】
+- 分支说明：${REPO}/blob/workspace-showcase/README.md
+- 一键冷启动：${REPO}/blob/workspace-showcase/maintenance/bootstrap-showcase.mjs
+- 故障恢复演练：${REPO}/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
+
+【执行步骤】
+1. 执行 git clone -b workspace-showcase --single-branch ${REPO}.git eve-of-rsi-workspace。
+2. 运行 node maintenance/bootstrap-showcase.mjs 初始化 5 颗独立 Git 细胞并执行全量主心跳。
+3. 运行 node maintenance/verify-rule-recovery.mjs "<实际 Harness>" "<实际模型全称>" 体验锁冲突自愈与单条规则撤回。`
+    },
+    author: {
+      hint: 'TARGET // creator/AUTHORING.md + examples/',
+      body: `请按「生生 · Eve of RSI（ASC 2.0）」协议，把我当前项目的复杂工作流封装成一颗跨 Harness 零偏移、永远 3 行薄入口的自生长细胞。
+
+【参考路径】
+- 领域包编写契约：${REPO}/blob/main/creator/AUTHORING.md
+- 零依赖样例：${REPO}/tree/main/examples/text-report
+- Python 锁环境样例：${REPO}/tree/main/examples/python-lines
+
+【要求】
+1. 规划 domain/ 显式清单，将运行环境与临时工作区隔离在细胞 .local/，业务输入与成品留在用户项目。
+2. 编写 verify 与 test 门禁并阻断未声明的 .env 凭据，使用 skills-creat 封装并验证跨进程 resume。`
+    }
+  },
+  en: {
+    quickstart: {
+      hint: 'TARGET // main · SPEC.md + AGENTS.md + WINDOWS.md',
+      body: `Please set up and walk me through "ShengSheng · Eve of RSI (ASC 2.0)" in an isolated sandbox.
+
+[Reference Paths]
+- Repository: ${REPO}
+- Formal Spec: ${REPO}/blob/main/SPEC.md
+- Agent Conventions: ${REPO}/blob/main/AGENTS.md
+- Windows Quickstart: ${REPO}/blob/main/docs/WINDOWS.md
+
+[Steps]
+1. Verify Node.js 24+, Git, and Git identity; clone and pass npm run verify.
+2. Set ASC_HARNESS and ASC_MODEL to your actual full harness and model names.
+3. Derive skills-creat and hub in a temp folder, pack text-report, bind a trial host (show me the 3-line SKILL.md), and run heartbeat.
+4. Pause a sample task at normalize, resume from a separate process, and confirm the user project stays clean.`
+    },
+    showcase: {
+      hint: 'TARGET // workspace-showcase · 5 Curated Cells + Self-Heal',
+      body: `Clone and cold-boot the 5-cell reference production workspace (workspace-showcase) of "ShengSheng · Eve of RSI".
+
+[Reference Paths]
+- Branch Guide: ${REPO}/blob/workspace-showcase/README.md
+- Cold Bootstrap: ${REPO}/blob/workspace-showcase/maintenance/bootstrap-showcase.mjs
+- Fault Recovery Drill: ${REPO}/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
+
+[Steps]
+1. Run git clone -b workspace-showcase --single-branch ${REPO}.git eve-of-rsi-workspace.
+2. Execute node maintenance/bootstrap-showcase.mjs to initialize 5 independent Git cells and pass heartbeat.mjs run.
+3. Run node maintenance/verify-rule-recovery.mjs "<Your Harness>" "<Your Model>" to watch lock-crash recovery and single-rule retraction.`
+    },
+    author: {
+      hint: 'TARGET // creator/AUTHORING.md + examples/',
+      body: `Package a complex workflow from my project into a portable, thin-entry ASC 2.0 self-growing skill cell.
+
+[Reference Paths]
+- Authoring Contract: ${REPO}/blob/main/creator/AUTHORING.md
+- Zero-Dep Example: ${REPO}/tree/main/examples/text-report
+- Python Env Example: ${REPO}/tree/main/examples/python-lines
+
+[Requirements]
+1. Define explicit domain/ manifests keeping locked runtimes/temp jobs inside .local/ and user work files in projects.
+2. Add verify/test gates excluding .env secrets, pack via skills-creat, and confirm cross-process resume.`
+    }
+  }
+};
+
+let lang = 'zh';
+let theme = 'light';
+let dayIdx = 0;
+let activePanel = 'portable';
+let activeHarness = 'Antigravity';
+let loadMode = 'idle';
+let growIdx = 0;
+let faultKey = 'host';
+let promptKey = 'quickstart';
+
+function updateBlueprint() {
+  document.getElementById('archBlueprintImg').src = `assets/architecture-${lang}-${theme}.svg`;
+}
+
+function renderTimeline() {
+  const item = TIMELINE[lang][dayIdx];
+  document.querySelectorAll('.day-btn').forEach((b, i) => b.classList.toggle('active', i === dayIdx));
+  document.getElementById('diffOldTitle').textContent = item.oldTitle;
+  document.getElementById('diffNewTitle').textContent = item.newTitle;
+  document.getElementById('diffOldList').innerHTML = item.oldItems.map(t => `<li>${t}</li>`).join('');
+  document.getElementById('diffNewList').innerHTML = item.newItems.map(t => `<li>${t}</li>`).join('');
+}
+
+function renderPortable() {
+  document.querySelectorAll('.sim-pill').forEach(b => b.classList.toggle('active', b.dataset.harness === activeHarness));
+  document.querySelectorAll('.mode-pill').forEach(b => b.classList.toggle('active', b.dataset.load === loadMode));
+  const isZh = lang === 'zh';
+  const cards = loadMode === 'idle'
+    ? [
+        { k: 'LOADED NOW', t: isZh ? `${activeHarness} 常驻扫描` : `${activeHarness} Always-On Scan`, b: isZh ? '仅加载 3 行 SKILL.md（名称 + 一句话触发条件 + 细胞路径指针），约 180 字节。' : 'Loads only the 3-line SKILL.md stub (name + trigger + pointer), ~180 bytes.', hi: true },
+        { k: 'SLEEPING (0 TOKENS)', t: 'GUIDE.md & ASC-RUN.md', b: isZh ? '详细用法、运行契约与验收规则留在细胞仓库，未命中任务时完全不进上下文。' : 'Detailed workflows and contracts stay on disk—zero tokens burned when unused.', hi: false },
+        { k: 'SLEEPING (0 TOKENS)', t: isZh ? 'OKF 经验与工具链' : 'OKF & Locked Tooling', b: isZh ? '全部经验主题、依赖环境与 CLI 静默休眠，装 40 颗细胞依然轻如鸿毛。' : 'All OKF notes, runtimes, and scripts stay dormant—dozens of cells stay feather-light.', hi: false }
+      ]
+    : [
+        { k: 'STEP 1 · DISCOVER', t: isZh ? `${activeHarness} 命中 3 行入口` : `${activeHarness} Matches 3-Line Entry`, b: isZh ? '按唯一路径找到独立细胞目录，绝不与旧版或同名目录混淆。' : 'Resolves the exact standalone cell path with multi-root collision checks.', hi: false },
+        { k: 'STEP 2 · ON-DEMAND READ', t: 'GUIDE → ASC-RUN → 相关 OKF', b: isZh ? '只读取当前任务需要的领域说明与相关 OKF 经验主题，精准不噪杂。' : 'Reads only the relevant domain guide and matching OKF topics for this run.', hi: false },
+        { k: 'STEP 3 · SAME PROTOCOL', t: isZh ? '统一 CLI 确定性执行' : 'Same Deterministic CLI Execution', b: isZh ? `无论此刻是 ${activeHarness} 还是昨晚的 Codex，执行的是完全同一套 plan / run / verify 协议——彻底告别跨宿主理解偏移。` : `Whether run by ${activeHarness} today or Codex last night, it runs the exact same plan / run / verify contract—zero drift.`, hi: true }
+      ];
+  document.getElementById('portableView').innerHTML = cards.map(c =>
+    `<div class="ladder-card ${c.hi ? 'ladder-hi' : ''}"><div class="ladder-k">${c.k}</div><h4>${c.t}</h4><p>${c.b}</p></div>`
+  ).join('');
+  document.getElementById('portableBenefit').innerHTML = isZh
+    ? (loadMode === 'idle'
+        ? `<strong>当前收益（空闲态）：</strong>在 <code>${activeHarness}</code> 里哪怕同时装 40 个复杂技能，也只常驻 ~7 KB 极简索引，不吃上下文、不降智。`
+        : `<strong>当前收益（调用态）：</strong><code>${activeHarness}</code> 不靠临场猜测提示词意图，而是按 ASC 2.0 统一协议执行确定性步骤与验收，复杂链路零偏移。`)
+    : (loadMode === 'idle'
+        ? `<strong>Idle Benefit:</strong> Even with 40 complex cells installed in <code>${activeHarness}</code>, always-on context stays tiny (~7 KB total).`
+        : `<strong>Active Benefit:</strong> <code>${activeHarness}</code> follows the exact same deterministic steps and acceptance gates as Codex—zero semantic drift.`);
+}
+
+function renderGrowth() {
+  document.querySelectorAll('.grow-pill').forEach((b, i) => b.classList.toggle('active', i === growIdx));
+  const g = GROWTH_STEPS[lang][growIdx];
+  const isZh = lang === 'zh';
+  document.getElementById('growthView').innerHTML = `
+    <div class="growth-tag">${g.tag}</div>
+    <h4>${g.title}</h4>
+    <p class="growth-what">${g.what}</p>
+    <div class="growth-why"><strong>${isZh ? '你得到的好处：' : 'What you gain:'}</strong> ${g.why.replace(/^好处：|^Benefit:\s*/, '')}</div>
+  `;
+}
+
+function renderFault() {
+  document.querySelectorAll('.fault-btn').forEach(b => b.classList.toggle('active', b.dataset.fault === faultKey));
+  const f = FAULTS[lang][faultKey];
+  const isZh = lang === 'zh';
+  document.getElementById('faultView').innerHTML = `
+    <div class="fault-grid">
+      <div class="fault-card fault-red"><span class="f-k">${isZh ? '01 · 突发意外' : '01 · FAULT'}</span><p>${f.incident}</p></div>
+      <div class="fault-card fault-mid"><span class="f-k">${isZh ? '02 · 自动兜底' : '02 · SELF-HEAL'}</span><p>${f.action}</p></div>
+      <div class="fault-card fault-ok"><span class="f-k">${isZh ? '03 · 最终状态' : '03 · RESULT'}</span><p>${f.outcome}</p></div>
+    </div>
+  `;
+}
+
+function renderPrompt() {
+  document.querySelectorAll('.ptab').forEach(b => b.classList.toggle('active', b.dataset.prompt === promptKey));
+  const p = PROMPTS[lang][promptKey];
+  document.getElementById('promptPathHint').textContent = p.hint;
+  document.getElementById('promptText').textContent = p.body;
+}
+
+function applyLang() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  const d = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    if (d[el.dataset.i18n]) el.innerHTML = d[el.dataset.i18n];
+  });
+  document.getElementById('langToggle').textContent = lang === 'zh' ? 'EN' : '中文';
+  updateBlueprint();
+  renderTimeline();
+  renderPortable();
+  renderGrowth();
+  renderFault();
+  renderPrompt();
+}
+
+function applyTheme(next) {
+  theme = next;
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('themeToggle').textContent = theme === 'light' ? 'DARK' : 'LIGHT';
+  updateBlueprint();
+}
+
+async function copyText(text, btn) {
+  try { await navigator.clipboard.writeText(text); } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  const orig = btn.textContent;
+  btn.textContent = I18N[lang].btnCopied;
+  setTimeout(() => { btn.textContent = orig; }, 1600);
+}
+
+document.getElementById('langToggle').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; applyLang(); });
+document.getElementById('themeToggle').addEventListener('click', () => applyTheme(theme === 'light' ? 'dark' : 'light'));
+document.querySelectorAll('.day-btn').forEach(b => b.addEventListener('click', () => { dayIdx = Number(b.dataset.day); renderTimeline(); }));
+document.querySelectorAll('.anat-tab').forEach(b => b.addEventListener('click', () => {
+  activePanel = b.dataset.panel;
+  document.querySelectorAll('.anat-tab').forEach(x => x.classList.toggle('active', x.dataset.panel === activePanel));
+  document.querySelectorAll('.anat-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + activePanel));
+}));
+document.querySelectorAll('.sim-pill').forEach(b => b.addEventListener('click', () => { activeHarness = b.dataset.harness; renderPortable(); }));
+document.querySelectorAll('.mode-pill').forEach(b => b.addEventListener('click', () => { loadMode = b.dataset.load; renderPortable(); }));
+document.querySelectorAll('.grow-pill').forEach(b => b.addEventListener('click', () => { growIdx = Number(b.dataset.grow); renderGrowth(); }));
+document.querySelectorAll('.fault-btn').forEach(b => b.addEventListener('click', () => { faultKey = b.dataset.fault; renderFault(); }));
+document.querySelectorAll('.ptab').forEach(b => b.addEventListener('click', () => { promptKey = b.dataset.prompt; renderPrompt(); }));
+document.getElementById('copyPromptBtn').addEventListener('click', e => copyText(PROMPTS[lang][promptKey].body, e.currentTarget));
+document.getElementById('heroCopyBtn').addEventListener('click', e => copyText(PROMPTS[lang].quickstart.body, e.currentTarget));
+
+applyTheme('light');
+applyLang();

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>生生 · Eve of RSI — 跨宿主零偏移、可自生长的 Agent 技能细胞协议 (ASC 2.0)</title>
+  <meta name="description" content="生生 · Eve of RSI (ASC 2.0): One protocol across harnesses, 3-line thin SKILL.md entries, isolated cell workspaces, reversible growth, and self-healing heartbeat." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-cn" data-i18n="brandCn">生生</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-en">Eve of RSI</span>
+        <span class="brand-tag">ASC 2.0</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#lifecycle-diff" data-i18n="navDiff">30 天命运</a>
+        <a href="#anatomy" data-i18n="navAnatomy">工作逻辑</a>
+        <a href="#blueprint" data-i18n="navBlueprint">系统蓝图</a>
+        <a href="#practice" data-i18n="navPractice">复杂任务实践</a>
+        <a href="#ai-native" data-i18n="navAi">AI-Native 接入</a>
+      </nav>
+      <div class="controls">
+        <button id="langToggle" class="ctrl-btn" type="button">EN</button>
+        <button id="themeToggle" class="ctrl-btn" type="button">DARK</button>
+        <a class="ctrl-btn ctrl-primary" href="https://github.com/yuxuan6426/eve-of-rsi" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-main">
+          <div class="eyebrow">
+            <span class="eyebrow-box">PROTOCOL // ASC 2.0 · EVE OF RSI</span>
+            <span class="eyebrow-meta" data-i18n="eyebrowMeta">一次封装 · 全宿主零偏移 · 永远 3 行入口</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="title-primary" data-i18n="heroTitleMain">生生</span>
+            <span class="title-secondary">· Eve of RSI</span>
+          </h1>
+          <div class="accent-bar" aria-hidden="true">
+            <span class="accent-signal"></span>
+            <span class="accent-slate"></span>
+          </div>
+          <p class="hero-thesis" data-i18n="heroThesis">简单任务根本不需要 Skill；真正需要 Skill 的，都是最怕理解偏移的复杂长链路。</p>
+          <p class="hero-lead" data-i18n="heroLead">
+            你在 Codex 里跑通并封好的复杂技能，换到 Antigravity 或 Claude Code 一调用就容易理解跑偏；技能装多了，<code>SKILL.md</code> 越写越长把上下文塞爆。生生（ASC 2.0）把复杂能力封装成独立运转、永远 3 行薄入口、会安全成长且自带心跳自愈的 Git 技能细胞——让你少踩重复坑，把秩序与平静还给人。
+          </p>
+          <div class="hero-actions">
+            <button id="heroCopyBtn" class="btn btn-signal" type="button" data-i18n="heroCtaCopy">一键复制 AI-Native 接入 Prompt</button>
+            <a class="btn btn-outline" href="#anatomy" data-i18n="heroCtaExplore">体验 4 大工作逻辑 ↓</a>
+          </div>
+          <div class="hero-links">
+            <a href="https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase" target="_blank" rel="noreferrer" data-i18n="linkShowcase">5 细胞生产参考工作区 ↗</a>
+            <span>·</span>
+            <a href="https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.md" target="_blank" rel="noreferrer" data-i18n="linkSpec">ASC 2.0 正式规范 ↗</a>
+          </div>
+        </div>
+
+        <!-- Hero Right: 3-Line Thin Entry Card -->
+        <aside class="thin-card" aria-label="3-line thin entry showcase">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <div class="thin-head">
+            <span>REGISTERED IN ANY HARNESS</span>
+            <span class="thin-size">~180 BYTES · 3 LINES</span>
+          </div>
+          <pre class="thin-code">---
+name: blueprint-figure-svg
+description: "Design, lint, and 2x-render Swiss blueprint SVGs."
+---
+Read "&lt;cell-path&gt;/GUIDE.md" and follow the user project task.</pre>
+          <div class="harness-row">
+            <span class="h-chip">Codex ✓</span>
+            <span class="h-chip">Antigravity ✓</span>
+            <span class="h-chip">Claude Code ✓</span>
+            <span class="h-chip">WorkBuddy ✓</span>
+          </div>
+          <div class="thin-compare">
+            <div class="thin-compare-old">
+              <strong data-i18n="thinOldTag">传统裸写 Skill</strong>
+              <span data-i18n="thinOldText">几千字塞进系统提示词 · 换宿主靠猜意图 · 装十个就开始降智</span>
+            </div>
+            <div class="thin-compare-new">
+              <strong data-i18n="thinNewTag">生生 ASC 2.0 薄入口</strong>
+              <span data-i18n="thinNewText">注册入口永远极简 · 命中才按需读指南与经验 · 全宿主走同一确定性协议</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01: DAY 1 VS DAY 30 FATE THEATRE -->
+    <section id="lifecycle-diff" class="section">
+      <div class="container">
+        <div class="sec-head sec-head-row">
+          <div>
+            <span class="sec-index">01 // DAY 1 TO DAY 30</span>
+            <h2 data-i18n="diffTitle">第一天都能跑，真正拉开差距的是第三十天</h2>
+            <p data-i18n="diffSub">切换时间节点，看看传统 Skill 和生生细胞在真实高频使用后的截然不同走向。</p>
+          </div>
+          <div class="day-switch" role="tablist" aria-label="Skill timeline">
+            <button class="day-btn active" type="button" data-day="0">Day 1</button>
+            <button class="day-btn" type="button" data-day="1">Day 7</button>
+            <button class="day-btn" type="button" data-day="2">Day 30</button>
+          </div>
+        </div>
+
+        <div class="diff-grid">
+          <article class="diff-col diff-old">
+            <div class="diff-badge" data-i18n="diffOldLabel">传统裸写 SKILL</div>
+            <h3 id="diffOldTitle"></h3>
+            <ul id="diffOldList"></ul>
+          </article>
+          <article class="diff-col diff-new">
+            <div class="diff-badge diff-badge-signal" data-i18n="diffNewLabel">生生 · ASC 2.0 技能细胞</div>
+            <h3 id="diffNewTitle"></h3>
+            <ul id="diffNewList"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: FOUR INTERACTIVE ANATOMY LABS -->
+    <section id="anatomy" class="section section-tinted">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index">02 // HOW IT ACTUALLY WORKS FOR YOU</span>
+          <h2 data-i18n="anatTitle">四大核心工作逻辑 · 互动解剖台</h2>
+          <p data-i18n="anatSub">点开下面 4 个真实场景，直观搞懂“为什么这样设计”以及“用了之后到底省了多少心”。</p>
+        </div>
+
+        <div class="anat-tabs" role="tablist" aria-label="Four operating pillars">
+          <button class="anat-tab active" type="button" data-panel="portable">
+            <span>01</span>
+            <strong data-i18n="tab1">跨宿主零偏移 &amp; 按需加载</strong>
+          </button>
+          <button class="anat-tab" type="button" data-panel="isolation">
+            <span>02</span>
+            <strong data-i18n="tab2">套件内跑工作区，业务留项目</strong>
+          </button>
+          <button class="anat-tab" type="button" data-panel="growth">
+            <span>03</span>
+            <strong data-i18n="tab3">能力安全成长 &amp; 单条撤回</strong>
+          </button>
+          <button class="anat-tab" type="button" data-panel="healing">
+            <span>04</span>
+            <strong data-i18n="tab4">亲手“搞破坏”看心跳自愈</strong>
+          </button>
+        </div>
+
+        <!-- PANEL 1: PORTABLE & ON-DEMAND -->
+        <div class="anat-panel active" id="panel-portable">
+          <div class="panel-intro">
+            <h3 data-i18n="p1Head">你在 Codex 跑通的复杂链路，切到 Antigravity 为什么绝不跑偏？</h3>
+            <p data-i18n="p1Body">普通 Skill 把一切塞进冗长自然语言，换个宿主、换个模型就会产生理解偏差。ASC 2.0 把宿主职责压缩到“发现 3 行入口 → 按统一协议读取指南并调用确定性 CLI”。试着切换不同宿主与状态：</p>
+          </div>
+          <div class="sim-controls">
+            <div class="pill-group" aria-label="Select harness">
+              <button class="sim-pill active" type="button" data-harness="Codex">Codex</button>
+              <button class="sim-pill" type="button" data-harness="Antigravity">Antigravity</button>
+              <button class="sim-pill" type="button" data-harness="Claude Code">Claude Code</button>
+              <button class="sim-pill" type="button" data-harness="WorkBuddy">WorkBuddy</button>
+            </div>
+            <div class="pill-group" aria-label="Select load state">
+              <button class="mode-pill active" type="button" data-load="idle" data-i18n="modeIdle">平时空闲（常驻上下文）</button>
+              <button class="mode-pill" type="button" data-load="active" data-i18n="modeActive">命中任务（按需逐层展开）</button>
+            </div>
+          </div>
+          <div class="ladder-grid" id="portableView"></div>
+          <div class="benefit-strip" id="portableBenefit"></div>
+        </div>
+
+        <!-- PANEL 2: WORKSPACE ISOLATION -->
+        <div class="anat-panel" id="panel-isolation">
+          <div class="panel-intro">
+            <h3 data-i18n="p2Head">为什么必须在“套件内工作区”跑环境，而把业务留在用户项目？</h3>
+            <p data-i18n="p2Body">把技能依赖、缓存与脚本全塞进项目仓库，很快就会依赖冲突、Git 满屏垃圾甚至误传私密文件。生生画清两块互不侵犯的领地：</p>
+          </div>
+          <div class="boundary-split">
+            <div class="b-box b-project">
+              <div class="b-tag">YOUR PROJECT // 极度干净</div>
+              <h4 data-i18n="bProjTitle">业务项目只保留与你有关的文件</h4>
+              <pre class="tree-pre">my-project/
+├── input.txt                 # 你的原始业务输入
+├── result.json               # 验收通过的最终成品
+└── .asc/tasks/count/
+    ├── task.json             # 断点进度与版本锁定
+    └── stages/normalize      # 可复核的阶段中间产物</pre>
+              <p class="b-note" data-i18n="bProjNote">不掺杂任何 Conda 环境、node_modules 或技能脚本；随时换终端或换另一款 AI 接着跑。</p>
+            </div>
+            <div class="b-box b-cell">
+              <div class="b-tag b-tag-signal">CELL WORKSPACE // 独立自给自足</div>
+              <h4 data-i18n="bCellTitle">细胞内部独自消化所有重依赖与临时杂物</h4>
+              <pre class="tree-pre">suites/my-skill/              # 独立 Git 仓库
+├── domain/                   # 能力源码、适配器、验收用例
+│   └── okf/                  # 本技能沉淀的经验知识库
+├── rules.json                # 已通过门禁的规则演化账本
+└── .local/  (Git ignored)
+    ├── env/                  # 私有锁定 Python / Node 环境
+    ├── work/                 # 临时作业区（用完即清）
+    └── lock.db               # 进程写锁，多细胞并行不打架</pre>
+              <p class="b-note" data-i18n="bCellNote">装 30 个不同 Python 版本的技能也零冲突；换新电脑只需克隆细胞 Git 仓，私有隐私绝不进技能包。</p>
+            </div>
+          </div>
+          <div class="four-wins">
+            <div class="win-item"><strong data-i18n="w1t">项目零污染</strong><span data-i18n="w1d">删改业务目录绝不伤技能</span></div>
+            <div class="win-item"><strong data-i18n="w2t">依赖不打架</strong><span data-i18n="w2d">每颗细胞独享锁定运行时</span></div>
+            <div class="win-item"><strong data-i18n="w3t">隐私零外泄</strong><span data-i18n="w3d">显式清单自动阻断 .env</span></div>
+            <div class="win-item"><strong data-i18n="w4t">迁机秒复现</strong><span data-i18n="w4d">脱离母版也能从 Git 冷启动</span></div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: REVERSIBLE GROWTH -->
+        <div class="anat-panel" id="panel-growth">
+          <div class="panel-intro">
+            <h3 data-i18n="p3Head">能力怎么越用越强，同时绝不把昨天好好的流程改坏？</h3>
+            <p data-i18n="p3Body">生生把“记笔记（经验）”和“改行为（规则）”明确拆成两级安全门禁——点击下方三个阶段体会可逆成长的掌控感：</p>
+          </div>
+          <div class="pill-group" style="margin-bottom:18px;">
+            <button class="grow-pill active" type="button" data-grow="0" data-i18n="g0Tab">① 验收后记一笔 OKF</button>
+            <button class="grow-pill" type="button" data-grow="1" data-i18n="g1Tab">② 升级规则先闯测试门禁</button>
+            <button class="grow-pill" type="button" data-grow="2" data-i18n="g2Tab">③ 不满意随时单条撤回</button>
+          </div>
+          <div class="growth-stage" id="growthView"></div>
+        </div>
+
+        <!-- PANEL 4: INTERACTIVE FAULT INJECTION -->
+        <div class="anat-panel" id="panel-healing">
+          <div class="panel-intro">
+            <h3 data-i18n="p4Head">亲手试着“搞破坏”，看心跳与自修复怎么帮你兜底</h3>
+            <p data-i18n="p4Body">长期跑几十个技能最怕当环境保姆。点下面任意一个“故障按钮”，看看单个细胞的 <code>pulse</code>、主心跳 <code>heartbeat</code> 与检查点如何静默救场，且故障严格隔离不连累其他技能：</p>
+          </div>
+          <div class="fault-actions">
+            <button class="fault-btn active" type="button" data-fault="host" data-i18n="fHost">模拟：宿主升级把 SKILL.md 入口弄丢</button>
+            <button class="fault-btn" type="button" data-fault="env" data-i18n="fEnv">模拟：误删细胞虚拟环境或换了旧 Node</button>
+            <button class="fault-btn" type="button" data-fault="crash" data-i18n="fCrash">模拟：复杂任务跑一半断电强退</button>
+          </div>
+          <div class="fault-stage" id="faultView"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: ARCHITECTURE BLUEPRINT -->
+    <section id="blueprint" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index">03 // FULL ARCHITECTURE BLUEPRINT</span>
+          <h2 data-i18n="bpTitle">一张图纸看全整套协作闭环</h2>
+          <p data-i18n="bpSub">这张纯矢量瑞士蓝图随你右上角的中英文与明暗开关实时切换——它本身就是我们刚封装的独立细胞 <code>blueprint-figure-svg</code> 自举画出、注册进 Codex 与 Antigravity 共享 3 行薄入口后的首个成果。</p>
+        </div>
+
+        <figure class="blueprint-frame">
+          <img id="archBlueprintImg" src="assets/architecture-zh-light.svg" alt="生生 · Eve of RSI 自生长闭环架构蓝图" />
+          <figcaption class="blueprint-caption">
+            <span data-i18n="bpCapLeft">FIG. 01 · 纯矢量瑞士蓝图，零外部图床、明暗与双语自适应</span>
+            <a href="https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/blueprint-figure-svg" target="_blank" rel="noreferrer" data-i18n="bpCapRight">查看 blueprint-figure-svg 细胞源码 ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 04: REAL COMPLEX PRACTICES & SHOWCASE -->
+    <section id="practice" class="section section-tinted">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index">04 // BUILT FOR COMPLEX WORKFLOWS</span>
+          <h2 data-i18n="pracTitle">为什么复杂真实任务天生需要生生？</h2>
+          <p data-i18n="pracSub">越是步骤多、依赖重、容错低的真实产线，越能感受到协议化隔离与可逆成长带来的踏实感。</p>
+        </div>
+
+        <div class="practice-two">
+          <article class="practice-card">
+            <div class="practice-top">
+              <span class="mono-pill">MULTIMODAL PIPELINE</span>
+              <a href="https://github.com/yuxuan6426/jianying-draft-collab" target="_blank" rel="noreferrer">yuxuan6426/jianying-draft-collab ↗</a>
+            </div>
+            <h3 data-i18n="p1CardTitle">剪映视频自动剪辑</h3>
+            <p data-i18n="p1CardDesc">多轨语音、字幕、原创器乐 BGM、原生剪映专业版草稿读写、独立 Conda/Python 锁环境与时间线协议校验（<code>draft doctor</code> / <code>draft validate</code>）。装进独立细胞后，重型多模态产线不再因为换宿主或环境变动而崩盘。</p>
+            <div class="practice-foot">
+              <a href="https://github.com/yuxuan6426/teaching-experiment-video" target="_blank" rel="noreferrer" data-i18n="p1CardExtra">全链路教学视频实践：teaching-experiment-video ↗</a>
+            </div>
+          </article>
+
+          <article class="practice-card">
+            <div class="practice-top">
+              <span class="mono-pill pill-signal">LIVING FACT LEDGER</span>
+              <a href="https://github.com/yuchen486/targeted-resume" target="_blank" rel="noreferrer">yuchen486/targeted-resume ↗</a>
+            </div>
+            <h3 data-i18n="p2CardTitle">targeted-resume · 会跟着你长的职业经历库</h3>
+            <p data-i18n="p2CardDesc">私有履历与联系方式严格锁在本地数据边界，日常新成果跨会话通过 <code>growth</code> 持续入账并随时可撤回；按真实招聘 JD 硬判据输出纯黑白 A4 单页 PDF 与离线 HTML，由 <code>audit:copy</code> 与 <code>inspect:pdf</code> 守住底线。</p>
+            <div class="practice-foot">
+              <span class="mono-muted" data-i18n="p2CardExtra">私有数据零外泄 · 规则与工具持续演进</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="cells-band">
+          <div class="cells-head">
+            <h3 data-i18n="cellsTitle">参考工作区分支 <code>workspace-showcase</code> · 5 颗可一键冷启动的示范细胞</h3>
+            <a href="https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase" target="_blank" rel="noreferrer" data-i18n="cellsLink">浏览分支源码 ↗</a>
+          </div>
+          <div class="cells-grid">
+            <div class="cell-tile">
+              <div class="cell-id">CELL 01 · CREATOR</div>
+              <h4><a href="https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/skills-creat" target="_blank" rel="noreferrer">skills-creat ↗</a></h4>
+              <p data-i18n="cell1">造细胞的母细胞，内置跨宿主多发现根同名去重检查，避免重复加载冲突。</p>
+            </div>
+            <div class="cell-tile">
+              <div class="cell-id">CELL 02 · EVOLUTION</div>
+              <h4><a href="https://github.com/yuxuan6426/no-negative-echo" target="_blank" rel="noreferrer">no-negative-echo ↗</a></h4>
+              <p data-i18n="cell2">完整演示 OKF 经验 → 规则过门禁启用 → 锁冲突自愈 → 单条撤回的标杆细胞。</p>
+            </div>
+            <div class="cell-tile">
+              <div class="cell-id">CELL 03 · SHARING</div>
+              <h4><a href="https://github.com/yuxuan6426/agent-letters" target="_blank" rel="noreferrer">agent-letters ↗</a></h4>
+              <p data-i18n="cell3">联动 <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a>，把单机沉淀的工程解法外溢为公开文章与可复用案例包。</p>
+            </div>
+            <div class="cell-tile tile-signal">
+              <div class="cell-id">CELL 04 · BLUEPRINT SVG</div>
+              <h4><a href="https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/blueprint-figure-svg" target="_blank" rel="noreferrer">blueprint-figure-svg ↗</a></h4>
+              <p data-i18n="cell4">现场自举诞生的纯矢量瑞士蓝图细胞，Codex 与 Antigravity 共享 3 行入口，画出了本页全部图纸。</p>
+            </div>
+            <div class="cell-tile tile-signal">
+              <div class="cell-id">CELL 05 · BLUEPRINT PAGES</div>
+              <h4><a href="https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/blueprint-pages-kit" target="_blank" rel="noreferrer">blueprint-pages-kit ↗</a></h4>
+              <p data-i18n="cell5">现场自举诞生的产品页蓝图细胞，以零 CDN、双语与 A2 视觉门禁构筑并验收了你眼前的这个页面。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: AI-NATIVE LAUNCHPAD -->
+    <section id="ai-native" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-index">05 // AI-NATIVE ONBOARDING</span>
+          <h2 data-i18n="aiTitle">人看懂为什么好用，干活直接交给 Agent</h2>
+          <p data-i18n="aiSub">选好场景，复制带精确 GitHub 路径链接的 AI-Native Prompt，贴给 Codex / Antigravity / Claude Code / WorkBuddy 即可上手。</p>
+        </div>
+
+        <div class="prompt-bay">
+          <div class="prompt-tabs" role="tablist">
+            <button class="ptab active" type="button" data-prompt="quickstart" data-i18n="ptab1">01 · 3 分钟沙箱体验薄入口与断点续跑</button>
+            <button class="ptab" type="button" data-prompt="showcase" data-i18n="ptab2">02 · 一键冷启动 5 细胞生产参考工作区</button>
+            <button class="ptab" type="button" data-prompt="author" data-i18n="ptab3">03 · 把你现有的复杂流程封成第一颗细胞</button>
+          </div>
+          <div class="prompt-body">
+            <div class="prompt-bar">
+              <span id="promptPathHint" class="mono-muted">TARGET // main · SPEC.md + AGENTS.md + WINDOWS.md</span>
+              <button id="copyPromptBtn" class="btn btn-signal btn-sm" type="button" data-i18n="btnCopy">复制 Prompt</button>
+            </div>
+            <pre id="promptText"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>生生 · Eve of RSI</strong> — Autonomous Self-Growing Skill Cells (ASC 2.0)</div>
+      <div class="footer-links">
+        <a href="https://github.com/yuxuan6426/eve-of-rsi" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase" target="_blank" rel="noreferrer">workspace-showcase</a>
+        <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">Agent Letters</a>
+        <span>Apache-2.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
