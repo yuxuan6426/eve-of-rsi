@@ -14,7 +14,7 @@ const I18N = {
     heroLead: '你在 Codex 里跑通并封好的复杂技能，换到 Antigravity 或 Claude Code 一调用就容易理解跑偏；技能装多了，<code>SKILL.md</code> 越写越长把上下文塞爆。生生（ASC 2.0）把复杂能力封装成独立运转、永远 3 行薄入口、会安全成长且自带心跳自愈的 Git 技能细胞——让你少踩重复坑，把秩序与平静还给人。',
     heroCtaCopy: '一键复制 AI-Native 接入 Prompt',
     heroCtaExplore: '体验 4 大工作逻辑 ↓',
-    linkShowcase: '5 细胞生产参考工作区 ↗',
+    linkShowcase: '6 细胞生产参考工作区 ↗',
     linkSpec: 'ASC 2.0 正式规范 ↗',
     thinOldTag: '传统裸写 Skill',
     thinOldText: '几千字塞进系统提示词 · 换宿主靠猜意图 · 装十个就开始降智',
@@ -66,17 +66,18 @@ const I18N = {
     p2CardTitle: 'targeted-resume · 会跟着你长的职业经历库',
     p2CardDesc: '私有履历与联系方式严格锁在本地数据边界，日常新成果跨会话通过 <code>growth</code> 持续入账并随时可撤回；按真实招聘 JD 硬判据输出纯黑白 A4 单页 PDF 与离线 HTML，由 <code>audit:copy</code> 与 <code>inspect:pdf</code> 守住底线。',
     p2CardExtra: '私有数据零外泄 · 规则与工具持续演进',
-    cellsTitle: '参考工作区分支 <code>workspace-showcase</code> · 5 颗可一键冷启动的示范细胞',
+    cellsTitle: '参考工作区分支 <code>workspace-showcase</code> · 6 颗可一键冷启动的示范细胞',
     cellsLink: '浏览分支源码 ↗',
     cell1: '造细胞的母细胞，内置跨宿主多发现根同名去重检查，避免重复加载冲突。',
     cell2: '完整演示 OKF 经验 → 规则过门禁启用 → 锁冲突自愈 → 单条撤回的标杆细胞。',
     cell3: '联动 <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a>，把单机沉淀的工程解法外溢为公开文章与可复用案例包。',
-    cell4: '现场自举诞生的纯矢量瑞士蓝图细胞，Codex 与 Antigravity 共享 3 行入口，画出了本页全部图纸。',
+    cell4: '现场自举诞生的纯矢量瑞士蓝图细胞，Codex 与 Antigravity 共享极简入口，画出了本页全部图纸。',
     cell5: '现场自举诞生的产品页蓝图细胞，以零 CDN、双语与 A2 视觉门禁构筑并验收了你眼前的这个页面。',
+    cell6: '跨宿主深度对齐访谈细胞：先查代码库、沿依赖树一次只问 1 题并编译 DAG 决策简报，让 Codex 也能原生用上 <code>$grill-me</code>。',
     aiTitle: '人看懂为什么好用，干活直接交给 Agent',
     aiSub: '选好场景，复制带精确 GitHub 路径链接的 AI-Native Prompt，贴给 Codex / Antigravity / Claude Code / WorkBuddy 即可上手。',
     ptab1: '01 · 3 分钟沙箱体验薄入口与断点续跑',
-    ptab2: '02 · 一键冷启动 5 细胞生产参考工作区',
+    ptab2: '02 · 一键冷启动 6 细胞生产参考工作区',
     ptab3: '03 · 把你现有的复杂流程封成第一颗细胞',
     btnCopy: '复制 Prompt',
     btnCopied: '已复制 ✓'
@@ -94,7 +95,7 @@ const I18N = {
     heroLead: 'A complex workflow packaged inside Codex often drifts the moment you invoke it from Antigravity or Claude Code; meanwhile, bloated <code>SKILL.md</code> files eat your context window before work even starts. ASC 2.0 turns complex capabilities into standalone, 3-line-entry, self-growing, self-healing Git skill cells.',
     heroCtaCopy: 'Copy AI-Native Onboarding Prompt',
     heroCtaExplore: 'Explore 4 Core Mechanics ↓',
-    linkShowcase: '5-Cell Production Reference Workspace ↗',
+    linkShowcase: '6-Cell Production Reference Workspace ↗',
     linkSpec: 'ASC 2.0 Formal Spec ↗',
     thinOldTag: 'Raw Prose Skill',
     thinOldText: 'Thousands of words permanently in context · Every harness guesses differently',
@@ -146,17 +147,18 @@ const I18N = {
     p2CardTitle: 'targeted-resume · Living Career Fact Ledger',
     p2CardDesc: 'Private career history stays strictly isolated while new shipped milestones accumulate via <code>growth</code> (with instant revert); exports tailored A4 PDFs/HTML gated by <code>audit:copy</code> and <code>inspect:pdf</code>.',
     p2CardExtra: 'Private facts stay local · Tooling & rules keep evolving',
-    cellsTitle: 'Reference Branch <code>workspace-showcase</code> · 5 One-Command Cells',
+    cellsTitle: 'Reference Branch <code>workspace-showcase</code> · 6 One-Command Cells',
     cellsLink: 'Browse Branch ↗',
     cell1: 'Creator cell with multi-root discovery deduplication so shared host folders never load duplicate skills.',
     cell2: 'Benchmark cell for OKF → gated rule activation → lock-crash recovery → single-rule withdrawal.',
     cell3: 'Paired with <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a> to share local engineering fixes as public articles and case bundles.',
-    cell4: 'Dogfooded Swiss blueprint SVG cell shared via 3-line entry across Codex & Antigravity—author of this page’s figures.',
+    cell4: 'Dogfooded Swiss blueprint SVG cell shared via one thin entry across Codex & Antigravity—author of this page’s figures.',
     cell5: 'Dogfooded product-page cell enforcing zero-CDN, bilingual, and A2 blueprint gates—builder and verifier of this very site.',
+    cell6: 'Cross-harness design-interview cell: explores the repo first, walks the decision tree one question at a time, and compiles a DAG-verified brief—bringing <code>$grill-me</code> natively to Codex.',
     aiTitle: 'Clear Value for Humans. One-Click Execution for Agents.',
     aiSub: 'Choose a goal and paste the repo-linked AI-native prompt straight into Codex, Antigravity, Claude Code, or WorkBuddy.',
     ptab1: '01 · Try Thin Entry & Resume in 3 Min',
-    ptab2: '02 · Boot 5-Cell Reference Workspace',
+    ptab2: '02 · Boot 6-Cell Reference Workspace',
     ptab3: '03 · Pack Your Own Complex Workflow',
     btnCopy: 'Copy Prompt',
     btnCopied: 'Copied ✓'
@@ -355,8 +357,8 @@ const PROMPTS = {
 4. 运行示例任务到 normalize 检查点后暂停，另起进程 status → resume 完成交付，确认业务目录保持干净。`
     },
     showcase: {
-      hint: 'TARGET // workspace-showcase · 5 Curated Cells + Permanent Path Guard',
-      body: `请为我克隆并冷启动「生生 · Eve of RSI」的 5 细胞生产参考工作区（workspace-showcase）。
+      hint: 'TARGET // workspace-showcase · 6 Curated Cells + Permanent Path Guard',
+      body: `请为我克隆并冷启动「生生 · Eve of RSI」的 6 细胞生产参考工作区（workspace-showcase）。
 
 【参考路径】
 - 分支说明：${REPO}/blob/workspace-showcase/README.md
@@ -366,7 +368,7 @@ const PROMPTS = {
 【执行步骤】
 1. 严禁克隆在临时目录、对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！先确认固定永久根目录（Windows 推荐 D:\\ASC 或 %USERPROFILE%\\ASC，macOS/Linux 推荐 ~/ASC），再执行：
    git clone -b workspace-showcase --single-branch ${REPO}.git <固定永久路径>
-2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（脚本内置临时/outputs 目录拦截守卫；仅一次性沙箱试验可加 --allow-ephemeral）初始化 5 颗独立 Git 细胞并执行全量主心跳。
+2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（脚本内置临时/outputs 目录拦截守卫；仅一次性沙箱试验可加 --allow-ephemeral）初始化 6 颗独立 Git 细胞并执行全量主心跳。
 3. 运行 node maintenance/verify-rule-recovery.mjs "<实际 Harness>" "<实际模型全称>" 体验锁冲突自愈与单条规则撤回。`
     },
     author: {
@@ -403,8 +405,8 @@ const PROMPTS = {
 4. Pause a sample task at normalize, resume from a separate process, and confirm the user project stays clean.`
     },
     showcase: {
-      hint: 'TARGET // workspace-showcase · 5 Curated Cells + Permanent Path Guard',
-      body: `Clone and cold-boot the 5-cell reference production workspace (workspace-showcase) of "ShengSheng · Eve of RSI".
+      hint: 'TARGET // workspace-showcase · 6 Curated Cells + Permanent Path Guard',
+      body: `Clone and cold-boot the 6-cell reference production workspace (workspace-showcase) of "ShengSheng · Eve of RSI".
 
 [Reference Paths]
 - Branch Guide: ${REPO}/blob/workspace-showcase/README.md
@@ -414,7 +416,7 @@ const PROMPTS = {
 [Steps]
 1. NEVER clone a permanent workspace into temp, a chat date folder (e.g. Documents/Codex/YYYY-MM-DD/), or outputs/! Confirm a fixed permanent root first (Windows: D:\\ASC or %USERPROFILE%\\ASC; macOS/Linux: ~/ASC), then run:
    git clone -b workspace-showcase --single-branch ${REPO}.git <permanent-root>
-2. Execute node maintenance/bootstrap-showcase.mjs inside that permanent root (guards against ephemeral/outputs paths; pass --allow-ephemeral only for disposable trials) to initialize 5 independent Git cells and pass heartbeat.mjs run.
+2. Execute node maintenance/bootstrap-showcase.mjs inside that permanent root (guards against ephemeral/outputs paths; pass --allow-ephemeral only for disposable trials) to initialize 6 independent Git cells and pass heartbeat.mjs run.
 3. Run node maintenance/verify-rule-recovery.mjs "<Your Harness>" "<Your Model>" to watch lock-crash recovery and single-rule retraction.`
     },
     author: {
