@@ -1,0 +1,13 @@
+{
+  "name": "grill-me",
+  "description": "Interview the user relentlessly one question at a time along the design decision tree (explore codebase first, lead with a recommended default, adapt cleanly to Codex / Antigravity / Claude Code / terminal) and compile a verifiable alignment brief before execution.",
+  "files": [
+    "lib/decision-tree.mjs",
+    "compile-brief.mjs",
+    "references/interview-protocol.md",
+    "references/harness-tool-map.md",
+    "okf/one-question-at-a-time.md",
+    "okf/explore-before-asking.md",
+    "fixtures/sample-interview.json"
+  ]
+}

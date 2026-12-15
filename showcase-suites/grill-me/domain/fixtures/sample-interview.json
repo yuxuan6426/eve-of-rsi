@@ -1,0 +1,49 @@
+{
+  "goal": "Package a cross-harness structured design-interview workflow into an ASC 2.0 cell",
+  "harness": "Codex / Google Antigravity",
+  "codebaseFacts": [
+    "Checked shared discovery root ~/.agents/skills via check-host: zero naming conflict for grill-me",
+    "Verified Node.js 24+ and Git identity are configured locally"
+  ],
+  "decisions": [
+    {
+      "id": "scope",
+      "turn": 1,
+      "question": "Should the cell stay pure prose or include a deterministic alignment-brief compiler?",
+      "options": [
+        "Protocol + deterministic decision-tree validator & brief compiler",
+        "Pure prose guide only"
+      ],
+      "recommended": "Protocol + deterministic decision-tree validator & brief compiler",
+      "chosen": "Protocol + deterministic decision-tree validator & brief compiler",
+      "rationale": "Deterministic DAG validation and policy gates ensure consistent alignment quality across harnesses."
+    },
+    {
+      "id": "boundary",
+      "turn": 2,
+      "dependsOn": ["scope"],
+      "question": "Where should interview transcripts and generated briefs live?",
+      "options": [
+        "Inside the user project directory (cell stays spotless)",
+        "Inside the skill cell repository"
+      ],
+      "recommended": "Inside the user project directory (cell stays spotless)",
+      "chosen": "Inside the user project directory (cell stays spotless)",
+      "rationale": "Follows ASC 2.0 twin-boundary ownership so project artifacts never pollute the reusable cell."
+    },
+    {
+      "id": "rollout",
+      "turn": 3,
+      "dependsOn": ["boundary"],
+      "question": "How should the cell be exposed to both Codex and Antigravity?",
+      "options": [
+        "Single binding in shared ~/.agents/skills root",
+        "Duplicate bindings in ~/.codex/skills and ~/.agents/skills"
+      ],
+      "recommended": "Single binding in shared ~/.agents/skills root",
+      "chosen": "Single binding in shared ~/.agents/skills root",
+      "rationale": "Avoids duplicate skill discovery while keeping both harnesses synced on one thin SKILL.md stub."
+    }
+  ],
+  "openBlockers": []
+}
