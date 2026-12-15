@@ -34,7 +34,7 @@
 | 你正在被折磨的问题 | 生生（ASC 2.0）怎么解决 | 用了之后带来的实际好处 |
 | :--- | :--- | :--- |
 | **1. 换个 Harness 就跑偏** | 把步骤、输入输出契约、环境与验收抽离出提示词，固化进统一协议与独立细胞 CLI | **一次封装，全宿主同义执行**：Codex 封好的复杂技能，切到 Antigravity / Claude Code / WorkBuddy 走同一套协议，绝不靠模型临场猜意图 |
-| **2. `SKILL.md` 越写越长，塞爆上下文** | 注册到任何宿主目录的永远只有 **3 行极简薄入口**，只写触发条件与细胞路径 | **常驻零负担、按需逐层加载**：平时几乎不占 Token；只有真正命中任务时，才按需展开 `GUIDE.md`、运行说明与相关经验，装几十个技能依然不降智 |
+| **2. `SKILL.md` 越写越长，塞爆上下文** | 注册到任何宿主目录的永远只有**极简薄入口**（正文仅 1 行指令，含元信息与归属标记共 7 行 / ~200 字节） | **常驻零负担、按需逐层加载**：平时几乎不占 Token；只有真正命中任务时，才按需展开 `GUIDE.md`、运行说明与相关经验，装几十个技能依然不降智 |
 | **3. 依赖打架、临时文件弄脏业务项目** | **套件内跑工作区，业务留在项目**：运行环境、临时作业与写锁隔离在细胞内部 `.local/`，项目只放输入、检查点与成品 | **目录极度干净、隐私绝不混入、迁机秒复现**：删改项目不伤技能，升级技能不脏项目；不同技能的 Python / Node 依赖互不冲突，换台电脑克隆细胞仓即可冷启动 |
 | **4. 教过的坑明天忘，改了又怕改坏** | 验收通过后自动把有效方法写进细胞自有 **OKF 经验库**；想改变行为的新规则须先闯过全量验收门禁再原子启用 | **能力真的越用越强，且随时可逆**：经验跨会话跨宿主复用；规则不通过门禁绝不上线，上线后可随时单条撤回，且正在跑的旧任务不受影响 |
 | **5. 入口漂移、环境坏了没人管** | 每个细胞自带 `pulse` 自检自愈，主 `heartbeat` 按 12h/24h 节拍静默看护全部细胞 | **免保姆运维、故障严格隔离**：宿主升级弄丢入口、虚拟环境被删、任务中途强退都能自动修复或断点 `resume`，坏一颗细胞绝不拖垮整个工作区 |
@@ -55,9 +55,11 @@
 【执行步骤】
 1. 核对本机具备 Node.js 24+、Git 与有效 Git 提交身份；克隆仓库并执行 npm run verify 确认环境就绪。
 2. 将 ASC_HARNESS 与 ASC_MODEL 设为本次实际 Harness 全称与完整模型名。
-3. 在独立实验目录派生母细胞（skills-creat）与主心跳（hub），封装示例文本细胞（text-report），绑定临时宿主目录（观察生成的 3 行极简 SKILL.md），并完成首轮心跳体检。
+3. 先明确区分「一次性体验」还是「长期正式部署」：
+   - 一次性体验：在临时沙箱派生母细胞（skills-creat）与主心跳（hub），封装示例文本细胞（text-report），仅绑定临时宿主目录（不要写入正式 ~/.agents/skills），给我看生成的极简薄入口 SKILL.md（正文 1 行，含元信息共 7 行）并完成首轮心跳体检。
+   - 长期正式部署：严禁放在临时目录、对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！先与我确认固定永久根目录（Windows 推荐 D:\ASC 或 %USERPROFILE%\ASC，macOS/Linux 推荐 ~/ASC），再部署并绑定正式宿主目录。
 4. 创建示例项目任务，运行到 normalize 检查点后暂停；另起独立进程先查 status 再 resume 完成交付，核对业务项目目录保持干净且产物指纹与 task.json 一致。
-5. 完成后汇报实验路径、生成的薄入口内容，以及把我现有技能迁入本机 ASC 工作区的建议。
+5. 完成后汇报实际路径、生成的薄入口内容，以及把我现有技能迁入本机固定 ASC 工作区的建议。
 ```
 
 ## 它到底是怎么运转的？（自生长闭环蓝图）
@@ -70,10 +72,10 @@
   </picture>
 </p>
 
-> 连你此刻看到的整套瑞士蓝图头图与架构图，也是我们在打磨这份仓库时当场封装出的独立细胞 [`blueprint-figure-svg`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/blueprint-figure-svg) 自举生成并经 2× 无头渲染审校完成的——注册进 `~/.agents/skills` 后，Codex 与 Antigravity 共享同一份 3 行入口，立刻可用。
+> 连你此刻看到的整套瑞士蓝图头图与架构图，也是我们在打磨这份仓库时当场封装出的独立细胞 [`blueprint-figure-svg`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/blueprint-figure-svg) 自举生成并经 2× 无头渲染审校完成的——注册进 `~/.agents/skills` 后，Codex 与 Antigravity 共享同一份极简薄入口，立刻可用。
 
 核心工作逻辑只有三句话：
-1. **薄入口接入**：宿主只加载 3 行 `SKILL.md`；命中任务时才按需读取细胞内的 `GUIDE.md`、`ASC-RUN.md` 与相关 OKF 经验。
+1. **薄入口接入**：宿主只加载正文 1 行的极简 `SKILL.md`（含元信息与归属注释共 7 行 / ~200 字节）；命中任务时才按需读取细胞内的 `GUIDE.md`、`ASC-RUN.md` 与相关 OKF 经验。
 2. **双边界隔离**：细胞在自己的 `.local/` 锁环境与临时区里干活，绝不污染业务项目；业务项目干净持有输入、检查点（`.asc/tasks/`）与最终成品，随时支持跨会话、跨宿主 `resume`。
 3. **可逆自生长**：交付前复盘新经验写入 `domain/okf/`；需要升级行为规则时先跑全量领域验收，通过才原子推进 `refs/asc/live`，不满意可单条撤回；主心跳 `heartbeat` 静默巡检并修复漂移。
 
@@ -92,7 +94,7 @@
 【要求】
 1. 帮我规划 domain/ 显式清单（skill.json、adapter.mjs、guide.md、okf/index.md），将运行环境与临时工作区隔离在细胞内，业务输入与交付留在用户项目。
 2. 编写可自动执行的 verify 与 test 门禁，确保未声明的本地凭据或 .env 永不入包。
-3. 使用独立 skills-creat 完成 pack 封装、检查 3 行薄入口生成与跨进程断点续跑，并汇报结果。
+3. 使用独立 skills-creat 完成 pack 封装、检查极简薄入口生成与跨进程断点续跑，并汇报结果。
 ```
 
 </details>
@@ -145,8 +147,9 @@
 - 规则故障恢复演练：https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
 
 【执行步骤】
-1. 执行 git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git eve-of-rsi-workspace。
-2. 进入目录运行 node maintenance/bootstrap-showcase.mjs，将 showcase-suites/ 初始化为 suites/ 下的五颗独立 Git 细胞并执行全量主心跳。
+1. 严禁把正式工作区克隆在临时目录、当前对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！先确认固定永久根目录（Windows 推荐 D:\ASC 或 %USERPROFILE%\ASC，macOS/Linux 推荐 ~/ASC），再执行：
+   git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git <固定永久路径>
+2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（脚本内置临时/outputs 目录路径守卫，确保工作区落在正式路径；一次性沙箱演练可显式加 --allow-ephemeral），将 showcase-suites/ 初始化为 suites/ 下的五颗独立 Git 细胞并执行全量主心跳。
 3. 运行 node maintenance/verify-rule-recovery.mjs "<当前 Harness 全称>" "<当前模型全称>" 体验锁冲突自动恢复与单条规则撤回。
 ```
 
@@ -170,7 +173,7 @@ actor=(--harness "$ASC_HARNESS" --model "$ASC_MODEL")
 node create.mjs creator --out "$demo_dir/skills-creat" "${actor[@]}"
 node create.mjs hub --out "$demo_dir/hub" "${actor[@]}"
 
-# 2. 封装独立文本细胞、绑定宿主（生成 3 行薄入口）并体检
+# 2. 封装独立文本细胞、绑定宿主（生成极简薄入口）并体检
 cd "$demo_dir"
 node skills-creat/asc.mjs pack --source skills-creat/example --out text-report "${actor[@]}"
 node text-report/asc.mjs bind --host ./host-skills
@@ -188,7 +191,7 @@ node ../text-report/asc.mjs resume --project . --task count
 cat result.json
 ```
 
-你将亲眼看到宿主目录里极简的 3 行 `SKILL.md`、项目内自动留档的 `.asc/tasks/count/task.json` 检查点，以及跨进程续跑后的准确交付 `{"lines":2,"characters":2}`。如需跑完整自动化验证套件，在仓库根目录执行 `npm test`。
+你将亲眼看到宿主目录里极简的 `SKILL.md`（正文仅 1 行，含元信息与归属注释共 7 行）、项目内自动留档的 `.asc/tasks/count/task.json` 检查点，以及跨进程续跑后的准确交付 `{"lines":2,"characters":2}`。如需跑完整自动化验证套件，在仓库根目录执行 `npm test`。
 
 ## 文档导航
 
