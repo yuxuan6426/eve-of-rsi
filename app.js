@@ -349,11 +349,13 @@ const PROMPTS = {
 【执行步骤】
 1. 核对本机具备 Node.js 24+、Git 与有效 Git 提交身份；克隆仓库并执行 npm run verify。
 2. 将 ASC_HARNESS 与 ASC_MODEL 设为本次实际 Harness 全称与完整模型名。
-3. 在独立实验目录派生 skills-creat 与 hub，封装示例文本细胞（text-report），绑定临时宿主目录并给我看生成的 3 行薄入口 SKILL.md，完成首轮心跳体检。
+3. 明确区分「一次性体验」与「正式长期部署」：
+   - 一次性体验：在临时沙箱派生 skills-creat 与 hub，封装 text-report，仅绑定临时宿主目录（不要写入正式 ~/.agents/skills），给我看生成的极简薄入口 SKILL.md（正文 1 行，含元信息共 7 行）并完成首轮心跳体检。
+   - 长期正式部署：严禁放在临时目录、对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！先确认固定永久路径（Windows 推荐 D:\\ASC 或 %USERPROFILE%\\ASC，macOS/Linux 推荐 ~/ASC）再部署。
 4. 运行示例任务到 normalize 检查点后暂停，另起进程 status → resume 完成交付，确认业务目录保持干净。`
     },
     showcase: {
-      hint: 'TARGET // workspace-showcase · 5 Curated Cells + Self-Heal',
+      hint: 'TARGET // workspace-showcase · 5 Curated Cells + Permanent Path Guard',
       body: `请为我克隆并冷启动「生生 · Eve of RSI」的 5 细胞生产参考工作区（workspace-showcase）。
 
 【参考路径】
@@ -362,13 +364,14 @@ const PROMPTS = {
 - 故障恢复演练：${REPO}/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
 
 【执行步骤】
-1. 执行 git clone -b workspace-showcase --single-branch ${REPO}.git eve-of-rsi-workspace。
-2. 运行 node maintenance/bootstrap-showcase.mjs 初始化 5 颗独立 Git 细胞并执行全量主心跳。
+1. 严禁克隆在临时目录、对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！先确认固定永久根目录（Windows 推荐 D:\\ASC 或 %USERPROFILE%\\ASC，macOS/Linux 推荐 ~/ASC），再执行：
+   git clone -b workspace-showcase --single-branch ${REPO}.git <固定永久路径>
+2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（脚本内置临时/outputs 目录拦截守卫；仅一次性沙箱试验可加 --allow-ephemeral）初始化 5 颗独立 Git 细胞并执行全量主心跳。
 3. 运行 node maintenance/verify-rule-recovery.mjs "<实际 Harness>" "<实际模型全称>" 体验锁冲突自愈与单条规则撤回。`
     },
     author: {
       hint: 'TARGET // creator/AUTHORING.md + examples/',
-      body: `请按「生生 · Eve of RSI（ASC 2.0）」协议，把我当前项目的复杂工作流封装成一颗跨 Harness 零偏移、永远 3 行薄入口的自生长细胞。
+      body: `请按「生生 · Eve of RSI（ASC 2.0）」协议，把我当前项目的复杂工作流封装成一颗跨 Harness 零偏移、极简薄入口的自生长细胞。
 
 【参考路径】
 - 领域包编写契约：${REPO}/blob/main/creator/AUTHORING.md
@@ -377,13 +380,13 @@ const PROMPTS = {
 
 【要求】
 1. 规划 domain/ 显式清单，将运行环境与临时工作区隔离在细胞 .local/，业务输入与成品留在用户项目。
-2. 编写 verify 与 test 门禁并阻断未声明的 .env 凭据，使用 skills-creat 封装并验证跨进程 resume。`
+2. 编写 verify 与 test 门禁并阻断未声明的 .env 凭据，使用 skills-creat 封装到固定永久工作区并验证跨进程 resume。`
     }
   },
   en: {
     quickstart: {
       hint: 'TARGET // main · SPEC.md + AGENTS.md + WINDOWS.md',
-      body: `Please set up and walk me through "ShengSheng · Eve of RSI (ASC 2.0)" in an isolated sandbox.
+      body: `Please set up and walk me through "ShengSheng · Eve of RSI (ASC 2.0)".
 
 [Reference Paths]
 - Repository: ${REPO}
@@ -394,11 +397,13 @@ const PROMPTS = {
 [Steps]
 1. Verify Node.js 24+, Git, and Git identity; clone and pass npm run verify.
 2. Set ASC_HARNESS and ASC_MODEL to your actual full harness and model names.
-3. Derive skills-creat and hub in a temp folder, pack text-report, bind a trial host (show me the 3-line SKILL.md), and run heartbeat.
+3. Keep disposable sandboxes strictly separate from permanent workspaces:
+   - Sandbox trial: derive skills-creat and hub in a temp folder, pack text-report, bind ONLY a trial host folder (never real ~/.agents/skills), show me the ultra-thin SKILL.md (1 instruction line, 7 lines total), and run heartbeat.
+   - Permanent deployment: NEVER place a long-lived workspace in temp, a chat date folder (e.g. Documents/Codex/YYYY-MM-DD/), or outputs/! Confirm a permanent root first (Windows: D:\\ASC or %USERPROFILE%\\ASC; macOS/Linux: ~/ASC).
 4. Pause a sample task at normalize, resume from a separate process, and confirm the user project stays clean.`
     },
     showcase: {
-      hint: 'TARGET // workspace-showcase · 5 Curated Cells + Self-Heal',
+      hint: 'TARGET // workspace-showcase · 5 Curated Cells + Permanent Path Guard',
       body: `Clone and cold-boot the 5-cell reference production workspace (workspace-showcase) of "ShengSheng · Eve of RSI".
 
 [Reference Paths]
@@ -407,8 +412,9 @@ const PROMPTS = {
 - Fault Recovery Drill: ${REPO}/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
 
 [Steps]
-1. Run git clone -b workspace-showcase --single-branch ${REPO}.git eve-of-rsi-workspace.
-2. Execute node maintenance/bootstrap-showcase.mjs to initialize 5 independent Git cells and pass heartbeat.mjs run.
+1. NEVER clone a permanent workspace into temp, a chat date folder (e.g. Documents/Codex/YYYY-MM-DD/), or outputs/! Confirm a fixed permanent root first (Windows: D:\\ASC or %USERPROFILE%\\ASC; macOS/Linux: ~/ASC), then run:
+   git clone -b workspace-showcase --single-branch ${REPO}.git <permanent-root>
+2. Execute node maintenance/bootstrap-showcase.mjs inside that permanent root (guards against ephemeral/outputs paths; pass --allow-ephemeral only for disposable trials) to initialize 5 independent Git cells and pass heartbeat.mjs run.
 3. Run node maintenance/verify-rule-recovery.mjs "<Your Harness>" "<Your Model>" to watch lock-crash recovery and single-rule retraction.`
     },
     author: {
@@ -422,13 +428,14 @@ const PROMPTS = {
 
 [Requirements]
 1. Define explicit domain/ manifests keeping locked runtimes/temp jobs inside .local/ and user work files in projects.
-2. Add verify/test gates excluding .env secrets, pack via skills-creat, and confirm cross-process resume.`
+2. Add verify/test gates excluding .env secrets, pack via skills-creat into a permanent ASC workspace, and confirm cross-process resume.`
     }
   }
 };
 
-let lang = 'zh';
-let theme = 'light';
+const urlParams = new URLSearchParams(window.location.search);
+let lang = urlParams.get('lang') === 'en' ? 'en' : 'zh';
+let theme = urlParams.get('theme') === 'dark' ? 'dark' : 'light';
 let dayIdx = 0;
 let activePanel = 'portable';
 let activeHarness = 'Antigravity';
@@ -557,5 +564,5 @@ document.querySelectorAll('.ptab').forEach(b => b.addEventListener('click', () =
 document.getElementById('copyPromptBtn').addEventListener('click', e => copyText(PROMPTS[lang][promptKey].body, e.currentTarget));
 document.getElementById('heroCopyBtn').addEventListener('click', e => copyText(PROMPTS[lang].quickstart.body, e.currentTarget));
 
-applyTheme('light');
+applyTheme(theme);
 applyLang();
