@@ -1,6 +1,13 @@
 {
   "name": "media-evidence",
   "description": "分析参考媒体、授权素材或本机视频，交付带时间码和来源的拆解、素材清单与拍摄说明。",
+  "exports": [
+    {
+      "contract": "asc.media.evidence-pack@1",
+      "kind": "artifact",
+      "summary": "Timecoded shot breakdown, media probe evidence, and sourced production manifest"
+    }
+  ],
   "files": [
     "unit.mjs",
     "tools.json",

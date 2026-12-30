@@ -1,6 +1,26 @@
 {
   "name": "oss-launch-kit",
-  "description": "End-to-end zero-to-launch open-source release conductor (design alignment, privacy/license/link preflight gates, bilingual docs, private staging review, single-commit public launch, GitHub Pages & Release live checks, and social launch packs) with loose composition of grill-me and blueprint cells.",
+  "description": "End-to-end zero-to-launch open-source release conductor (design alignment, privacy/license/link preflight gates, bilingual docs, private staging review, single-commit public launch, GitHub Pages & Release live checks, and social launch packs).",
+  "consumes": [
+    {
+      "contract": "asc.align.decision-brief@1",
+      "provider": "grill-me",
+      "optional": true,
+      "fallback": "Walk the built-in single-question decision checklist inline before staging"
+    },
+    {
+      "contract": "asc.svg.blueprint-a2@1",
+      "provider": "blueprint-figure-svg",
+      "optional": true,
+      "fallback": "Deliver clean static documentation without custom vector hero/architecture diagrams"
+    },
+    {
+      "contract": "asc.web.blueprint-pages@1",
+      "provider": "blueprint-pages-kit",
+      "optional": true,
+      "fallback": "Skip orphan gh-pages product site and publish repository documentation + Release only"
+    }
+  ],
   "files": [
     "lib/launch-audit.mjs",
     "preflight.mjs",

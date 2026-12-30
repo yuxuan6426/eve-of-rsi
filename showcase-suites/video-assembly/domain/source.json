@@ -1,10 +1,10 @@
 {
   "sourceHashes": {
-    "original/scripts/assemble.py": "971c8dcd0511654d89ab483cb17bb4bc150a65b2dbbf89f2e936938ed97a2582",
+    "original/scripts/assemble.py": "24ad31d810b871eb9a9ab638ebe16eade77e4f1458bdd1d37178db8196b1c276",
     "original/scripts/music.py": "e24579c99dcbb7f21c285565866a5451e2de3325677e2435bf8bfab0f09f5169",
-    "original/scripts/music_v2.py": "37168360eafbf7507ed21bf8824a20877a87a3229fb67c4b89233c9d4849585e",
-    "original/scripts/music_adapter.py": "8951d0425e5654fa5688022aa826b4fe7492e7a2ffbd6bec746963b27af09cd2",
-    "original/music-toolchain.json": "c7f45fee2ff9128aa362c5c7ef48bf07436b53095cc5d3ce15d7f27408495607",
+    "original/scripts/music_v2.py": "63c9a1d6cd28d89ce7ab167cb44721a09a7ad7dc0e4b4f402a471f1419ee07c1",
+    "original/scripts/music_adapter.py": "01078007af55aa6487f5d0f8063df4ac473392414a9026c9992678257f516ef1",
+    "original/music-toolchain.json": "bec9bd06472b6d50fc60b70f46ff009578037b78b6c0e87ef5daae105260f923",
     "original/examples/music-demo-score.json": "118914bdb151500d565f7e7de458e8a145f809c120821b0ceb8d41fe362e75e2",
     "original/examples/music-smoke-score.json": "69724a5ec29d6791f7fd50afb650e4f01b50805e730e5ad926996e2206b854cf"
   }

@@ -76,7 +76,8 @@ export async function task(ctx, op, opts) {
         save(file, record);
         if (step.name === opts.until) return record;
       }
-      await adapter.verify(readFileSync(previous), { rules, runtime });
+      const accepted = await adapter.verify(readFileSync(previous), { rules, runtime });
+      ensure(accepted !== false, 'Domain verification rejected the output');
       if (existsSync(output)) ensure(hashFile(output) === hashFile(previous), 'Output conflict');
       else write(output, readFileSync(previous), { createOnly: true });
       record.result = artifact(project, output);

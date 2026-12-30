@@ -15,7 +15,7 @@ function kit = prl_fig_kit()
 %                  2x 24-bit TrueColor lossless animated WebP + compatible GIF
 %
 % Example:
-%   addpath('D:/matlab-prl-figure-kit/matlab');
+%   addpath('<kit-root>/matlab');
 %   kit = prl_fig_kit();
 %   fig = kit.initFigure();
 %   ax  = axes(fig, 'Position', [0.10 0.17 0.85 0.58]);

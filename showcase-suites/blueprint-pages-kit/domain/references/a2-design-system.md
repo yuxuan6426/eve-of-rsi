@@ -1,6 +1,6 @@
 # A2 锐利工程蓝图视觉系统规范
 
-`blueprint-pages-kit` 采用与 `blueprint-figure-svg` 100% 同频的 **A2 锐利工程蓝图美学**，确保 GitHub 首页图、架构图与独立 `gh-pages` 产品页形成统一的高级工业设计语言。
+`blueprint-pages-kit` 采用统一的 **A2 锐利工程蓝图美学**，确保仓库头图、纯矢量架构图资产与独立 `gh-pages` 产品页保持一致的工业设计语言。
 
 ## 核心视觉基元
 

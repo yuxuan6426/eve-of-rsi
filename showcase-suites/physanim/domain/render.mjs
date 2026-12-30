@@ -4,7 +4,7 @@
  */
 import { createRequire } from "node:module";
 import { dirname, extname, isAbsolute, join, resolve } from "node:path";
-import { mkdir, readFile, writeFile, unlink, link } from "node:fs/promises";
+import { mkdir, readFile, writeFile, unlink, link, copyFile, constants } from "node:fs/promises";
 import { spawn, execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { promisify } from "node:util";
@@ -760,7 +760,11 @@ export async function render(payload, file, opts = {}) {
     else await paint(payload, path, format, opts);
     const info = await verifyFile(path, { ...scene, proof: !!opts.proof });
     opts.signal?.throwIfAborted();
-    await link(path, file);
+    try { await link(path, file); }
+    catch (err) {
+      if (!["EPERM","EACCES","EXDEV","ENOTSUP","ENOSYS"].includes(err.code)) throw err;
+      await copyFile(path, file, constants.COPYFILE_EXCL);
+    }
     if (format === "html") opts.onProgress?.(1);
     return info;
   } finally {

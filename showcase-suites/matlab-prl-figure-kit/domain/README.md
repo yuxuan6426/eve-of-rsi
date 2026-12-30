@@ -17,7 +17,7 @@ ASC v1.1 独立轻耦合套件 · 纯转发轻链接 `SKILL.md` · 脉搏自愈�
 
 【安装步骤】
 1. 阅读 AGENTS.md、README.md 及 references/zh-CN/index.md。
-2. 确保全局已安装 no-negative-echo（https://github.com/yuxuan6426/no-negative-echo），执行 npm run link-harnesses 绑定指针并装载多宿主纯轻链接。
+2. 执行 npm run link-harnesses 绑定指针并装载多宿主纯轻链接。
 3. 运行 scripts/setup-env.ps1 或 scripts/setup-env.sh，确认 npm run audit && npm run acceptance && npm run build 全部通过。
 4. 运行 npm run pulse 完成首轮脉搏自检（如已部署主心跳目录，可将其注册入 hub-registry.json）。
 ```
@@ -26,7 +26,7 @@ ASC v1.1 独立轻耦合套件 · 纯转发轻链接 `SKILL.md` · 脉搏自愈�
 
 - `npm run link-harnesses`：向 Antigravity（`~/.agents/skills/`）、Codex（`~/.codex/skills/`）、Claude Code（`~/.claude/skills/`）装载单文件纯转发 `SKILL.md`。
 - `npm run audit:matlab -- <script.m>`：静态门禁校验 MATLAB 脚本是否违反 PRL 字体、渲染器、箭头或动图规范。
-- MATLAB 直接调用：`addpath('D:/matlab-prl-figure-kit/matlab'); kit = prl_fig_kit();`（可运行 `prl_demo('', true)` 验证本机双语静态图与 2× 无损 WebP 动图闭环）。
+- MATLAB 直接调用：`addpath('<kit-root>/matlab'); kit = prl_fig_kit();`（可运行 `prl_demo('', true)` 验证本机双语静态图与 2× 无损 WebP 动图闭环）。
 - `npm run pulse`：执行轻链接自愈、缓存清理、`audit` 体检与收件箱全自动做梦合入（附快照回滚保护）。
 - `npm run growth -- <init|link-workspace|add|list|merge|revert|reject>`：跨会话资产账本管理。
 - `npm run audit && npm run acceptance && npm run build && npm run package:release`：全量校验与双 ZIP 归档。

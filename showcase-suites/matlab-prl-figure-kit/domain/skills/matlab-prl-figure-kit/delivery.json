@@ -19,11 +19,6 @@
         "type": "command",
         "name": "node"
       }
-    },
-    {
-      "id": "no-negative-echo",
-      "kind": "input",
-      "handling": "Recommended orthogonal meta-skill from https://github.com/yuxuan6426/no-negative-echo; degrades gracefully if absent."
     }
   ]
 }

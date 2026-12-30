@@ -1,7 +1,5 @@
 # ASC 2 套件
 
-Sculta 建模完成后默认生成离线 Three.js 交互网页并打开，包含通过 MCP 或脚本导出最终 GLB 的任务。执行细节见领域用法。
-
 首次加载本技能时，先读 [ASC 运行说明](ASC-RUN.md)，再读 [领域用法](domain/guide.md) 和 [OKF 索引](domain/okf/index.md)。运行说明适用于标准流程和自建脚本。使用 Windows 时从业务项目执行以下命令，将变量改为本套件入口的绝对路径。
 
 ~~~powershell

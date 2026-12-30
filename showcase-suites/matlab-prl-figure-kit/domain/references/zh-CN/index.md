@@ -2,7 +2,7 @@
 
 本目录是 `matlab-prl-figure-kit` 唯一的中文业务规范真身。各宿主（Antigravity / Codex / Claude Code）中的全局 `SKILL.md` 均为纯轻链接转发桩。
 
-同步启用 `no-negative-echo`，按任务场景阅读对应分册：
+按任务场景阅读对应分册：
 
 | 任务场景 | 必读分册 | 配套工具 / 脚本 |
 | --- | --- | --- |

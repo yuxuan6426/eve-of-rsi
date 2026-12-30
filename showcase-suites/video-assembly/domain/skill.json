@@ -1,6 +1,33 @@
 {
   "name": "video-assembly",
   "description": "从画面、旁白、配乐和字幕生成成片、时间线以及剪映草稿计划。",
+  "exports": [
+    {
+      "contract": "asc.video.assembled-pack@1",
+      "kind": "artifact",
+      "summary": "Assembled MP4 video, aligned timeline JSON, and draft assembly plan"
+    }
+  ],
+  "consumes": [
+    {
+      "contract": "asc.audio.wav-48k@1",
+      "provider": "music-production",
+      "optional": true,
+      "fallback": "Pass pre-rendered 48kHz BGM WAV via --file or narration-only via --no-music"
+    },
+    {
+      "contract": "asc.audio.music-score@1",
+      "provider": "music-production",
+      "optional": true,
+      "fallback": "Pass pre-rendered WAV via --file or narration-only via --no-music"
+    },
+    {
+      "contract": "asc.audio.music-studio@1",
+      "provider": "music-production",
+      "optional": true,
+      "fallback": "Pass pre-rendered WAV via --file or narration-only via --no-music"
+    }
+  ],
   "files": [
     "original/scripts/assemble.py",
     "original/scripts/music.py",

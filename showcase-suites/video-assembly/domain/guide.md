@@ -5,6 +5,4 @@
     node <suite>/domain/unit.mjs assemble --project JOB --voice VOICE --music MIX --cues CUES
     node <suite>/domain/unit.mjs mix create --dialogue WAV --cues CUES --output MIX --file MUSIC
 
-原 PowerShell 路径参加兼容测试。使用 --score 时，通过 --root 指定已重建的乐谱运行目录及配置，工具会核对原乐谱引擎的提交和源码指纹。
-
-> 边界说明：生产链路默认交付成片、时间线与剪映草稿计划文件，不自动串联处于开发态隔离（`registry-dev.json`）的 `jianying-draft-collab`。
+原 PowerShell 路径参加兼容测试。使用 --score 时，通过公开契约或 --root 指定已配置的乐谱运行环境，工具按公开 studio 契约校验乐谱与音色库；交付包含成片、对齐时间线及草稿计划文件。

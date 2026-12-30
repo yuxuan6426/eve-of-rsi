@@ -9,7 +9,7 @@
 3. 将最终脚本交给固定入口，从用户项目执行，参数依次为源文件和全新交付目录。按实际套件位置替换下例中的根路径。
 
 ~~~bash
-suite=D:/ASC/suites/sculta
+suite=<suite>
 node "$suite/domain/engine.mjs" build "$suite/domain/flange.sculta" outputs/flange --size 1200
 ~~~
 
@@ -38,5 +38,5 @@ node "$suite/domain/engine.mjs" preview outputs/model.glb --output outputs/model
 
 Windows x64、Git、Node 24+、Conda、curl.exe 与 Windows tar.exe。干净克隆到最终路径后在套件内运行 `node asc.mjs pulse`，再运行 `node asc.mjs audit`。安装器从 [官方 v0.4.7](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7) 取 CLI 和 stdio MCP，校验归档与文件哈希，可用 SCULTA_ARCHIVE 指定已下载的原包。Conda 按 SHA-256 显式锁复制到 .local/conda/sculta，无需激活。环境迁移时在新路径重建，不搬旧前缀。缺失时可单独执行 `node domain/engine.mjs setup`。若锁不符，先保留原环境并查清差异。打包临时目录可用 SCULTA_BUILD_PREFIX 指向已按同一锁创建的验收前缀，正式目录只用自己的环境。
 
-Codex 入口由 ASC bind 管理。MCP 通过 `codex mcp add sculta -- D:/ASC/suites/sculta/.local/runtime/sculta-mcp.exe` 注册，先查重。新会话验证 eval、inspect、tx、export。卸载 MCP 用 `codex mcp remove sculta`，不会移除 Skill 和模型。
+Codex 入口由 ASC bind 管理。MCP 通过 `codex mcp add sculta -- <suite>/.local/runtime/sculta-mcp.exe` 注册，先查重。新会话验证 eval、inspect、tx、export。卸载 MCP 用 `codex mcp remove sculta`，不会移除 Skill 和模型。
 

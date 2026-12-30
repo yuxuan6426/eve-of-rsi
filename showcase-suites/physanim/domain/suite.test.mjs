@@ -117,7 +117,7 @@ test("MCP stdio 初始化、求解、出图与跨项目路径保护", (t) => {
     .split("\n")
     .map((s) => JSON.parse(s).result);
   assert.equal(answers[0].protocolVersion, "2025-06-18");
-  assert.equal(answers[1].tools.length, 4);
+  assert.equal(answers[1].tools.length, 7);
   assert.ok(JSON.parse(answers[2].content[0].text).answer.isTIR);
   assert.ok(readFileSync(join(dir, "shot.png")).length > 512);
   assert.ok(answers[4].isError);

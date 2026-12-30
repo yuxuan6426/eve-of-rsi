@@ -70,7 +70,7 @@ async def recognize(pcm,cfg):
     import websockets
     if cfg['ASR_ENDPOINT']!=ASR_URL:raise ValueError('Unsupported Agent Plan ASR endpoint')
     headers={'X-Api-Key':key(cfg),'X-Api-Resource-Id':cfg['ASR_RESOURCE_ID'],'X-Api-Connect-Id':str(uuid.uuid4())}
-    request={'user':{'uid':'jianying-draft-collab'},'audio':{'format':'pcm','codec':'raw','rate':16000,'bits':16,'channel':1},
+    request={'user':{'uid':'asc-video-voice'},'audio':{'format':'pcm','codec':'raw','rate':16000,'bits':16,'channel':1},
              'request':{'model_name':'bigmodel','enable_itn':True,'enable_punc':True,'enable_ddc':False,'show_utterances':True,'result_type':'full'}}
     async with websockets.connect(ASR_URL,additional_headers=headers,open_timeout=20,max_size=16*1024*1024) as ws:
         await ws.send(packet(1,1,json.dumps(request).encode()))

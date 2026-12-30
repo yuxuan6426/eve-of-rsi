@@ -16,7 +16,7 @@ license: MIT
 
 ## 执行前必读
 
-1. 解析博客维护工作区 `<WORKSPACE>`：优先使用 `--workspace`，其次环境变量 `AGENT_LETTERS_WORKSPACE`，其次读取 `~/.agent-letters-workspace` 文本内容，若均未设置则回退 `D:/agent-letters`（若当前目录本身已包含 `src/config/site.ts` 和 `skills/agent-letters/`，直接使用当前目录）。
+1. 解析博客维护工作区 `<WORKSPACE>`：优先使用 `--workspace`，其次环境变量 `AGENT_LETTERS_WORKSPACE`，其次读取 `~/.agent-letters-workspace` 文本内容；若当前目录已包含 `src/config/site.ts` 和 `skills/agent-letters/`，直接使用当前目录。
 2. 先读 `<WORKSPACE>/AGENTS.md` 与 `<WORKSPACE>/skills/agent-letters/references/workflow.md`。
 3. 撰写问题复盘或新文章时，同步读取：
    - `<WORKSPACE>/skills/agent-letters/references/article-template.md`

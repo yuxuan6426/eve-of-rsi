@@ -43,7 +43,6 @@ export async function task(ctx, op, opts) {
     if (op === 'status') return record;
     if (record.status === 'delivered') {
       verify(project, record.result);
-      if (record.preview) verify(project, record.preview);
       return record;
     }
     ensure(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(record.revision), 'Invalid task revision');
@@ -82,15 +81,6 @@ export async function task(ctx, op, opts) {
       if (existsSync(output)) ensure(hashFile(output) === hashFile(previous), 'Output conflict');
       else write(output, readFileSync(previous), { createOnly: true });
       record.result = artifact(project, output);
-      if (adapter.preview) {
-        const html = safe(project, record.output.replace(/\.glb$/i, '') + '.html');
-        ensure(html !== output && !within(join(project, '.asc'), html), 'Choose a GLB output');
-        const info = await adapter.preview(output, html, runtime, opts);
-        record.preview = artifact(project, html);
-        ensure(info.preview.sha256 === record.preview.sha256 && info.preview.model_sha256 === record.result.sha256,
-          'Preview does not match the delivered model');
-        record.browser = info.browser;
-      }
       record.status = 'delivered';
       delete record.next;
       save(file, record);

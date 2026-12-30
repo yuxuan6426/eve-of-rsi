@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-import { resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { join, resolve } from 'node:path';
+import { resolveCapability } from '../lib/resolve.mjs';
 import { auditPackDir } from './lib/gates.mjs';
 import { archiveFinalCourse, packageGeminiPack } from './lib/packager.mjs';
 import { initCourseWorkspace, scanCourseDir } from './lib/scanner.mjs';
@@ -28,6 +30,25 @@ function main() {
   const { cmd, opts } = parseArgs(process.argv.slice(2));
   if (cmd === 'tracks') {
     console.log(JSON.stringify({ ok: true, tracks: listTracks() }, null, 2));
+    return;
+  }
+  if (cmd === 'resolve-opendev') {
+    const contract = opts.contract || 'asc.compute.opendev-image-edit@1';
+    console.log(JSON.stringify(resolveCapability(join(import.meta.dirname, '..'), { contract }), null, 2));
+    return;
+  }
+  if (cmd === 'probe-opendev') {
+    const resolved = resolveCapability(join(import.meta.dirname, '..'), { contract: 'asc.compute.opendev-probe@1' });
+    if (!resolved.available) {
+      console.log(JSON.stringify({ ok: false, available: false, fallback: resolved.fallback }, null, 2));
+      return;
+    }
+    const extra = [];
+    if (opts.models) extra.push('--models');
+    if (opts['allow-direct']) extra.push('--allow-direct');
+    if (opts.proxy) extra.push('--proxy', String(opts.proxy));
+    const out = execFileSync(process.execPath, [resolved.entryPath, 'probe', ...extra], { encoding: 'utf8', windowsHide: true });
+    process.stdout.write(out);
     return;
   }
   if (cmd === 'scan') {
@@ -91,6 +112,8 @@ function main() {
   console.log([
     'exam-review-forge CLI',
     '  node cli.mjs tracks',
+    '  node cli.mjs probe-opendev [--models] [--proxy <url>] [--allow-direct]',
+    '  node cli.mjs resolve-opendev [--contract <id>]',
     '  node cli.mjs scan --dir <course-dir> [--title <name>]',
     '  node cli.mjs init-course --dir <course-dir> --slug <slug> --title <name> [--track stem-physics|pedagogy-essay]',
     '  node cli.mjs audit-pack --pack <gemini-task-pack-dir> [--bw-results <results.jsonl>] [--track stem-physics|pedagogy-essay] [--allow-english-ids] [--even-figures]',

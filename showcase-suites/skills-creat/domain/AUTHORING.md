@@ -6,7 +6,7 @@
 
 | 文件 | 用法 |
 | --- | --- |
-| skill.json | name 使用 1 至 64 个小写字母、数字和单连字符。description 说明能力及适用条件。files 列出每个额外文件的相对路径。 |
+| skill.json | name 使用 1 至 64 个小写字母、数字和单连字符。description 说明能力及适用条件。files 列出每个额外文件的相对路径。可选声明 `exports`（对外承诺的版本化契约）与 `consumes`（显式跨套件消费白名单与降级说明）。 |
 | guide.md | 写明所需输入、调用动作、输出和判断合格的方法。复杂步骤另起短篇，通过本页链接。 |
 | okf/index.md | 套件经验索引。采用 JSON 形式的 YAML 前言，okf_version 取字符串 0.3。新增主题以 type 标明类型，加入索引和 files。 |
 | adapter.mjs | 导出领域处理器、测试与可选安装器。相对引用随包工具，通过 import.meta.dirname 定位资源。 |
@@ -20,6 +20,12 @@ verify(output, context) 验证实际成果，失败时抛出异常或显式返�
 纯标准库工具可直接封装。npm 第三方包由 package.json 与 package-lock.json v3 成对声明，这两项由封装器自动纳入。固定分发 URL 及 SHA-512。安装使用 npm ci，禁用安装脚本和 bin 链接。适配器用 runtime.require('包名') 取直接依赖。
 
 其他环境将 environment.json 列入 files，导出 install({ dir, cache, recipe })。recipe 来自选定 Git 提交；dir 是新建的独立环境，cache 是临时下载区。将具体依赖来源、版本和校验值放在 recipe 中。安装器应检查下载结果，工具须支持目录重定位。用 runtime.dir 解析程序路径，在 test 中实际调用并记录版本。系统解释器由目标宿主按约定提供。
+
+## 跨套件契约与解耦边界
+
+领域组群套件通过标准工件协议（文件、Schema、SHA-256）平级接力；高阶实践套件仅固化本场景独有的前后处理变换与硬门禁增量，不复制外部基座网关/渲染代码，也不在 `domain/` 中硬编码本机工作区绝对路径或跨仓相对越界路径（如 `../../other/...`）。
+
+需要导出公开能力或消费同工作区其他正式套件时，在 `skill.json` 中显式声明 `exports` 与 `consumes`（格式如 `asc.<domain>.<port>@1`），运行期通过 `node asc.mjs contract` 读取 `< 500B` 契约卡片，通过 `node asc.mjs resolve --contract <id>`（或 `lib/resolve.mjs` 的 `resolveCapability`）按白名单与生产注册表定位公开入口；当出现多个套件共用同一底层能力 `B` 时，将 `B` 保持为平级独立契约，避免 `C → A → B` 同时 `C → B` 的传递三角。
 
 ## 宿主分发
 

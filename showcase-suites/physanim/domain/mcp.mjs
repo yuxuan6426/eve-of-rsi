@@ -14,6 +14,7 @@ import {
   read,
 } from "./core.mjs";
 import { doctor } from "./render.mjs";
+import { plan, mix, verifySound } from "./sound.mjs";
 const root = realpathSync(resolve(process.argv[2] || "."));
 if (!statSync(root).isDirectory()) throw Error("请指定项目目录");
 function child(name) {
@@ -71,6 +72,13 @@ const tools = [
     "生成单一成果文件，路径相对项目目录，支持 " + formats.join(" "),
     { scene: field, output: { type: "string" } },
   ],
+  ["physanim_soundplan","从工程事件建立可编辑声音时间表",{scene:field}],
+  ["physanim_mix","混合项目内无声 MP4、WAV 配乐与动效时间表，写入新目录",{
+    video:{type:"string"},music:{type:"string"},plan:{type:"object"},output:{type:"string"}
+  }],
+  ["physanim_verify_sound","复核有声 MP4 及其无声底片的视频流",{
+    video:{type:"string"},source:{type:"string"}
+  }],
 ].map(([name, description, properties]) => ({
   name,
   description,
@@ -90,6 +98,9 @@ async function call({ name, arguments: a = {} }) {
   )
     return read(join(import.meta.dirname, "examples", a.name + ".json"));
   if (name === "physanim_solve") return summary(prepare(a.scene));
+  if(name==="physanim_soundplan")return plan(prepare(a.scene));
+  if(name==="physanim_mix")return mix(child(a.video),a.plan,child(a.output),{music:child(a.music)});
+  if(name==="physanim_verify_sound")return verifySound(child(a.video),child(a.source));
   if (name === "physanim_render") {
     const path = child(a.output);
     if (!formats.includes(extname(path).slice(1).toLowerCase()))

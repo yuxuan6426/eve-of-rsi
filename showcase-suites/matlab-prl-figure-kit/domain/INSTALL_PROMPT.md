@@ -14,7 +14,7 @@
 
 【安装步骤】
 1. 阅读 AGENTS.md、README.md 及 references/zh-CN/index.md。
-2. 确保全局已安装 no-negative-echo（https://github.com/yuxuan6426/no-negative-echo），执行 npm run link-harnesses 绑定指针并装载多宿主纯轻链接。
+2. 执行 npm run link-harnesses 绑定指针并装载多宿主纯轻链接。
 3. 运行 scripts/setup-env.ps1 或 scripts/setup-env.sh，确认 npm run audit && npm run acceptance && npm run build 全部通过。
 4. 运行 npm run pulse 完成首轮脉搏自检（如已部署主心跳目录，可将其注册入 hub-registry.json）。
 ```
@@ -33,7 +33,7 @@ Please install and configure the "MATLAB PRL Scientific Figure Kit" skill suite 
 
 [Setup Steps]
 1. Read AGENTS.md, README.md, and references/en/index.md.
-2. Ensure no-negative-echo is installed, then run npm run link-harnesses.
+2. Run npm run link-harnesses to register thin forwarding stubs.
 3. Run scripts/setup-env.ps1 or scripts/setup-env.sh and verify npm run audit && npm run acceptance && npm run build pass.
 4. Run npm run pulse for initial self-healing verification.
 ```

@@ -5,7 +5,7 @@
 先读 [本地索引](okf/index.md)，按需只读一个条目。正常作业无需 Chrome、抓文档或下载 YAML。实时查询规格、镜像、状态。适用于能执行本机命令的任意宿主。用 Git Bash 定义以下函数，避免 MSYS 改写 Linux 绝对路径。其他终端直接使用同一解释器和脚本绝对路径。
  
 ~~~bash
-suite=D:/ASC/suites/moark-compute/domain
+suite=<suite>/domain
 moark_job() { MSYS2_ARG_CONV_EXCL='*' C:/ProgramData/miniconda3/python.exe -X utf8 -u "$suite/moark.py" "$@"; }
 moark_job specs
 moark_job images

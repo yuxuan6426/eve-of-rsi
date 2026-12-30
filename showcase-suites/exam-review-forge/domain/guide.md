@@ -20,8 +20,8 @@
 # 1. 自动扫描新课程工作区全部杂乱文件、去重统计与赛道推断
 node <suite>/domain/cli.mjs scan --dir <course-dir>
 
-# 2. 探测 OpenDev 真实余额与到期档位（零消耗）
-node D:/ASC/suites/opendev-workflow/domain/cli.mjs probe
+# 2. 通过公开契约寻址探测 OpenDev 真实余额与到期档位（零消耗）
+node <suite>/domain/cli.mjs probe-opendev
 ```
 向用户输出**一屏极简启动摘要**（检出的文件分类计数、推荐赛道 `stem-physics` 或 `pedagogy-essay`、OpenDev 余额、是否检测到录音/拍照重点），获用户 1 次确认后立即初始化并一路跑完 Stage 1–6：
 ```bash
@@ -76,22 +76,22 @@ node <suite>/domain/cli.mjs archive-final --dir <course-dir>
 
 ```bash
 # 扫描杂乱课程目录并推荐赛道
-node <suite>/domain/cli.mjs scan --dir D:/optics-review
+node <suite>/domain/cli.mjs scan --dir <course-dir>
 
 # 查看双赛道内置配置
 node <suite>/domain/cli.mjs tracks
 
 # 初始化标准课程工作区并复制通用 Python 脚本
-node <suite>/domain/cli.mjs init-course --dir D:/optics-review --slug opt --title "光学" --track stem-physics
+node <suite>/domain/cli.mjs init-course --dir <course-dir> --slug opt --title "光学" --track stem-physics
 
 # 离线五重硬门禁（断链 / 公式卫生 / 平实词表与零宽字符 / Banana 纯黑白 / 零英文代码式编号；旧项目可加 --allow-english-ids）
-node <suite>/domain/cli.mjs audit-pack --pack D:/optics-review/gemini-task-pack --bw-results D:/optics-review/bank/audit-archive/banana-results.jsonl --track stem-physics
+node <suite>/domain/cli.mjs audit-pack --pack <course-dir>/gemini-task-pack --bw-results <course-dir>/bank/audit-archive/banana-results.jsonl --track stem-physics
 
 # 先过全部硬门禁再一键打包纯净上传压缩包（<course>-gemini-task-pack.zip）
-node <suite>/domain/cli.mjs package-pack --pack D:/optics-review/gemini-task-pack --out D:/optics-review/optics-gemini-task-pack.zip --bw-results D:/optics-review/bank/audit-archive/banana-results.jsonl --track stem-physics --even-figures
+node <suite>/domain/cli.mjs package-pack --pack <course-dir>/gemini-task-pack --out <course-dir>/optics-gemini-task-pack.zip --bw-results <course-dir>/bank/audit-archive/banana-results.jsonl --track stem-physics --even-figures
 
 # 终稿归位与缓存瘦身（默认极简纯交付；支持 --dry-run 与 --keep-workspace）
-node <suite>/domain/cli.mjs archive-final --dir D:/optics-review
+node <suite>/domain/cli.mjs archive-final --dir <course-dir>
 
 # 标准 ASC 2 离线检查点计划与核验
 node <suite>/asc.mjs plan --project . --task opt-plan --goal "编译课程复习计划" --input course-plan.json --output blueprint.json

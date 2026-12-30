@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
+import {existsSync} from 'node:fs'
 import {join} from 'node:path'
+const defaultPy=existsSync('C:/ProgramData/miniconda3/python.exe')?'C:/ProgramData/miniconda3/python.exe':'python'
 function plan(b) {
  const x=JSON.parse(b)
  assert.ok(typeof x.cmd==='string' && x.cmd.trim())
@@ -15,6 +17,6 @@ export function test({rules}){
  verify(r)
  assert.equal(JSON.parse(r).zone,'metax')
  assert.throws(()=>plan('{"cmd":"x","fetch":["../x"]}'))
- execFileSync(process.env.MOARK_PYTHON||'C:/ProgramData/miniconda3/python.exe',['-B','-X','utf8',join(import.meta.dirname,'test_local.py')],{timeout:30000})
+ execFileSync(process.env.MOARK_PYTHON||defaultPy,['-B','-X','utf8',join(import.meta.dirname,'test_local.py')],{timeout:30000})
  return ['default-metax','reject-traversal','dpapi','mock-sftp-roundtrip','corruption-stop','interrupt-stop']
 }

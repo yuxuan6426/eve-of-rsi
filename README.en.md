@@ -2,10 +2,10 @@
 
 > [简体中文](README.md) · **English** · [Core Template (`main`)](https://github.com/yuxuan6426/eve-of-rsi/blob/main/README.en.md) · [Interactive Product Site](https://yuxuan6426.github.io/eve-of-rsi/?lang=en) ([`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages))
 
-> This orphan branch mirrors a sanitized, production-ready workspace root built on **ShengSheng · Eve of RSI (ASC 2.0 v2.1)**—featuring production/dev-only registry isolation, event-driven cross-host shell hooks (`hooks/asc-hook.mjs`), and **16 browsable reference cells** upgraded to `ensure` / `compact`.
-> For the formal protocol spec, core cell templates, and 14-test framework suite, see the **[`main` branch](https://github.com/yuxuan6426/eve-of-rsi/blob/main/README.en.md)**.
+> This orphan branch mirrors a sanitized, production-ready workspace root built on **ShengSheng · Eve of RSI (ASC 2.0 v2.2)**—featuring production/dev-only registry isolation, workspace-wide contract DAG & anti-triangle gates (`topology.mjs`), event-driven cross-host shell hooks (`hooks/asc-hook.mjs`), and **16 browsable reference cells** upgraded to `ensure`, `compact`, `contract`, and `resolve`.
+> For the formal protocol spec, core cell templates, and 16-test framework suite, see the **[`main` branch](https://github.com/yuxuan6426/eve-of-rsi/blob/main/README.en.md)**.
 
-[Workspace Maintenance (ZH)](workflows/workspace-maintenance.md) · [Project Task Continuity (ZH)](workflows/project-tasks.md) · [Office Bot Forge](https://github.com/yuxuan6426/asc-bot-forge) · [Jianying Video Pipeline](https://github.com/yuxuan6426/jianying-draft-collab) · [`targeted-resume` Ledger](https://github.com/yuchen486/targeted-resume)
+[Workspace Maintenance (ZH)](workflows/workspace-maintenance.md) · [Project Task Continuity (ZH)](workflows/project-tasks.md) · [Office Bot Forge](https://github.com/yuxuan6426/asc-bot-forge) · [Decoupled Teaching Video Pipeline](https://github.com/yuxuan6426/teaching-experiment-video) · [`targeted-resume` Ledger](https://github.com/yuchen486/targeted-resume)
 
 ## AI-Native One-Command Cold Boot (Paste into Any Coding Agent)
 
@@ -36,7 +36,8 @@ No private project files, no OS scheduled tasks—just a lean operations skeleto
 
 ```text
 .
-├── heartbeat.mjs                         # Production + dev-only dual-registry heartbeat (run / tick / register / status / status-dev / run-dev / register-dev / unregister)
+├── heartbeat.mjs                         # Production + dev-only dual-registry heartbeat & contract DAG gate (run / graph / tick / register / status / ...)
+├── topology.mjs                          # Versioned exports/consumes contract validator, cycle/triangle-free DAG gate & blast-radius analyzer
 ├── io.mjs                                # Atomic writes, process-scoped SQLite write locks & Git helpers
 ├── invoke-unit.ps1                       # Unified tool invocation wrapper for registered cells
 ├── registry.json                         # Production cell registry & pinned commit baselines (populated on bootstrap)
@@ -103,9 +104,11 @@ cd ~/ASC
 # (Pass --all to also register & pulse the 4 Conda/toolchain cells; --allow-ephemeral only for temp trials)
 node maintenance/bootstrap-showcase.mjs
 
-# 2. Check status, pre-call fast-path ensure, and history compaction threshold
+# 2. Check status, contract DAG graph, <500B contract card, and history compaction threshold
 node heartbeat.mjs status
+node heartbeat.mjs graph
 node suites/grill-me/asc.mjs ensure
+node suites/grill-me/asc.mjs contract
 node suites/no-negative-echo/asc.mjs compact --check true
 
 # 3. Run the end-to-end lock-crash recovery & single-rule retraction drill

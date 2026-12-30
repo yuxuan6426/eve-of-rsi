@@ -12,4 +12,4 @@
 
 ## 核验
 
-在 D:/optics-review 光学课程实战验证：26 道有效非6号小字计算原题聚为 12 个单页单元、6 张 1200x900 4:3 纯黑白图与 97 选择/100 填空经 package-pack 一次封装 412.6 KB 压缩包并直出 35 页定稿 PDF 与 DOCX；终稿经极简归档后体积由 264.56 MB 缩至 24.36 MB（释放 90.8%），audit-pack 复验 0 违例通过；exam-review-forge 套件 7 项自动化验收测试与 asc.mjs pulse/audit 全绿通过。
+在光学课程工作区实战验证：26 道有效非6号小字计算原题聚为 12 个单页单元、6 张 1200x900 4:3 纯黑白图与 97 选择/100 填空经 package-pack 一次封装 412.6 KB 压缩包并直出 35 页定稿 PDF 与 DOCX；终稿经极简归档后体积由 264.56 MB 缩至 24.36 MB（释放 90.8%），audit-pack 复验 0 违例通过；exam-review-forge 套件 7 项自动化验收测试与 asc.mjs pulse/audit 全绿通过。

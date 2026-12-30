@@ -14,8 +14,8 @@
 - **双语入口齐备**：入口级大文档（`README.md` / `README.en.md`、主规范、架构图、快速开始、参考工作区首页）配置顶部中英互链。
 
 ## Stage 3 · 视觉蓝图与零 CDN 产品页（按模块启用）
-- 如已安装 `blueprint-figure-svg`：绘制明暗双主题、中英对等的纯矢量头图与架构图，强制 `render.mjs --strict` 2× 实拍肉眼复核零穿卡、零截断。
-- 如已安装 `blueprint-pages-kit`：构建独立 `gh-pages` orphan 分支，零外部字体/CDN、双语双色并支持 `?lang=en` 直达英文页，强制 `verify-site.mjs --strict` 复核。
+- 如已安装 `blueprint-figure-svg`：按其公开薄入口与 `asc.svg.blueprint-a2@1` 契约绘制明暗双主题、中英对等的纯矢量头图与架构图，完成 2× 实拍肉眼复核零穿卡、零截断。
+- 如已安装 `blueprint-pages-kit`：按其公开薄入口与 `asc.web.blueprint-pages@1` 契约构建独立 `gh-pages` orphan 分支，零外部字体/CDN、双语双色并支持 `?lang=en` 直达英文页，完成 2× 站点审计复核。
 
 ## Stage 4 · 私有暂存仓预演与人工 Review 门禁（默认强制）
 - 运行 `node domain/preflight.mjs <repo> --stage private --strict` 通过全部静态门禁。

@@ -17,6 +17,8 @@ node --test domain/*.test.mjs
 
 从套件之外的项目调用。plan 记录输入与套件版本，run 可用 --until normalize、solve 或 render。校验通过才交付，resume 会检查输入和已有阶段的摘要。重启后先 status，已交付任务用 resume 核验结果指纹。工程、源码或运行环境发生变化时另建任务，或恢复记录版本。当前版规则由套件提交和工程参数确定。变更规则语义须先增加适配器校验与测试。
 
-MCP 是可选的本地 stdio 入口。用 node <套件>/domain/mcp.mjs <绝对项目目录> 启动，支持 initialize、tools/list 和 tools/call。工具为 physanim_doctor、physanim_example、physanim_solve、physanim_render，接收内联工程和项目内新相对文件名。工具不会注册到其他宿主。长视频以 CLI 与 ASC 为主。只对可信用户开放本地 stdio。
+MCP 是可选的本地 stdio 入口。用 node <套件>/domain/mcp.mjs <绝对项目目录> 启动，支持 initialize、tools/list 和 tools/call。工具为 physanim_doctor、physanim_example、physanim_solve、physanim_render、physanim_soundplan、physanim_mix、physanim_verify_sound，接收内联工程和项目内相对路径。工具不会注册到其他宿主。长视频以 CLI 与 ASC 为主。只对可信用户开放本地 stdio。
+
+0.5 新增声音制作和 ASC 媒体快照。见 [声音制作](sound.md)。新宿主先验证本机 Node、Git、FFmpeg 和 FFprobe，再在独立项目测试真实有声 MP4。Chromium 用于从场景绘制画面。原有任务如要从旧检查点续跑，请使用该任务记录的原版本。
 
 验收时用新目录和独立克隆。先实际导出短片，复核像素、时长、帧数和关键画面，再运行正式材料。verify 对单个视频、静帧或 HTML 做媒体复检；传入 bundle 目录会检查文件指纹、媒体维度、帧数和求解答案。只打开自己生成或已确认可信的 HTML。有关阶段与产物清单，以所在用户项目为准。

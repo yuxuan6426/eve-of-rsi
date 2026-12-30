@@ -30,7 +30,9 @@ import {
 import { doctor, verifyFile, inspectComposition, measureVisibility } from "./render.mjs";
 import { projection, summarize } from "./projector.mjs";
 import { ingest } from "./materials.mjs";
+import {plan as soundPlan,mix,verifySound,soundPack,mux} from "./sound.mjs";
 
+import {scoreMovie} from "./score.mjs";
 const home = import.meta.dirname,
   examples = join(home, "examples");
 const help = [
@@ -44,6 +46,11 @@ const help = [
   "verify FILE_OR_BUNDLE | custom TRUSTED.mjs PROJECT.json OUT.ext",
   "pair PROJECT.json NEW_DIR [--module TRUSTED.mjs] [--formats mp4,html]",
   "projector PROJECT.json NEW_DIR [--module TRUSTED.mjs] [--screen 3 --distance 12]",
+  "soundplan SCENE.json PLAN.json [--module TRUSTED.mjs]",
+  "score SILENT.mp4 PLAN.json NEW_DIR (--brief BRIEF.json | --score PROJECT.json | --music FILE.wav [--provider wav|sound]) [--studio SUITE] [--config FILE]",
+  "mix SILENT.mp4 PLAN.json NEW_DIR (--music SCORE.wav | --effects-only) [--effects FOLEY.wav]",
+  "dub SILENT.mp4 MASTER.wav NEW.mp4 | soundpack SILENT.mp4 MASTER.wav ASC.json",
+  "verify-sound NEW.mp4 [SILENT.mp4]",
   "渲染覆盖选项 --size 1080x1920 --fps 60 --duration 16 --at 0.6 --set JSON --predict --transparent",
   "视频时间采样 --samples 1|2|4|8|16 --shutter 144",
   "输出 " + formats.join(" ") + " · SVG 限 construction",
@@ -238,7 +245,7 @@ async function main() {
     }
     const k = x.slice(2);
     if (!k || Object.hasOwn(flags, k)) throw Error("重复或空选项");
-    if (["matlab", "predict", "transparent"].includes(k)) flags[k] = true;
+    if (["matlab", "predict", "transparent","effects-only"].includes(k)) flags[k] = true;
     else {
       if (!args[i + 1] || args[i + 1].startsWith("--"))
         throw Error("缺少参数 " + x);
@@ -247,6 +254,25 @@ async function main() {
   }
   if (!cmd || cmd === "help" || cmd === "--help") return help;
   const [a, b, c] = pos;
+  if (cmd==="soundplan"){
+    options("module");arity(2);
+    if(flags.module&&!flags.module.endsWith(".mjs"))throw Error("请指定可信自编模块");
+    const mod=flags.module?await import(pathToFileURL(resolve(flags.module))):undefined;
+    const draft=soundPlan(prepare(read(a),mod));
+    save(b,json(draft));return draft;
+  }
+  if(cmd==="score"){options("brief score music provider studio config effects");arity(3);return scoreMovie(a,read(b),resolve(c),flags)}
+  if(cmd==="mix"){
+    options("music effects effects-only");arity(3);
+    return mix(a,read(b),resolve(c),{music:flags.music,effects:flags.effects,effectsOnly:flags["effects-only"]});
+  }
+  if(cmd==="verify-sound"){options();arity(1,2);return verifySound(a,b)}
+  if(cmd==="soundpack"){options();arity(3);return soundPack(a,b,c)}
+  if(cmd==="dub"){
+    options();arity(3);
+    if(extname(c).toLowerCase()!==".mp4")throw Error("输出应为 MP4");
+    return mux(a,b,resolve(c));
+  }
   if (cmd === "list") {
     options();
     arity(0);

@@ -1,6 +1,6 @@
 # Blueprint Pages Kit（瑞士蓝图交互式开源产品页套件）
 
-用于为开源项目构建、审计并 2× 实拍验收 **锐利工程蓝图风（A2）** 的零外部依赖静态产品页（适用于独立 `gh-pages` 分支），与 `blueprint-figure-svg` 组成「图 + 站」双子星。
+用于为开源项目构建、审计并 2× 实拍验收 **锐利工程蓝图风（A2）** 的零外部依赖静态产品页（适用于独立 `gh-pages` 分支），支持直接内嵌明暗双主题与中英双语联动的纯矢量 SVG 系统图资产。
 
 开工前先读 [产品故事与价值写作规约](references/product-story-spec.md)、[A2 锐利工程蓝图视觉规范](references/a2-design-system.md) 以及 [OKF 经验索引](okf/index.md)。站点源码与验收截图保留在用户项目目录。
 

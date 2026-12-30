@@ -5,7 +5,7 @@
 ## Git Bash 入口
 
 ~~~bash
-suite=D:/ASC/suites/inkstone-compute/domain
+suite=<suite>/domain
 ink_job() { MSYS2_ARG_CONV_EXCL='*' C:/ProgramData/miniconda3/python.exe -B -X utf8 -u "$suite/ink.py" "$@"; }
 ink_job info
 # 仅未登录或缓存过期时执行 ink_job auth

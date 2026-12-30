@@ -3,7 +3,7 @@
 ## Step 1: Load the Reusable MATLAB Kit
 
 ```matlab
-addpath('D:/matlab-prl-figure-kit/matlab');
+addpath('<kit-root>/matlab');
 kit = prl_fig_kit();
 ```
 
@@ -11,7 +11,7 @@ Run the standalone bilingual smoke test to verify MATLAB and Pillow WebP support
 
 ```matlab
 clear functions; rehash;
-addpath('D:/matlab-prl-figure-kit/matlab');
+addpath('<kit-root>/matlab');
 prl_demo('', true);
 ```
 
@@ -20,7 +20,7 @@ prl_demo('', true);
 1. **Flush MATLAB function cache**: In persistent MATLAB sessions (such as MATLAB MCP), always execute `clear functions; rehash;` after editing any `.m` file.
 2. **Phase A (Fast static audit)**: Export 300 DPI PNG + vector SVG at the representative state first and inspect every chart visually for pure-black sharpness, strict font separation, zero bilingual overflow, and zero TeX fallback errors.
 3. **Phase B (Static linter + lossless animation export)**:
-   - Run `node D:/matlab-prl-figure-kit/scripts/audit-matlab-prl.mjs <script.m>` to confirm zero rule violations.
+   - Run `node <kit-root>/scripts/audit-matlab-prl.mjs <script.m>` to confirm zero rule violations.
    - Render all animation frames at `-r200 -painters` and pack **24-bit lossless `.webp`** + compatible `.gif` via `kit.exportAnim`.
 
 ## Step 3: Multi-Frame Edge Audit

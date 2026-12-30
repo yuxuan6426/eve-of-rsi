@@ -1,5 +1,5 @@
 {
-  "source": "D:\\SkillWorkspaces\\media-evidence\\skill",
+  "contract": "asc.media.evidence-pack@1",
   "sha256": {
     "agents/openai.yaml": "18e27ff3a73e66a959903c4ecf72eb6819bf8391fa96224c9aea09a834c3e59c",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",

@@ -1,8 +1,17 @@
 """Moark Windows CLI. All state stays under this Windows user."""
 import argparse, hashlib, json, os, re, secrets, shlex, subprocess, sys, time
 from pathlib import Path
-sys.path.insert(0, os.environ.get("MOARK_DEPS","D:/SkillWorkspaces/moark-compute/deps"))
-import requests, paramiko
+_managed_deps=Path(__file__).resolve().parents[1]/'.local'/'vendor'/'deps'
+_deps_dir=os.environ.get("MOARK_DEPS",str(_managed_deps)).strip()
+if _deps_dir and Path(_deps_dir).is_dir():sys.path.insert(0,_deps_dir)
+try:
+    import requests
+except ImportError:
+    requests=None
+try:
+    import paramiko
+except ImportError:
+    paramiko=None
 
 HOME=Path(os.environ.get('LOCALAPPDATA',str(Path.home())))/'moark-compute'
 BASE='https://api.moark.com/v1/compute/'
@@ -17,6 +26,7 @@ def key():
     check(k.strip(),'missing MOARK_API_KEY')
     return k.strip()
 def api(path,body=None,**params):
+    check(requests is not None,'missing requests; install requirements.txt into .local/vendor/deps or set MOARK_DEPS')
     with requests.Session() as client:
         client.trust_env=False
         r=client.request('GET' if body is None else 'POST',BASE+path,params=params,json=body,
@@ -81,6 +91,7 @@ def create(a):
         raise
     return uid
 def connect(uid):
+    check(paramiko is not None,'missing paramiko; install requirements.txt into .local/vendor/deps or set MOARK_DEPS')
     pw=protect(state(uid).read_bytes(),True).decode()
     for _ in range(75):
         x=find(uid)

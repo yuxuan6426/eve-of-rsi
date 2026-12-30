@@ -352,9 +352,13 @@ export function buildLaunchManifest(spec, audit) {
     license: audit.license.spdx,
     bilingualLinked: audit.bilingualLinked,
     fileCount: audit.fileCount,
-    companionCells: ['grill-me', 'blueprint-figure-svg', 'blueprint-pages-kit'],
+    contractStages: [
+      'asc.align.decision-brief@1',
+      'asc.svg.blueprint-a2@1',
+      'asc.web.blueprint-pages@1'
+    ],
     checklist: [
-      'Stage 1: Design alignment locked (grill-me)',
+      'Stage 1: Design alignment brief locked',
       'Stage 2: Privacy, official SPDX license, links & bilingual docs verified',
       'Stage 3: Pure-vector blueprints & zero-CDN Pages audited (optional)',
       'Stage 4: Private staging review approved before public push',

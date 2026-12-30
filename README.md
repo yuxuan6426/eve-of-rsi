@@ -2,10 +2,10 @@
 
 > **简体中文** · [English](README.en.md) · [核心母版 (`main`)](https://github.com/yuxuan6426/eve-of-rsi/tree/main) · [在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/)
 
-> 本分支为独立 orphan 分支，1:1 展示基于 **「生生 · Eve of RSI」（ASC 2.0 v2.1）** 搭建的脱敏生产级工作区根目录（生产/开发双台账隔离 + 三宿主事件驱动壳层 Hook + 16 颗实战示范细胞）。
+> 本分支为独立 orphan 分支，1:1 展示基于 **「生生 · Eve of RSI」（ASC 2.0 v2.2）** 搭建的脱敏生产级工作区根目录（生产/开发双台账隔离 + 全图契约 DAG 与零三角门禁 + 三宿主事件驱动壳层 Hook + 16 颗实战示范细胞）。
 > 寻找核心规范、通用细胞母版与自动化验收，请切换回 **[`main` 分支](https://github.com/yuxuan6426/eve-of-rsi/tree/main)**；体验零依赖交互产品页，请访问 **[在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/)**（源码见 [`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages)）。
 
-[运行与数据维护](workflows/workspace-maintenance.md) · [项目调用与接续](workflows/project-tasks.md) · [办公 Bot 工坊实践](https://github.com/yuxuan6426/asc-bot-forge) · [剪映自动剪辑实践](https://github.com/yuxuan6426/jianying-draft-collab) · [`targeted-resume` 实践](https://github.com/yuchen486/targeted-resume)
+[运行与数据维护](workflows/workspace-maintenance.md) · [项目调用与接续](workflows/project-tasks.md) · [办公 Bot 工坊实践](https://github.com/yuxuan6426/asc-bot-forge) · [解耦音视频与教学成片实践](https://github.com/yuxuan6426/teaching-experiment-video) · [`targeted-resume` 实践](https://github.com/yuchen486/targeted-resume)
 
 ## AI-Native 一键冷启动（复制给任意 Coding Agent）
 
@@ -36,7 +36,8 @@
 
 ```text
 .
-├── heartbeat.mjs                         # 生产/开发双台账主心跳（run / tick / register / status / status-dev / run-dev / register-dev / unregister）
+├── heartbeat.mjs                         # 生产/开发双台账主心跳与全图拓扑门禁（run / graph / tick / register / status / status-dev / run-dev / register-dev / unregister）
+├── topology.mjs                          # 版本化 exports/consumes 契约校验、零环路/零传递三角 DAG 门禁与爆炸半径分析
 ├── io.mjs                                # 原子写入、进程级 SQLite 写锁与 Git 工具封装
 ├── invoke-unit.ps1                       # 面向登记套件的统一工具作业入口
 ├── registry.json                         # 生产态套件登记与固定提交基线（冷启动后自动填充）
@@ -121,9 +122,11 @@ cd ~/ASC
 # （追加 --all 可将 4 颗 Conda/重工具链细胞一并登记体检；一次性沙箱试验加 --allow-ephemeral）
 node maintenance/bootstrap-showcase.mjs
 
-# 2. 查看主心跳状态 / 体验毫秒级调用前门禁 / 检查历史压缩阈值
+# 2. 查看主心跳状态与契约拓扑图 / 体验毫秒级调用前门禁 / 输出 <500B 契约卡片
 node heartbeat.mjs status
+node heartbeat.mjs graph
 node suites/grill-me/asc.mjs ensure
+node suites/grill-me/asc.mjs contract
 node suites/no-negative-echo/asc.mjs compact --check true
 
 # 3. 执行「规则发布中断恢复 + 单条撤回」端到端演练

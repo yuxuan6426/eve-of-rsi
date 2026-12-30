@@ -1,7 +1,14 @@
 """InkStone CLI. Windows user credentials are passed only to the official login."""
-import hashlib,json,os,re,subprocess,sys,time,winreg
+import hashlib,json,os,re,shutil,subprocess,sys,time,winreg
 from pathlib import Path
-exe=Path('D:/SkillWorkspaces/inkstone-compute/bin/discovery-ctl.exe')
+def _resolve_ctl():
+    override=os.environ.get('INKSTONE_CTL_BIN','').strip()
+    if override:return Path(override)
+    managed=Path(__file__).resolve().parents[1]/'.local'/'vendor'/'bin'/'discovery-ctl.exe'
+    if managed.is_file():return managed
+    found=shutil.which('discovery-ctl')
+    return Path(found) if found else managed
+exe=_resolve_ctl()
 cfg=Path(os.environ['LOCALAPPDATA'])/'inkstone-compute'
 expected='f591c22673ae60fe7300e1ecf292f443d45905cf52803fb8faf0bdef673cf0c6'
 def require(ok,msg):

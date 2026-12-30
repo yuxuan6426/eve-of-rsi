@@ -1,5 +1,5 @@
 {
-  "source": "D:\\SkillWorkspaces\\agent-letters\\skill",
+  "origin": "agent-letters",
   "sha256": {
     "references/article-template.md": "bac85ca8c203b65578991081db2e25802ee6405797c324c6a60328d1c15c79be",
     "references/sanitization.md": "9ff12d2e03be1120a09522afc4e81bc2e7b47f89d8b0f2b9c318ab5c4fa15013",
@@ -7,7 +7,7 @@
     "scripts/letter-ops.mjs": "431e96d70ecfabbab8129036df400d72a0a7e55f22dd2d3fd30b9b37fd38ec36",
     "scripts/mount-skill.mjs": "12ab34751c537016bc72ec020d67b9ee2528b3a729c029df5dd16c85c123405e",
     "scripts/publication.mjs": "fada0cb3f038ffc09c1cfda2a7254e7771ee04d663744d2da958d24fef98cb06",
-    "SKILL.md": "20356c15d6e837a83ba8a63b7d018dd2b0cf762ffede26d17e37b2940e7794bb",
+    "SKILL.md": "978b2b3279c088d7d84ef95a04a756cafd73401878bb9bb835a3cb401e52765e",
     "templates/agent-prompt.md": "deab81fdea9c16d80c8b5d67f1b14bad37e7620720c3da454412f42c709c1e3a",
     "templates/letter.mdx": "192f3b025b68ff9919b431427b2baae0f57a6b68a2da9a06de9d5d8449ed68e6",
     "templates/solution.md": "7b759c6f3bfc9b91705d4b57e6379ed81df26ae9eefe3c0669e1b8a21e6781c8"

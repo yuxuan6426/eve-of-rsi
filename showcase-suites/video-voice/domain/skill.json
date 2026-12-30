@@ -1,6 +1,13 @@
 {
   "name": "video-voice",
   "description": "用旁白清单、已有音频和语音时间戳生成 WAV 与字幕，支持重放已验收缓存。",
+  "exports": [
+    {
+      "contract": "asc.audio.voice-narration@1",
+      "kind": "artifact",
+      "summary": "48kHz PCM narration WAV, word-level placement.json, and aligned subtitle cues"
+    }
+  ],
   "files": [
     "original/scripts/captions.py",
     "original/scripts/pipeline.py",

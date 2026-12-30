@@ -12,7 +12,7 @@ import { dirname, extname } from "node:path";
 import { createHash } from "node:crypto";
 
 import { cinema } from "./cinema.mjs";
-export const version = "0.4.0-dev.1";
+export const version = "0.6.0-dev.1";
 export const lib = {
   optics,
   helix,

@@ -5,7 +5,7 @@
 在目标工作区的 MATLAB 绘图脚本中加载本套件路径（或按需复制到目标仓 `src/`）：
 
 ```matlab
-addpath('D:/matlab-prl-figure-kit/matlab');
+addpath('<kit-root>/matlab');
 kit = prl_fig_kit();
 ```
 
@@ -13,7 +13,7 @@ kit = prl_fig_kit();
 
 ```matlab
 clear functions; rehash;
-addpath('D:/matlab-prl-figure-kit/matlab');
+addpath('<kit-root>/matlab');
 prl_demo('', true);
 ```
 
@@ -25,7 +25,7 @@ prl_demo('', true);
    - 是否存在中文/英文双语宽度差异导致的出框或重叠；
    - 是否出现 MATLAB TeX 解析失败回退（例如误写 `\varepsilon` 应改为 `\epsilon`，或嵌套 `sprintf` 吃掉 `\times` 应使用 `kit.SYM.times`）。
 3. **阶段 B（静态代码门禁 + 全帧无损打包）**：
-   - 运行 `node D:/matlab-prl-figure-kit/scripts/audit-matlab-prl.mjs <你的脚本.m>` 确认 0 违规；
+   - 运行 `node <kit-root>/scripts/audit-matlab-prl.mjs <你的脚本.m>` 确认 0 违规；
    - 打开动画开关导出全部 **2× 24 位无损 WebP（`.webp`）**、兼容 `.gif`、300 DPI `.png` 与纯矢量 `.svg`。
 
 ## 第三步：多帧边界视觉审计（必须抽检非静态帧）

@@ -2,7 +2,7 @@
 
 This directory is the single authoritative English reference tree for `matlab-prl-figure-kit`. Global `SKILL.md` files mounted across Harnesses (Antigravity / Codex / Claude Code) act strictly as thin forwarding stubs.
 
-Activate `no-negative-echo` alongside this suite and read the relevant chapter for your task:
+Read the relevant chapter for your task:
 
 | Scenario | Reference | Tool / Script |
 | --- | --- | --- |

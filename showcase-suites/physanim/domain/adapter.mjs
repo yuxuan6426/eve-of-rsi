@@ -3,23 +3,36 @@ import { join } from "node:path";
 import { readFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { normalize, prepare, parse, deliver, sha } from "./core.mjs";
+import { unpack, mux, validatePlan } from "./sound.mjs";
 // ASC stores user data only, never a runnable function in checkpoints.
 export const steps = [
   {
     name: "normalize",
-    run: (bytes) => JSON.stringify(normalize(parse(bytes))),
+    run(bytes){
+      const x=parse(bytes);
+      return JSON.stringify(x.kind==="sound-v1"?unpack(x):normalize(x));
+    },
   },
   {
     name: "solve",
     run(bytes) {
-      const { scene, model } = prepare(parse(bytes));
+      const x=parse(bytes);
+      if(x.kind==="sound-v1")return JSON.stringify(unpack(x));
+      const { scene, model } = prepare(x);
       return JSON.stringify({ scene, model });
     },
   },
   {
     name: "render",
     async run(bytes, { temp }) {
-      const { scene, model } = JSON.parse(bytes.toString("utf8"));
+      const x=JSON.parse(bytes.toString("utf8"));
+      if(x.kind==="sound-v1"){
+        unpack(x,temp);
+        const out=join(temp,"lesson.mp4");
+        mux(join(temp,"source.mp4"),join(temp,"master.wav"),out);
+        return readFileSync(out);
+      }
+      const { scene, model } = x;
       const payload = prepare(scene);
       assert.equal(
         sha(JSON.stringify(model)),
@@ -83,7 +96,10 @@ export async function test({ rules }) {
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
+  if(route({brief:"example.json"})!=="local") throw Error("music routing");
+  validatePlan({version:1,duration:1,fps:24,cues:[{type:"tick",at:.2,length:.2}],ducks:[]});
   return [
+    "local-score-route", "sound-plan",
     "helix-quarter-and-full-turn",
     "pendulum-energy",
     "interference-minimum",
@@ -91,3 +107,5 @@ export async function test({ rules }) {
     "construction-real-png",
   ];
 }
+
+import {route} from "./score.mjs";
