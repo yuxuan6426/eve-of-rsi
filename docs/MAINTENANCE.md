@@ -7,7 +7,8 @@
 | 通用行为、打包文件和公共说明 | [cell 源模板](../cell/GUIDE.md) · [正式规范](../SPEC.md) · [生成清单](../cell/lib/pack.mjs) | 从母版重生成封装器和领域套件，检查两层复制 |
 | 封装器的输入和领域包编写约定 | [封装器指南](../creator/guide.md) · [领域包编写](../creator/AUTHORING.md) | 用显式清单生成，核对产物和领域验收 |
 | 单个领域的工具、经验和规则 | 对应领域源包或已部署独立套件 | 按领域用例复验，记录真实的输出和条件 |
-| 心跳策略 | [心跳实现](../hub/heartbeat.mjs) · [心跳说明](../hub/README.md) | 检查单套件失败隔离、入口修复和触发间隔 |
+| 心跳与壳层 Hook | [心跳实现](../hub/heartbeat.mjs) · [壳层 Hook](../hub/asc-hook.mjs) · [工作区说明](../hub/README.md) | 检查单套件失败隔离、薄入口静默自愈、报错唤醒反刍与非循环门禁 |
+| 调用前自检与历史压缩 | [ensure 实现](../cell/lib/ensure.mjs) · [compact 实现](../cell/lib/compact.mjs) | 核对毫秒级快路径、慢路径自愈、无损归档 SHA-256 与 `refs/asc/live` 原子切换 |
 | 任务进度、输入与结果 | 发起任务的业务项目 | 从项目记录和固定版本重放 |
 | 文档、公开兼容范围和案例 | [项目说明](PROJECT.md) · [验收记录](VERIFICATION.md) · [发布证据](COMPATIBILITY.md) | 复跑示例，对照提交、日志和测试，逐项更新证据 |
 

@@ -4,7 +4,8 @@ import { attribution, command, ensure, git, label, line, read, safe, save, write
 
 export const core = [
   'asc.mjs', 'asc.ps1', 'GUIDE.md', 'ASC-RUN.md', 'repair/SKILL.md', 'lib/io.mjs', 'lib/hosts.mjs',
-  'lib/task.mjs', 'lib/rules.mjs', 'lib/env.mjs', 'lib/pack.mjs', 'lib/knowledge.mjs'
+  'lib/discovery.mjs', 'lib/task.mjs', 'lib/rules.mjs', 'lib/env.mjs', 'lib/pack.mjs',
+  'lib/knowledge.mjs', 'lib/compact.mjs', 'lib/ensure.mjs'
 ];
 export const required = ['skill.json', 'adapter.mjs', 'guide.md', 'okf/index.md'];
 const configFiles = ['package.json', 'package-lock.json'];
@@ -52,7 +53,7 @@ export function generate(kind, base, input, opts) {
     let name;
     if (kind === 'hub') {
       name = 'asc-hub';
-      copy(join(base, 'hub'), stage, ['heartbeat.mjs', 'README.md']);
+      copy(join(base, 'hub'), stage, ['heartbeat.mjs', 'asc-hook.mjs', 'README.md']);
       copy(join(base, 'cell/lib'), stage, ['io.mjs']);
       save(join(stage, 'registry.json'), { suites: [] });
     } else {
