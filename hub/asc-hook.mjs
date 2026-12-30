@@ -135,6 +135,8 @@ function handleSessionStart(workspaceRoot, host, compactThreshold) {
   const pendingInbox = [];
   const needsCompact = [];
   const devLeaks = [];
+  const topologyAlerts = [];
+  const skillByName = new Map();
 
   for (const entry of prodSuites) {
     const suiteRoot = resolveSuitePath(workspaceRoot, entry);
@@ -147,6 +149,7 @@ function handleSessionStart(workspaceRoot, host, compactThreshold) {
       brokenSuites.push(entry.name + '(missing-skill-json)');
       continue;
     }
+    skillByName.set(entry.name, skill);
     // 1. Fast thin-shim integrity check + silent self-heal for owner-marked entries
     const hostsCfg = readJsonSafe(join(suiteRoot, '.local', 'hosts.json'), []);
     if (Array.isArray(hostsCfg) && hostsCfg.length) {
@@ -203,11 +206,42 @@ function handleSessionStart(workspaceRoot, host, compactThreshold) {
     }
   }
 
+  // 5. Fast in-memory contract & triangle check (< 1ms, zero subprocess)
+  const devNameSet = new Set(devSuites.map(s => s?.name).filter(Boolean));
+  const adj = new Map();
+  for (const [name, skill] of skillByName.entries()) {
+    const targets = new Set();
+    for (const c of Array.isArray(skill.consumes) ? skill.consumes : []) {
+      if (!c?.provider || !c?.contract) continue;
+      if (devNameSet.has(c.provider)) {
+        topologyAlerts.push(`${name}->dev:${c.provider}`);
+        continue;
+      }
+      const targetSkill = skillByName.get(c.provider);
+      if (targetSkill) {
+        const exported = (Array.isArray(targetSkill.exports) ? targetSkill.exports : []).some(e => e?.contract === c.contract);
+        if (!exported) topologyAlerts.push(`${name}!=${c.provider}(${c.contract})`);
+        targets.add(c.provider);
+      } else if (c.optional === false) {
+        topologyAlerts.push(`${name}->missing:${c.provider}`);
+      }
+    }
+    adj.set(name, targets);
+  }
+  for (const [c, cTargets] of adj.entries()) {
+    for (const a of cTargets) {
+      for (const b of adj.get(a) || []) {
+        if (b !== c && cTargets.has(b)) topologyAlerts.push(`triangle:${c}->${a}->${b}`);
+      }
+    }
+  }
+
   const parts = [];
   if (repairedShims.length) parts.push(`已静默自愈薄入口: ${repairedShims.join(', ')}`);
   if (pendingInbox.length) parts.push(`待验收规则收件箱(可运行 asc.mjs ensure 批消化): ${pendingInbox.join(', ')}`);
   if (needsCompact.length) parts.push(`历史较厚建议压缩(asc.mjs compact): ${needsCompact.join(', ')}`);
   if (devLeaks.length) parts.push(`⚠️ 检测到开发态宿主泄漏(需立即解绑): ${devLeaks.join(', ')}`);
+  if (topologyAlerts.length) parts.push(`⚠️ 契约或传递耦合告警(运行 heartbeat.mjs graph): ${topologyAlerts.join(', ')}`);
   if (brokenSuites.length) parts.push(`⚠️ 生产套件异常(建议运行 asc.mjs pulse): ${brokenSuites.join(', ')}`);
 
   if (!parts.length) return {};

@@ -51,6 +51,7 @@ flowchart TD
 | `audit` | Checks installed env, registered stubs, and domain acceptance | Non-mutating health inspection |
 | `pulse` | Rebuilds broken env, repairs registered stubs, runs tests & drains rule queue | Single-cell maintenance & hub patrol |
 | `rebuild --ref <commit>` | Rebuilds private runtime from a historical Git commit's lockfile | Re-verifying a past dependency baseline |
-| `heartbeat.mjs run` | Aggregates `pulse` results across all registered cells | Manual or scheduled full patrol (`tick` enforces 12h/24h cadence) |
+| `contract` / `resolve` | Emits `< 500B` contract card or resolves an allowlisted provider port | Low-context cross-cell composition & portable resolution ([resolver](../cell/lib/resolve.mjs)) |
+| `heartbeat.mjs run` / `graph` | Aggregates `pulse` results & validates workspace contract DAG (cycle-free, triangle-free, dev firewall) | Full patrol & blast-radius inspection ([topology gate](../cell/lib/topology.mjs)) |
 
 The Windows launcher (`asc.ps1`) locates a qualified local Node.js 24+ and Git executable and propagates `ASC_GIT` into child processes. Pure standard-library cells, npm-locked cells, and custom Python venv installers share one uniform environment interface. See [Windows Quickstart](WINDOWS.en.md) · [environment manager](../cell/lib/env.mjs) · [hub usage](../hub/README.md).

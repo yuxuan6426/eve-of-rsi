@@ -2,7 +2,7 @@
 
 ## 手工与按需巡检（[heartbeat.mjs](heartbeat.mjs)）
 
-在此目录运行 `node heartbeat.mjs register --suite <独立套件目录>`。核对 `registry.json` 后提交登记变更。用 `run` 强制巡检，`status` 查看最近结果，`tick` 按 12/24 小时门控巡检。按登记逐项调用套件 `pulse`，任一失败时仍完成其余巡检，汇总到 `.local/digest.json`。
+在此目录运行 `node heartbeat.mjs register --suite <独立套件目录>`（开发态隔离套件使用 `register-dev`，确保无全局宿主绑定）。核对 `registry.json` 后提交登记变更。用 `run` 强制巡检全部生产套件并校验全图拓扑契约，`graph` 查看工作区契约依赖 DAG 与爆炸半径，`status` 查看最近结果，`tick` 按 12/24 小时门控巡检。按登记逐项调用套件 `pulse`，任一失败时仍完成其余巡检，汇总到 `.local/digest.json`。
 
 ## 事件驱动壳层生命周期 Hook（[asc-hook.mjs](asc-hook.mjs)）
 

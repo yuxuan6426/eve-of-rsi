@@ -34,7 +34,7 @@
 | 实践方向 | 验证的核心机制 | 架构要点 |
 | --- | --- | --- |
 | **品牌化办公 Bot 工坊**（[`asc-bot-forge`](https://github.com/yuxuan6426/asc-bot-forge)） | 独立 ASC 2.0 细胞仓库、纯白无色偏母版、5 套差异化布局与 WCAG 门禁、免 Git 便携运行器与 7 维零泄露 Windows 安装包封装 | 将“开发态遵循 ASC 2.0，客户裸机安装即用”固化为可验收的端到端交付细胞。 |
-| **剪映视频自动剪辑**（[`jianying-draft-collab`](https://github.com/yuxuan6426/jianying-draft-collab)） | 重依赖 Conda/Python 锁环境、原生草稿读写、时间线协议级校验（`draft doctor` / `draft validate`）与多模态长链路续跑 | 将音轨、字幕、配乐与剪映专业版草稿装配封装为独立自检细胞，避免长链路脚本静默损坏或环境漂移。 |
+| **解耦多模态音视频与教学动画组群**（`media-evidence` / `video-voice` / `video-assembly` / `physanim`） | 独立 Conda/Python 与 FFmpeg 锁环境、48kHz PCM WAV 与词级时间码工件协议、`exports / consumes` 版本化端口寻址与长链路断点续跑 | 同族组群套件按标准工件契约平级接力，高阶教学动画套件仅固化物理求解与接触帧动效增量，升级任一单点不击穿整条多模态流水线。 |
 | **`targeted-resume` 岗位定制简历**（[`yuchen486/targeted-resume`](https://github.com/yuchen486/targeted-resume)） | 事实 ID 溯源、跨会话经历增长（`growth`）与撤回、自动文案与 PDF 版式验收（`audit:copy` / `inspect:pdf`）、无损历史压缩实测（10→1 提交，保留 3 条生效规则） | 业务数据保留在私有数据边界内，能力脚本、验收规则与经验独立版本化，实现个人事实库的可审计持续生长。 |
 | **跨宿主壳层自愈与 39 套全量工作区治理** | Antigravity / Codex / Claude Code 三宿主 `asc-hook.mjs`、生产 26 套 + 开发态 13 套双台账硬隔离、`ensure` 26/26 快路径 | 用事件驱动壳层 Hook 替代 Windows 计划任务，启动零子进程自愈薄入口且稳态零上下文开销。 |
 | **跨进程交互验收（几何画板案例）** | 检查点中断、另一进程接续、原生重开保存与逐页产物 SHA-256 校验，以及 OKF 经验经反证后的适用条件修订 | 验证了标准检查点续跑在真实桌面软件交互中的可复现性与经验条目的严谨收敛。 |

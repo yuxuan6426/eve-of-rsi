@@ -123,7 +123,7 @@
 简单问答看不出这套协议的威力，真正体现差距的是**重依赖、多步骤、绝不能中途跑偏或弄丢进度**的真实复杂任务：
 
 - **品牌化桌面办公 Bot 工坊 · [`yuxuan6426/asc-bot-forge`](https://github.com/yuxuan6426/asc-bot-forge)**：本身即独立的 ASC 2.0 细胞仓库，把纯白无色偏母版、5 套差异化布局原型、WCAG 对比度门禁、免 Git 便携运行器与 7 维零泄露 Windows 安装包封装固化进可重复验收的细胞工作流，实现「开发遵循 ASC 2.0，客户裸机安装即用」。
-- **剪映视频自动剪辑 · [`yuxuan6426/jianying-draft-collab`](https://github.com/yuxuan6426/jianying-draft-collab)**（全链路教学视频见 [`teaching-experiment-video`](https://github.com/yuxuan6426/teaching-experiment-video)）：把多轨语音、字幕、原创配乐、原生剪映草稿读写、独立 Conda/Python 锁环境与时间线协议自检（`draft doctor` / `draft validate`）封装成独立细胞——哪怕换宿主调用或中途断点续跑，整条多模态重链路依然步步可控、不丢素材、不互相污染环境。
+- **解耦多模态音视频与科学教学成片组群 · `media-evidence` + `video-voice` + `music-production` + `video-assembly` + `physanim`**（全链路教学视频案例见 [`teaching-experiment-video`](https://github.com/yuxuan6426/teaching-experiment-video)）：同族组群细胞各自管理独立 Conda/Python 锁环境，通过版本化 `exports / consumes` 契约与标准 48kHz WAV / 词级时间码工件协议接力；高阶教学动画细胞仅固化物理求解与接触帧动效 LoRA 增量，主心跳全图 DAG 门禁拦截任何跨仓路径穿透与传递三角，换宿主或单点升级均零击穿续跑。
 - **岗位定制一页简历与职业事实增长库 · [`yuchen486/targeted-resume`](https://github.com/yuchen486/targeted-resume)**：最直观地体现“数据边界干净 + 能力随日常持续生长”。个人履历与联系方式严格隔离在私有数据边界内，跨会话通过 `growth` 持续录入新成果并随时可撤回；每次投递按真实 JD 硬判据导出纯黑白 A4 单页 PDF 与离线 HTML，并强制通过文案审计（`audit:copy`）与 PDF 视觉检视（`inspect:pdf`）。
 
 ## 生产参考工作区与生态联动（16 颗示范细胞）

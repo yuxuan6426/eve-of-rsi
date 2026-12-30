@@ -51,6 +51,7 @@ flowchart TD
 | `audit` | 核对已装环境、已登记入口、领域验收 | 检查当前状态 |
 | `pulse` | 按需重建环境、修复已登记入口、运行领域验收和处理候选 | 单套件维护与心跳巡检 |
 | `rebuild --ref <commit>` | 按指定 Git 版本的配置重建运行环境 | 复验特定依赖版本。恢复全部代码时同时检出所需提交 |
-| `heartbeat.mjs run` | 汇总所有登记套件的结果 | 定期或人工巡检。`tick` 调用频率由宿主调度 |
+| `contract` / `resolve` | 输出 `< 500B` 契约卡片或按 `consumes` 白名单解析提供方公开入口 | 低上下文跨套件协作与便携包寻址（[寻址器](../cell/lib/resolve.mjs)） |
+| `heartbeat.mjs run` / `graph` | 汇总所有登记套件的 `pulse` 结果并校验全图契约 DAG（零环路、零传递三角、隔离防火墙） | 定期或人工巡检与爆炸半径分析（[拓扑门禁](../cell/lib/topology.mjs)） |
 
 Windows 启动器定位已有 Node.js 与 Git，并在进程内传递所选 Git 路径。环境接口按领域声明准备依赖。文本样例无需领域安装，Python 样例使用系统解释器创建私有 venv，带 npm 锁的适配器可用已锁定的依赖。见 [Windows 快速开始](WINDOWS.md) · [环境实现](../cell/lib/env.mjs) · [心跳用法](../hub/README.md)。
