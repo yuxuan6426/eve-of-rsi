@@ -13,6 +13,9 @@
     "original/SKILL.md",
     "original/templates/agent-prompt.md",
     "original/templates/letter.mdx",
-    "original/templates/solution.md"
+    "original/templates/solution.md",
+    "original/scripts/publication.mjs",
+    "okf/katex-version-parity.md",
+    "okf/narrow-screen-table-overflow.md"
   ]
 }

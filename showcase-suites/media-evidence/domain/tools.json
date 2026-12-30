@@ -1,0 +1,6 @@
+{
+  "commands": {
+    "media": "scripts/media.py"
+  },
+  "test": "media"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "video-voice",
+  "description": "用旁白清单、已有音频和语音时间戳生成 WAV 与字幕，支持重放已验收缓存。",
+  "files": [
+    "original/scripts/captions.py",
+    "original/scripts/pipeline.py",
+    "original/scripts/run.ps1",
+    "original/scripts/volc_audio.py",
+    "unit.mjs",
+    "tools.json",
+    "source.json",
+    "environment.json",
+    "python.mjs"
+  ]
+}

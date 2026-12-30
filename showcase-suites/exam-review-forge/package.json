@@ -1,0 +1,12 @@
+{
+  "name": "exam-review-forge",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "audit": "node asc.mjs audit",
+    "pulse": "node asc.mjs pulse"
+  }
+}

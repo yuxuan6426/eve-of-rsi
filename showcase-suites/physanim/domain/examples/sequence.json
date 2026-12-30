@@ -1,0 +1,6 @@
+{"version":1,"kind":"sequence","title":"落点预测与复盘","duration":18,"params":{"clips":[
+ {"scene":{"version":1,"kind":"helix","predict":true},"label":"观察选速区","seconds":3},
+ {"scene":{"version":1,"kind":"helix","predict":true},"from":1,"to":1,"label":"预测落点","seconds":2},
+ {"scene":{"version":1,"kind":"helix"},"from":0.20,"to":1,"label":"验证","seconds":10},
+ {"scene":{"version":1,"kind":"helix"},"from":0.84,"to":0.68,"label":"回看旋向","seconds":3}
+]}}

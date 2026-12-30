@@ -13,6 +13,7 @@
     "okf/permanent-root-in-prompts.md",
     "fixtures/sample-repo/LICENSE",
     "fixtures/sample-repo/README.md",
-    "fixtures/sample-repo/README.en.md"
+    "fixtures/sample-repo/README.en.md",
+    "okf/readme-markdown-tables.md"
   ]
 }

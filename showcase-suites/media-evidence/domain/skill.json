@@ -1,0 +1,15 @@
+{
+  "name": "media-evidence",
+  "description": "分析参考媒体、授权素材或本机视频，交付带时间码和来源的拆解、素材清单与拍摄说明。",
+  "files": [
+    "unit.mjs",
+    "tools.json",
+    "source.json",
+    "original/agents/openai.yaml",
+    "original/LICENSE",
+    "original/NOTICE",
+    "original/scripts/media.py",
+    "original/scripts/run.ps1",
+    "original/SKILL.md"
+  ]
+}

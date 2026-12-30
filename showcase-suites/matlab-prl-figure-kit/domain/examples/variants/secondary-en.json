@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "target": {
+    "scene": "web-animation-delivery"
+  },
+  "edition": "Web 2x Lossless Animation & Report Delivery View",
+  "headline": "Deliver Razor-Sharp 2x Lossless WebP Animations and Verified Reports from MATLAB",
+  "summary": "Replaces 256-color quantized GIFs in interactive web atlases with 24-bit lossless WebP and enforces multi-frame collision audits.",
+  "highlight": {
+    "factId": "lossless-export-pipeline",
+    "caption": "2250x1167 lossless animated WebP preserves thin serif strokes at 4-9x smaller file sizes than GIF",
+    "metrics": [
+      {
+        "value": "2x 24-bit",
+        "label": "Lossless Animated WebP"
+      },
+      {
+        "value": "4-9x",
+        "label": "Smaller Than 8-bit GIF"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "Lossless WebP Pipeline & Multi-Frame Verification",
+      "entries": [
+        {
+          "factId": "lossless-export-pipeline",
+          "subtitle": "TrueColor MATLAB frame pipeline to browser playback",
+          "bullets": [
+            {
+              "detailId": "webp-truecolor",
+              "text": "Exports -r200 -painters TrueColor frames into lossless WebP via pack_animation.py alongside 300 DPI PNG, vector SVG, and GIF."
+            },
+            {
+              "detailId": "multiframe-audit",
+              "text": "Flushes MATLAB function cache via clear functions; rehash; and inspects start, midpoint, and edge frames prior to frontend release."
+            }
+          ]
+        },
+        {
+          "factId": "prl-visual-grammar",
+          "subtitle": "Dynamic zero-overlap safeguards",
+          "bullets": [
+            {
+              "detailId": "zero-overlap-callouts",
+              "text": "Bounds sweep lines outside boxed legends and dynamically flips low-value log labels rightward away from the left spine."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

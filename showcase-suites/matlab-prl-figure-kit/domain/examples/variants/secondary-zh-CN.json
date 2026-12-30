@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "language": "zh-CN",
+  "target": {
+    "scene": "web-animation-delivery"
+  },
+  "edition": "前端 2× 无损动图与报告交付视图",
+  "headline": "以 2× 24 位无损 WebP 动画管线与多帧审计保障前端与 PDF 一致清晰度",
+  "summary": "针对交互图谱与中英双语报告交付，彻底告别 256 色 GIF 糊字并落实极端帧零重叠验收。",
+  "highlight": {
+    "factId": "lossless-export-pipeline",
+    "caption": "2250×1167 真彩无损循环 WebP 替代糊字 GIF，体积更小且与网页原生文字同级锐利",
+    "metrics": [
+      {
+        "value": "2× 24-bit",
+        "label": "无损真彩循环 WebP"
+      },
+      {
+        "value": "4–9×",
+        "label": "相对 GIF 的体积压缩优势"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "无损动画打包与全链路验收",
+      "entries": [
+        {
+          "factId": "lossless-export-pipeline",
+          "subtitle": "MATLAB 真彩帧到前端无损播放的闭环",
+          "bullets": [
+            {
+              "detailId": "webp-truecolor",
+              "text": "通过 -r200 -painters 渲染真彩帧并调用 pack_animation.py 封装无损 WebP，同步产出 300 DPI PNG、纯矢量 SVG 与兼容 GIF。"
+            },
+            {
+              "detailId": "multiframe-audit",
+              "text": "在持久 MATLAB 会话中先执行 clear functions; rehash;，再对首帧、中帧和极端角度帧逐一抽检零重叠后更新前端与 PDF。"
+            }
+          ]
+        },
+        {
+          "factId": "prl-visual-grammar",
+          "subtitle": "动态场景下的防压线保障",
+          "bullets": [
+            {
+              "detailId": "zero-overlap-callouts",
+              "text": "限制扫描虚线止步于外置图例框之外，并为贴近对数左轴的滑动数值动态切换向右对齐。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

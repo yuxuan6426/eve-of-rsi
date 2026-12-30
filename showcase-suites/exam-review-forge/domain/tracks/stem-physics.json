@@ -1,0 +1,48 @@
+{
+  "id": "stem-physics",
+  "name": "数理推导与配图赛道（量子力学 / 电磁学 / 光学 / 理论力学）",
+  "applicableCourses": ["量子力学", "电磁学", "光学", "理论力学", "热力学与统计物理", "电动力学"],
+  "requireDiagramRedraw": true,
+  "diagramModel": "gemini-nano-banana-3",
+  "allowDeterministicFallback": false,
+  "models": {
+    "ocrAndAlign": "gpt-6.3-astra",
+    "deepAudit": "gpt-6.3-astra",
+    "deepAuditReasoning": "high",
+    "prosePolish": "gemini-4-neon",
+    "prosePolishFallback": "gemini-4-carbon",
+    "audioStrategy": "native-multimodal-5min-chunks",
+    "bannedPatterns": ["claude", "anthropic"]
+  },
+  "mathConventions": {
+    "vectorCommand": "\\vec{...}",
+    "forbidBoldMath": true,
+    "forbidInlineTag": true,
+    "allowDiracBraKet": true
+  },
+  "colorLegend": {
+    "red": "核心必考（#B91C1C）：课堂重点、点名原题、真题与作业重合题、易错提示",
+    "blue": "高频重点（#1D4ED8）：历年重复题、标准答案、必默写核心公式与要点总结",
+    "black": "常规补充（#111827）：常规练习题、正文题干与分步推导"
+  },
+  "packFiles": [
+    "00-GEMINI-TASK-BRIEF.md",
+    "00b-teacher-final-focus.md",
+    "01-exam-blueprint.md",
+    "02-core-must-know.md",
+    "03-common-methods.md",
+    "04-calc-and-proof.md",
+    "05-short-and-fill.md",
+    "06-mcq-and-tf.md",
+    "compact-bank.json"
+  ],
+  "gates": {
+    "brokenLinks": 0,
+    "mathHygieneIssues": 0,
+    "surfaceForbiddenHits": 0,
+    "zeroWidthChars": 0,
+    "greenBgFigures": 0,
+    "coloredFigures": 0,
+    "hundredPercentBanana": true
+  }
+}

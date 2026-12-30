@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { checkBuild } from './original/scripts/publication.mjs';
 import { invoke, tools } from './unit.mjs';
 
 const help = (name, options) => invoke(name, tools.test === 'letters' ? ['scan', '--help'] : ['--help'], options);
@@ -124,6 +125,35 @@ export function test({ runtime }) {
         writeFileSync(join(directory, 'sample.mdx'), '# ASC local article\n');
         check('letter', ['scan', '--root', cwd]);
         checks.push('article-scan');
+        const registry = join(cwd, 'src/config/pages-only.json');
+        mkdirSync(join(cwd, 'src/config'), { recursive: true });
+        writeFileSync(registry, '["prior"]');
+        for (let i = 0; i < 2; i++) check('letter', ['pages-only', '--slug', 'sample', '--root', cwd]);
+        assert.deepEqual(JSON.parse(readFileSync(registry, 'utf8')), ['prior', 'sample']);
+        checks.push('persistent-pages-only');
+        const output = join(cwd, 'dist');
+        mkdirSync(join(output, 'pagefind'), { recursive: true });
+        for (const file of ['index.html', 'rss.xml', 'sitemap-index.xml', 'pagefind/pagefind-entry.json'])
+          writeFileSync(join(output, file), 'ok');
+        checkBuild(cwd, false, () => {});
+        writeFileSync(join(output, 'rss.xml'), '<link>https://example.org/posts/sample/</link>');
+        assert.throws(() => checkBuild(cwd, false), /GitHub-only reference/);
+        checks.push('reject-domain-leak');
+        // Verify typography gates: reject unwrapped <table> and KaTeX HTML/CSS mismatch
+        writeFileSync(join(output, 'rss.xml'), 'ok');
+        mkdirSync(join(output, 'posts/demo'), { recursive: true });
+        mkdirSync(join(output, '_astro'), { recursive: true });
+        writeFileSync(join(output, 'posts/demo/index.html'), '<article><table><tr><td>x</td></tr></table></article>');
+        assert.throws(() => checkBuild(cwd, false), /Unwrapped <table>/);
+        writeFileSync(
+          join(output, 'posts/demo/index.html'),
+          '<article><div class="table-scroll"><table><tr><td>x</td></tr></table></div><span class="katex-html"><span class="base"><span class="strut"></span></span></span></article>'
+        );
+        writeFileSync(join(output, '_astro/site.css'), '.katex .katex-mathml{position:absolute}.katex .katex-base{position:relative}');
+        assert.throws(() => checkBuild(cwd, false), /KaTeX HTML\/CSS mismatch/);
+        writeFileSync(join(output, '_astro/site.css'), '.katex .katex-mathml{position:absolute}.katex .base{display:inline-block}.katex .strut{display:inline-block}');
+        checkBuild(cwd, false, () => {});
+        checks.push('reject-unwrapped-table', 'reject-katex-mismatch');
         break;
       }
     }

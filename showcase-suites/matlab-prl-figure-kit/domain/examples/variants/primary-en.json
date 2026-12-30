@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "target": {
+    "scene": "matlab-figure-authoring"
+  },
+  "edition": "MATLAB Publication Figure Authoring View",
+  "headline": "Standardize MATLAB Scientific Figures with PRL Blue-Red-Black Grammar and Crisp Bilingual Fonts",
+  "summary": "Drop-in prl_fig_kit.m library delivering pure white closed-box physics plots with guaranteed zero text overlap.",
+  "highlight": {
+    "factId": "prl-visual-grammar",
+    "caption": "Pure white ground, pure black inward-tick frames, and strict SimSun/Times New Roman font isolation",
+    "metrics": [
+      {
+        "value": "300 DPI",
+        "label": "Archival PNG & Vector SVG"
+      },
+      {
+        "value": "0",
+        "label": "Allowed Text Collisions"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "PRL Visual & Typography Specification",
+      "entries": [
+        {
+          "factId": "prl-visual-grammar",
+          "subtitle": "Physical Review Letters visual contract in MATLAB",
+          "bullets": [
+            {
+              "detailId": "palette-tokens",
+              "text": "Enforces #FFFFFF canvas and #000000 ink with high-contrast #1F4E79, #0072B2, #D62728, and #E69F00 data series."
+            },
+            {
+              "detailId": "bilingual-fonts",
+              "text": "Uses fmtText in prl_fig_kit.m to isolate CJK SimSun spans from Times New Roman Latin/numerals in zh-en and preserve pure Times New Roman in en."
+            },
+            {
+              "detailId": "zero-overlap-callouts",
+              "text": "Combines 1080x560 canvases, white-boxed black-bordered leader callouts, and custom geometric arrows to keep every curve unobstructed."
+            }
+          ]
+        },
+        {
+          "factId": "lossless-export-pipeline",
+          "subtitle": "Automated pre-render linting",
+          "bullets": [
+            {
+              "detailId": "matlab-static-gate",
+              "text": "Applies audit-matlab-prl.mjs to reject invalid \\varepsilon TeX, sprintf tab-escaped \\times, raw SimSun locks, and quiver artifacts."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { command, ensure, git, label, parse, read, repo, safe, within } from '..
 
 const root = realpathSync(join(import.meta.dirname, '..'));
 const rawArgs = process.argv.slice(2);
-const flagNames = new Set(['--force', '--allow-ephemeral']);
+const flagNames = new Set(['--force', '--allow-ephemeral', '--all']);
 const flags = new Set();
 const kvArgs = [];
 for (let i = 0; i < rawArgs.length; i++) {
@@ -19,6 +19,10 @@ for (let i = 0; i < rawArgs.length; i++) {
 const options = parse(kvArgs);
 const force = flags.has('--force');
 const allowEphemeral = flags.has('--allow-ephemeral');
+const includeHeavyEnv = flags.has('--all');
+const onlySet = options.only
+  ? new Set(String(options.only).split(',').map(s => label(s.trim())).filter(Boolean))
+  : null;
 const harness = String(options.harness || process.env.ASC_HARNESS || 'Local Showcase').trim();
 const model = String(options.model || process.env.ASC_MODEL || 'Reference Bootstrap').trim();
 const snapshotsDir = safe(root, 'showcase-suites');
@@ -71,10 +75,13 @@ ensure(names.length > 0, 'No showcase suites found in showcase-suites/');
 mkdirSync(safe(root, 'suites'), { recursive: true });
 
 const deployed = [];
+const deferredHeavyEnv = [];
 for (const name of names) {
+  if (onlySet && !onlySet.has(name)) continue;
   const source = safe(snapshotsDir, name);
   const destination = safe(root, 'suites', name);
   ensure(read(safe(source, 'domain/skill.json')).name === name, `Mismatched suite name in ${name}`);
+  const hasHeavyEnv = existsSync(safe(source, 'domain/environment.json'));
 
   let initialized = false;
   if (existsSync(destination)) {
@@ -101,10 +108,15 @@ for (const name of names) {
     initialized = true;
   }
 
+  if (hasHeavyEnv && !includeHeavyEnv && !onlySet) {
+    deferredHeavyEnv.push({ name, path: `suites/${name}`, note: 'Requires Conda/domain toolchain; pass --all or register individually' });
+    continue;
+  }
+
   const registered = JSON.parse(command(root, process.execPath, ['heartbeat.mjs', 'register', '--suite', destination]));
   deployed.push({ ...registered, initialized });
 }
 
 const heartbeat = JSON.parse(command(root, process.execPath, ['heartbeat.mjs', 'run'], { timeout: 0 }));
-console.log(JSON.stringify({ ok: heartbeat.ok, deployed, heartbeat }, null, 2));
+console.log(JSON.stringify({ ok: heartbeat.ok, deployed, deferredHeavyEnv, heartbeat }, null, 2));
 if (!heartbeat.ok) process.exitCode = 1;

@@ -10,4 +10,4 @@ Codex 可以同时发现个人的 ~/.agents/skills 和旧版 ~/.codex/skills。�
 
 迁移前搜索自动化、宿主绑定和维护台账。有实际调用方时先切换并验证。比较两份入口的完整文件清单和 SHA-256，再退役旧绑定和目录。历史回执保留当时状态，恢复批次时按当前发现范围重新检查。
 
-在多套件本机工作区验收中，桌面版与 CLI 对工作区根目录强制刷新后发现列表逐项一致；迁入个人 `~/.agents/skills` 的重名技能各仅出现一次，其余发现记录与清理前完全一致。
+本机验收涉及 matlab-prl-figure-kit、skill-cell-kit、targeted-resume 和 threshold-intel-suite。桌面版与 CLI 对 D:/ASC 强制刷新后各发现 61 条记录，其中 56 条启用、5 条禁用。四个名称各出现一次，路径均在个人 .agents/skills。其余发现记录与清理前逐项一致。

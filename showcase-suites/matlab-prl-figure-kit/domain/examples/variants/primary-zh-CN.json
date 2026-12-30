@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "language": "zh-CN",
+  "target": {
+    "scene": "matlab-figure-authoring"
+  },
+  "edition": "MATLAB 出版级制图执行视图",
+  "headline": "以 PRL 极简蓝红黑契约与双语分流字体引擎重构 MATLAB 科研成图",
+  "summary": "面向物理、电化学与工程计算工作区，直接套用 prl_fig_kit.m 实现纯白锐利静态图与零压线标注。",
+  "highlight": {
+    "factId": "prl-visual-grammar",
+    "caption": "纯白底 + 四边纯黑内刻度框 + 中文宋体/西文 Times New Roman 严格分流",
+    "metrics": [
+      {
+        "value": "300 DPI",
+        "label": "静态归档 PNG 与纯矢量 SVG"
+      },
+      {
+        "value": "0",
+        "label": "文字压线与字体串体容忍数"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "视觉与字体硬标准",
+      "entries": [
+        {
+          "factId": "prl-visual-grammar",
+          "subtitle": "PRL / Physical Review 风格落地规范",
+          "bullets": [
+            {
+              "detailId": "palette-tokens",
+              "text": "全图锁定 #FFFFFF 纯白底与 #000000 纯黑主字，仅以 #1F4E79、#0072B2、#D62728、#E69F00 区分物理量，杜绝脏灰底块。"
+            },
+            {
+              "detailId": "bilingual-fonts",
+              "text": "调用 prl_fig_kit.m 的 fmtText 自动切分中英字符区段，保证中文场景宋体配 Times New Roman、英文场景纯 Times New Roman。"
+            },
+            {
+              "detailId": "zero-overlap-callouts",
+              "text": "在 1080×560 画布上以白底黑框引出线和自定义几何箭头组织信息，把标注固定在曲线与扫描线之外的洁净空域。"
+            }
+          ]
+        },
+        {
+          "factId": "lossless-export-pipeline",
+          "subtitle": "出图前自动门禁校验",
+          "bullets": [
+            {
+              "detailId": "matlab-static-gate",
+              "text": "运行 audit-matlab-prl.mjs 提前阻断 \\varepsilon 回退、sprintf 吞乘号、硬编码 SimSun 与 quiver 箭头畸变。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

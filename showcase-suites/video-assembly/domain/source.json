@@ -1,0 +1,11 @@
+{
+  "sourceHashes": {
+    "original/scripts/assemble.py": "971c8dcd0511654d89ab483cb17bb4bc150a65b2dbbf89f2e936938ed97a2582",
+    "original/scripts/music.py": "e24579c99dcbb7f21c285565866a5451e2de3325677e2435bf8bfab0f09f5169",
+    "original/scripts/music_v2.py": "37168360eafbf7507ed21bf8824a20877a87a3229fb67c4b89233c9d4849585e",
+    "original/scripts/music_adapter.py": "8951d0425e5654fa5688022aa826b4fe7492e7a2ffbd6bec746963b27af09cd2",
+    "original/music-toolchain.json": "c7f45fee2ff9128aa362c5c7ef48bf07436b53095cc5d3ce15d7f27408495607",
+    "original/examples/music-demo-score.json": "118914bdb151500d565f7e7de458e8a145f809c120821b0ceb8d41fe362e75e2",
+    "original/examples/music-smoke-score.json": "69724a5ec29d6791f7fd50afb650e4f01b50805e730e5ad926996e2206b854cf"
+  }
+}

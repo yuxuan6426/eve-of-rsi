@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "fact-store",
+  "cell": "matlab-prl-figure-kit",
+  "meta": {
+    "title": {
+      "zh-CN": "MATLAB PRL 出版级科研成图套件",
+      "en": "MATLAB PRL Scientific Figure Kit"
+    },
+    "version": "1.0.0"
+  },
+  "facts": [
+    {
+      "id": "prl-visual-grammar",
+      "category": "visual-system",
+      "title": {
+        "zh-CN": "PRL 极简蓝红黑系纯白视觉与双语字体引擎",
+        "en": "PRL Minimal Blue-Red-Black Ground & Bilingual Font Engine"
+      },
+      "subtitle": {
+        "zh-CN": "纯黑四边封闭内刻度框、中文宋体配西文数字 Times New Roman、英文纯 Times New Roman",
+        "en": "Closed pure-black inward-tick frames with SimSun + Times New Roman separation"
+      },
+      "badge": {
+        "zh-CN": "视觉契约",
+        "en": "Visual Contract"
+      },
+      "details": [
+        {
+          "id": "palette-tokens",
+          "text": {
+            "zh-CN": "采用纯白画布 #FFFFFF 与纯黑主字 #000000，核心物理语义色锁定海军蓝 #1F4E79、亮蓝 #0072B2、朱红 #D62728 与暖橙 #E69F00，移除灰底状态条与大面积发闷底块。",
+            "en": "Uses pure white #FFFFFF ground and pure black #000000 ink with semantic navy #1F4E79, physics blue #0072B2, vermilion #D62728, and amber #E69F00 while banning gray pills and muddy washes."
+          }
+        },
+        {
+          "id": "bilingual-fonts",
+          "text": {
+            "zh-CN": "通过 prl_fig_kit.m 的 fmtText 自动对连续汉字区段包裹 {\\fontname{宋体}...}，确保中文图宋体汉字与 Times New Roman 西文数字严格分流，英文图保持 100% 纯 Times New Roman。",
+            "en": "Automatically wraps CJK runs in {\\fontname{宋体}...} via prl_fig_kit.m fmtText for strict SimSun/Times New Roman separation in Chinese figures and pure Times New Roman in English figures."
+          }
+        },
+        {
+          "id": "zero-overlap-callouts",
+          "text": {
+            "zh-CN": "画布统一 1080×560，关键数值采用白底细黑框配直线引出线置于固定空白角或顶轴框外，自定义几何箭头替代默认 quiver，并针对极端动态帧做左轴避让。",
+            "en": "Standardizes 1080x560 canvases with white-boxed black-bordered leader callouts in clear corners or above top spines, custom geometric arrows replacing quiver, and dynamic spine avoidance."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lossless-export-pipeline",
+      "category": "engineering",
+      "title": {
+        "zh-CN": "2× 24 位真彩无损 WebP 动图与三格式硬门禁管线",
+        "en": "2x 24-Bit Lossless Animated WebP & Multi-Format Gate Pipeline"
+      },
+      "subtitle": {
+        "zh-CN": "彻底消除 256 色 GIF 宋体发虚，并附静态代码门禁与多帧边界抽检",
+        "en": "Eliminates 256-color GIF serif erosion with static linters and edge-frame audits"
+      },
+      "badge": {
+        "zh-CN": "清晰度管线",
+        "en": "Sharpness Pipeline"
+      },
+      "details": [
+        {
+          "id": "webp-truecolor",
+          "text": {
+            "zh-CN": "MATLAB 以 -r200 -painters 渲染 2250×1167 真彩帧并由 pack_animation.py 打包为无损循环 WebP，同步产出 300 DPI PNG、纯矢量 SVG 与兼容 GIF。",
+            "en": "Renders 2250x1167 TrueColor frames via MATLAB -r200 -painters and packs lossless animated WebP via pack_animation.py alongside 300 DPI PNG, pure vector SVG, and adaptive GIF."
+          }
+        },
+        {
+          "id": "matlab-static-gate",
+          "text": {
+            "zh-CN": "内置 scripts/audit-matlab-prl.mjs 静态门禁自动拦截 \\varepsilon、嵌套 sprintf 吞 \\times、全局硬编码 SimSun、quiver 畸变箭头与低分 -r0 量化。",
+            "en": "Enforces scripts/audit-matlab-prl.mjs to block invalid \\varepsilon TeX, nested sprintf \\times bugs, raw SimSun font locks, quiver blobs, and low-resolution -r0 quantization."
+          }
+        },
+        {
+          "id": "multiframe-audit",
+          "text": {
+            "zh-CN": "持久化 MATLAB 会话强制执行 clear functions; rehash;，并对动图首帧、中帧与最极端倾角/方位角帧做视觉零重叠抽检后方放行前端与报告集成。",
+            "en": "Mandates clear functions; rehash; in persistent MATLAB sessions and audits start, midpoint, and extreme-angle frames before releasing frontend and PDF/HTML reports."
+          }
+        }
+      ]
+    }
+  ]
+}

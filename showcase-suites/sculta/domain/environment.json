@@ -1,0 +1,11 @@
+{
+  "version": "0.4.7",
+  "url": "https://github.com/wrong-nebula/sculta/releases/download/v0.4.7/sculta-windows-x86_64.zip",
+  "sha256": "e3219806d314595138a8cba5ab9cbee6c8dc3f2d212ceaa5bbff75808eb30eea",
+  "binaries": {
+    "sculta-mcp.exe": "564eae69786940f7d22071e941d12e887224cb040006b2754c3dccf8d2c8dae0",
+    "sculta.exe": "9cba7fc88b806b938131be514e0370b28c3f49d01be3ac9f7ffba17a9acfed4f"
+  },
+  "python": "3.12.16",
+  "lock": "e4f1573de75dce13c4cabf5521c45bbbbedf1d108eb74a6ee25d6d69663e92b0"
+}

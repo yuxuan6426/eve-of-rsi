@@ -1,0 +1,20 @@
+{
+  "name": "video-assembly",
+  "description": "从画面、旁白、配乐和字幕生成成片、时间线以及剪映草稿计划。",
+  "files": [
+    "original/scripts/assemble.py",
+    "original/scripts/music.py",
+    "original/scripts/music_v2.py",
+    "original/scripts/music_adapter.py",
+    "original/music-toolchain.json",
+    "original/examples/music-demo-score.json",
+    "original/examples/music-smoke-score.json",
+    "unit.mjs",
+    "python.mjs",
+    "environment.json",
+    "source.json",
+    "tools.json",
+    "original/scripts/io_helpers.py",
+    "original/scripts/run.ps1"
+  ]
+}

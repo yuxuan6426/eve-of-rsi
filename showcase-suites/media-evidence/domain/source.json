@@ -1,0 +1,11 @@
+{
+  "source": "D:\\SkillWorkspaces\\media-evidence\\skill",
+  "sha256": {
+    "agents/openai.yaml": "18e27ff3a73e66a959903c4ecf72eb6819bf8391fa96224c9aea09a834c3e59c",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "44aaa34fa29f84dcba02a2db4c167b8539d6ce2a2229b75d8f75f0a98e73617c",
+    "scripts/media.py": "128f899580e99e90f952799b512cd3a61a2339d1849e45d666ae0d5e0704f7ec",
+    "scripts/run.ps1": "b4a48611394e3ad5baf136b0de01372427111449dc535565ac7baf7a392e8c01",
+    "SKILL.md": "17e09b4275d991c972093781b635e26e5bf8fb178e404b3d5a70f4dcb81834a5"
+  }
+}

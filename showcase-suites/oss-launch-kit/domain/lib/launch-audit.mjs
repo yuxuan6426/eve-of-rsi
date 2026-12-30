@@ -21,6 +21,61 @@ export function sha256(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
 }
 
+function splitTableCells(line) {
+  const trimmed = line.trim().replace(/^\|/, '').replace(/\|$/, '');
+  return trimmed.split('|').map(c => c.trim());
+}
+
+function visibleCellUnits(cell) {
+  const plain = cell
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[`*_~]/g, '')
+    .trim();
+  let units = 0;
+  for (const ch of plain) {
+    units += /[\u2e80-\u9fff\uff00-\uffef]/.test(ch) ? 1.8 : 1;
+  }
+  return Math.round(units);
+}
+
+export function detectWideMarkdownTables(text) {
+  const lines = String(text || '').split(/\r?\n/);
+  const sepRe = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/;
+  const hits = [];
+  let inFence = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i];
+    if (/^\s*(?:```|~~~)/.test(raw)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    if (i + 1 < lines.length && raw.includes('|') && sepRe.test(lines[i + 1])) {
+      const cols = splitTableCells(lines[i + 1]).length;
+      const startLine = i + 1;
+      let maxUnits = 0;
+      let maxLinks = 0;
+      let j = i + 2;
+      while (j < lines.length && lines[j].trim() && lines[j].includes('|') && !/^\s*(?:```|~~~)/.test(lines[j])) {
+        const cells = splitTableCells(lines[j]);
+        const rowLinks = (lines[j].match(/\[[^\]]+\]\([^)]+\)/g) || []).length;
+        if (rowLinks > maxLinks) maxLinks = rowLinks;
+        for (const cell of cells) {
+          const u = visibleCellUnits(cell);
+          if (u > maxUnits) maxUnits = u;
+        }
+        j++;
+      }
+      if (cols >= 5 || (cols >= 4 && (maxUnits >= 28 || maxLinks >= 2))) {
+        hits.push({ line: startLine, cols, maxUnits, maxLinks });
+      }
+      i = j - 1;
+    }
+  }
+  return hits;
+}
+
 export function resolvePolicy(rules = {}) {
   const policy = {
     requireBilingual: false,
@@ -225,6 +280,16 @@ export function auditRepo(spec, rules = {}) {
     const hasRelativeClone = /git clone\s+[^\n]*https?:\/\/github\.com\/\S+\s+(?!~\/|[A-Z]:[/\\]|<)[a-z0-9._-]+\s*$/im.test(combinedReadme);
     if (hasRelativeClone && !/(?:permanent|固定永久|~\/ASC|D:\\ASC)/i.test(combinedReadme)) {
       errors.push('Active rule enforcePermanentRootGuidance: onboarding prompts must guide users to a fixed permanent root rather than relative session folders');
+    }
+  }
+
+  // Advisory check: warn when root README files use wide prose/multi-link Markdown tables
+  for (const [label, content] of [['README.md', readmeText], ['README.en.md', readmeEnText]]) {
+    if (!content) continue;
+    for (const tbl of detectWideMarkdownTables(content)) {
+      warnings.push(
+        `${label}:${tbl.line} contains a wide Markdown table (${tbl.cols} cols, max cell ~${tbl.maxUnits} units, ${tbl.maxLinks} links/row) that breaks in narrow/mobile containers; prefer a two-line structured bullet list (see okf/readme-markdown-tables.md).`
+      );
     }
   }
 

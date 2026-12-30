@@ -3,8 +3,9 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { attribution, command, ensure, git, label, line, read, safe, save, write } from './io.mjs';
 
 export const core = [
-  'asc.mjs', 'GUIDE.md', 'repair/SKILL.md', 'lib/io.mjs', 'lib/hosts.mjs',
-  'lib/task.mjs', 'lib/rules.mjs', 'lib/env.mjs', 'lib/pack.mjs', 'lib/knowledge.mjs'
+  'asc.mjs', 'asc.ps1', 'GUIDE.md', 'ASC-RUN.md', 'repair/SKILL.md', 'lib/io.mjs', 'lib/hosts.mjs',
+  'lib/discovery.mjs', 'lib/task.mjs', 'lib/rules.mjs', 'lib/env.mjs', 'lib/pack.mjs',
+  'lib/knowledge.mjs', 'lib/compact.mjs', 'lib/ensure.mjs'
 ];
 export const required = ['skill.json', 'adapter.mjs', 'guide.md', 'okf/index.md'];
 const configFiles = ['package.json', 'package-lock.json'];
@@ -52,7 +53,7 @@ export function generate(kind, base, input, opts) {
     let name;
     if (kind === 'hub') {
       name = 'asc-hub';
-      copy(join(base, 'hub'), stage, ['heartbeat.mjs', 'README.md']);
+      copy(join(base, 'hub'), stage, ['heartbeat.mjs', 'asc-hook.mjs', 'README.md']);
       copy(join(base, 'cell/lib'), stage, ['io.mjs']);
       save(join(stage, 'registry.json'), { suites: [] });
     } else {
@@ -74,7 +75,8 @@ export function generate(kind, base, input, opts) {
       });
       write(join(stage, 'SKILL.md'), stub(skill, './GUIDE.md'));
     }
-    write(join(stage, '.gitattributes'), '* text=auto eol=lf\n');
+    // Domain files can carry byte-level receipts from an existing installation.
+    write(join(stage, '.gitattributes'), '* text=auto eol=lf\ndomain/** -text\n');
     write(join(stage, '.gitignore'), '.local/\nnode_modules/\n.env*\n*.log\n');
     git(stage, 'init', '-b', 'main');
     git(stage, 'add', '--all');
@@ -100,5 +102,5 @@ export function generate(kind, base, input, opts) {
 
 export function stub(skill, guide) {
   return ['---', 'name: ' + label(skill.name), 'description: ' + JSON.stringify(line(skill.description)), '---',
-    '', 'Read ' + JSON.stringify(guide) + ' and follow the task-specific instructions from the user project.', ''].join('\n');
+    '', 'Read ' + JSON.stringify(guide) + ' first. It loads the ASC runtime instructions and the domain workflow.', ''].join('\n');
 }

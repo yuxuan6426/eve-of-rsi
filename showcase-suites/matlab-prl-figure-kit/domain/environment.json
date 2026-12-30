@@ -1,0 +1,6 @@
+{
+  "python": "3.14",
+  "requirements": [
+    "Pillow==12.0.0 --hash=sha256:8dc232e39d409036af549c86f24aed8273a40ffa459981146829a324e0848b4b"
+  ]
+}

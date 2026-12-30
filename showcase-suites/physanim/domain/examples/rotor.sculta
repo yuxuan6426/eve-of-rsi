@@ -1,0 +1,9 @@
+# Rotational motion demonstrator. Millimetres, Z axis.
+units("mm")
+R=48
+H=8
+# @label Rotor 八孔转盘
+Rotor = cyl(R,H,segs=72)
+ | cut(cyl(7,14,segs=36))
+ | cut([cyl(6,14,segs=24,at=(32*cos(i*pi/4),32*sin(i*pi/4),0)) for i in range(8)])
+ | mat("Alloy",color=(0.70,0.71,0.72),metallic=0.50,roughness=0.38)

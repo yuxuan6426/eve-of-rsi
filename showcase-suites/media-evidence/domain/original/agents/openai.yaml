@@ -1,0 +1,4 @@
+interface:
+  display_name: "Media Evidence"
+  short_description: "按来源和时间码拆解媒体并生成拍摄清单"
+  default_prompt: "使用 $media-evidence 分析我提供的参考作品或素材。"

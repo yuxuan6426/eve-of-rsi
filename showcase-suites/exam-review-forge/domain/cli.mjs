@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+import { resolve } from 'node:path';
+import { auditPackDir } from './lib/gates.mjs';
+import { archiveFinalCourse, packageGeminiPack } from './lib/packager.mjs';
+import { initCourseWorkspace, scanCourseDir } from './lib/scanner.mjs';
+import { listTracks } from './lib/tracks.mjs';
+
+function parseArgs(argv) {
+  const cmd = argv[0] || 'help';
+  const opts = {};
+  for (let i = 1; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith('--')) {
+      const k = a.slice(2);
+      const next = argv[i + 1];
+      if (!next || next.startsWith('--')) {
+        opts[k] = true;
+      } else {
+        opts[k] = next;
+        i++;
+      }
+    }
+  }
+  return { cmd, opts };
+}
+
+function main() {
+  const { cmd, opts } = parseArgs(process.argv.slice(2));
+  if (cmd === 'tracks') {
+    console.log(JSON.stringify({ ok: true, tracks: listTracks() }, null, 2));
+    return;
+  }
+  if (cmd === 'scan') {
+    if (!opts.dir) throw new Error('--dir is required for scan');
+    const res = scanCourseDir(opts.dir, { courseTitle: opts.title || '' });
+    console.log(JSON.stringify({ ok: true, ...res }, null, 2));
+    return;
+  }
+  if (cmd === 'init-course') {
+    if (!opts.dir || !opts.slug || !opts.title) {
+      throw new Error('--dir, --slug, and --title are required for init-course');
+    }
+    const res = initCourseWorkspace({
+      dirPath: opts.dir,
+      slug: opts.slug,
+      title: opts.title,
+      trackId: opts.track || 'stem-physics'
+    });
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+  if (cmd === 'audit-pack') {
+    if (!opts.pack) throw new Error('--pack is required for audit-pack');
+    const res = auditPackDir(opts.pack, {
+      bwResultsPath: opts['bw-results'] ? resolve(opts['bw-results']) : '',
+      trackId: opts.track || 'stem-physics',
+      allowEnglishIds: Boolean(opts['allow-english-ids']),
+      requireEvenFigures: opts['even-figures'] ? true : undefined
+    });
+    console.log(JSON.stringify(res, null, 2));
+    if (!res.ok) process.exit(1);
+    return;
+  }
+  if (cmd === 'package-pack') {
+    if (!opts.pack) throw new Error('--pack is required for package-pack');
+    const res = packageGeminiPack({
+      packDir: opts.pack,
+      outZip: opts.out || '',
+      bwResultsPath: opts['bw-results'] ? resolve(opts['bw-results']) : '',
+      trackId: opts.track || 'stem-physics',
+      allowEnglishIds: Boolean(opts['allow-english-ids']),
+      requireEvenFigures: opts['even-figures'] ? true : undefined
+    });
+    console.log(JSON.stringify(res, null, 2));
+    if (!res.ok) process.exit(1);
+    return;
+  }
+  if (cmd === 'archive-final') {
+    if (!opts.dir) throw new Error('--dir is required for archive-final');
+    const mode = opts['keep-workspace'] ? 'keep-workspace' : (opts.mode || 'minimal');
+    const res = archiveFinalCourse({
+      dirPath: opts.dir,
+      mode,
+      dryRun: Boolean(opts['dry-run']),
+      allowEmptyFinal: Boolean(opts['allow-empty-final'])
+    });
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+
+  console.log([
+    'exam-review-forge CLI',
+    '  node cli.mjs tracks',
+    '  node cli.mjs scan --dir <course-dir> [--title <name>]',
+    '  node cli.mjs init-course --dir <course-dir> --slug <slug> --title <name> [--track stem-physics|pedagogy-essay]',
+    '  node cli.mjs audit-pack --pack <gemini-task-pack-dir> [--bw-results <results.jsonl>] [--track stem-physics|pedagogy-essay] [--allow-english-ids] [--even-figures]',
+    '  node cli.mjs package-pack --pack <gemini-task-pack-dir> [--out <pack.zip>] [--bw-results <results.jsonl>] [--track stem-physics|pedagogy-essay] [--allow-english-ids] [--even-figures]',
+    '  node cli.mjs archive-final --dir <course-dir> [--keep-workspace] [--dry-run] [--allow-empty-final]'
+  ].join('\n'));
+}
+
+try {
+  main();
+} catch (err) {
+  console.error(JSON.stringify({ ok: false, error: err.message }));
+  process.exit(1);
+}

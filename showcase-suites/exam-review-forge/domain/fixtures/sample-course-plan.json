@@ -1,0 +1,16 @@
+{
+  "courseSlug": "quantum-mechanics",
+  "courseTitle": "量子力学",
+  "track": "stem-physics",
+  "examDate": "2027-01-08",
+  "sources": {
+    "exams": 12,
+    "bank": 1,
+    "hw": 6,
+    "slides": 24,
+    "focusPhotos": 30,
+    "focusAudioMinutes": 25
+  },
+  "excludedTopics": [],
+  "buildWebApp": false
+}

@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-@@DIGEST@@'; style-src 'unsafe-inline'; img-src data: blob:; connect-src data: blob:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Sculta · 3D</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          500 clamp(14px, 1.26vw, 21px) / 1.4 'Segoe UI',
+          'Microsoft YaHei',
+          sans-serif;
+        color: #0f1927;
+        --line: #d2dae5;
+        --ink: #1d2d43;
+        --accent: #ff7906;
+        --g: clamp(17px, 1.8vw, 34px);
+        --h: clamp(62px, 8vh, 90px);
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      a,
+      select,
+      input {
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      button,
+      a {
+        border: 0;
+        background: none;
+        display: inline-flex;
+        gap: 0.55em;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        border-radius: 7px;
+        white-space: nowrap;
+        transition: background 0.15s;
+      }
+      button:hover,
+      .menu a:hover,
+      .menu button:hover {
+        background: #ecf1f7;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+      }
+      svg {
+        width: 1.35em;
+        height: 1.35em;
+        display: block;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+      header,
+      main,
+      .flex,
+      .row,
+      .play,
+      .tool,
+      .params div,
+      .part {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        height: var(--h);
+        padding: 0 var(--g);
+        gap: 1em;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+        z-index: 8;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(21px, 2.04vw, 36px);
+        letter-spacing: 0.035em;
+        line-height: 1.2;
+      }
+      #mark svg {
+        width: calc(var(--h) * 0.64);
+        height: calc(var(--h) * 0.64);
+      }
+      .model {
+        border-left: 1px solid #8690a0;
+        padding-left: 1.3em;
+        margin-left: 0.4em;
+        font:
+          500 1.27em Consolas,
+          monospace;
+        color: #707d90;
+      }
+      .spacer {
+        flex: 1;
+      }
+      #full {
+        padding: 0.45em;
+      }
+      #full svg {
+        width: 1.68em;
+        height: 1.68em;
+      }
+      .dark,
+      .on,
+      .on:hover {
+        background: var(--ink);
+        color: white;
+      }
+      .dark {
+        padding: 0.59em 1.05em;
+        font-weight: 600;
+      }
+      .dark:hover {
+        background: #324863;
+      }
+      main {
+        height: calc(100dvh - var(--h));
+        align-items: stretch;
+      }
+      #stage {
+        isolation: isolate;
+        flex: 1;
+        position: relative;
+        min-width: 0;
+        background:
+          radial-gradient(#9aaec655 0.78px, transparent 0.92px) 0 0/16px 16px,
+          radial-gradient(ellipse at 51% 46%, #f5f8fc 4%, #e2eaf5 78%, #dce5f1);
+        overflow: hidden;
+      }
+      #stage:before {
+        content: '';
+        position: absolute;
+        bottom: 3%;
+        left: 15%;
+        width: 66%;
+        height: 16%;
+        border-radius: 50%;
+        background: radial-gradient(ellipse, #26344361, transparent 70%);
+        filter: blur(14px);
+        z-index: -2;
+        pointer-events: none;
+      }
+      #stage[data-mode='2']:before {
+        opacity: 0.1;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        touch-action: none;
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      .float {
+        background: #fff;
+        box-shadow:
+          0 3px 9px #182e4e12,
+          0 0 0 1px #2034541a;
+        border-radius: 10px;
+      }
+      .tabs {
+        position: absolute;
+        left: var(--g);
+        top: var(--g);
+        padding: 5px;
+        display: flex;
+      }
+      .tabs button {
+        height: 2.38em;
+        padding: 0 1.24em;
+        font-weight: 600;
+      }
+      .tabs button + button {
+        margin-left: 2px;
+      }
+      .tool {
+        position: absolute;
+        right: var(--g);
+        top: var(--g);
+        flex-direction: column;
+        gap: 0.65em;
+      }
+      .tool button {
+        width: 2.5em;
+        height: 2.5em;
+        border-radius: 8px;
+      }
+      .tool button:hover {
+        background: #edf3fc;
+      }
+      .play {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: clamp(16px, 2.5vh, 34px);
+        gap: 1.08em;
+        white-space: nowrap;
+        min-height: 3.25em;
+        padding: 0.52em 1.2em;
+        border-radius: 16px;
+        box-shadow:
+          0 6px 26px #1f365226,
+          0 1px 3px #2435532b;
+      }
+      .play button {
+        width: 2.08em;
+        height: 2.08em;
+        border-radius: 100%;
+        background: var(--accent);
+        color: white;
+        padding: 0;
+      }
+      .play button:hover {
+        background: #ef6500;
+      }
+      .play svg {
+        width: 1.16em;
+        height: 1.16em;
+      }
+      .vr {
+        height: 1.36em;
+        width: 1px;
+        background: #ccd4e0;
+      }
+      .play label {
+        font-weight: 600;
+      }
+      .play select {
+        border: 0;
+        background: white;
+        outline-offset: 4px;
+        min-width: 3.5em;
+        text-align: center;
+      }
+      .play output {
+        text-align: right;
+        min-width: 3.6em;
+      }
+      input[type='range'] {
+        appearance: none;
+        width: clamp(110px, 17vw, 320px);
+        border-radius: 10px;
+        height: 7px;
+        background: linear-gradient(to right, var(--accent) var(--val), #d0d6de var(--val));
+        margin: 0;
+      }
+      input::-webkit-slider-thumb {
+        appearance: none;
+        width: 1em;
+        height: 1em;
+        border: 3px solid var(--accent);
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 2px 4px #0002;
+      }
+      #xyz {
+        position: absolute;
+        bottom: var(--g);
+        left: var(--g);
+        width: 4.9em;
+        height: 4.9em;
+        pointer-events: none;
+      }
+      aside {
+        width: clamp(280px, 24.3vw, 465px);
+        flex: none;
+        padding: clamp(20px, 3.2vh, 46px) var(--g) 15px;
+        background: white;
+        border-left: 1px solid var(--line);
+        overflow: auto;
+      }
+      h2 {
+        font-size: 1.47em;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+      .params {
+        background: #f3f5f9;
+        border-radius: 9px;
+        margin-top: 2.6vh;
+        padding: 0 0.72em;
+      }
+      .params div {
+        justify-content: space-between;
+        height: clamp(39px, 5.1vh, 62px);
+        font-weight: 550;
+      }
+      .params div + div,
+      .part + .part {
+        border-top: 1px solid #d8dfe8;
+      }
+      .params b {
+        font-weight: 600;
+      }
+      .params i {
+        font-style: normal;
+        font-weight: 400;
+      }
+      hr {
+        height: 1px;
+        background: var(--line);
+        border: 0;
+        margin: 3vh 0 2.6vh;
+      }
+      #list {
+        margin-top: 1.6vh;
+      }
+      .part {
+        height: clamp(44px, 6.3vh, 82px);
+        gap: 0.2em;
+      }
+      .part button {
+        height: 80%;
+        padding: 0 0.55em;
+      }
+      .part .name {
+        flex: 1;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1.05em;
+      }
+      .dot {
+        height: 0.98em;
+        width: 0.98em;
+        box-shadow: inset 0 1px 3px #0b162329;
+        border-radius: 50%;
+        background: var(--color);
+      }
+      .part .eye svg {
+        width: 1.38em;
+        stroke-width: 1.6;
+      }
+      .off {
+        opacity: 0.49;
+      }
+      .part.focus .name {
+        background: #edf2f8;
+        font-weight: bold;
+      }
+      .part.focus .dot {
+        outline: 2px solid #30435e;
+        outline-offset: 2px;
+      }
+      .menu {
+        position: absolute;
+        right: var(--g);
+        top: calc(100% - 4px);
+        padding: 6px;
+        z-index: 10;
+        min-width: 220px;
+      }
+      .menu a,
+      .menu button {
+        text-align: left;
+        justify-content: space-between;
+        display: flex;
+        width: 100%;
+        padding: 0.6em 0.8em;
+        font-size: 0.91em;
+      }
+      .menu small {
+        color: #77879a;
+        font:
+          0.84em Consolas,
+          monospace;
+        margin-left: 1.2em;
+      }
+      #details {
+        position: absolute;
+        top: calc(var(--g) + 3.7em);
+        left: var(--g);
+        padding: 0.85em 1em;
+        max-width: calc(100% - var(--g) * 2);
+        max-height: 60%;
+        overflow: auto;
+        font-size: 0.88em;
+      }
+      #details .row {
+        justify-content: space-between;
+        gap: 1em;
+      }
+      #details .row + div {
+        margin-top: 0.7em;
+      }
+      #details .save {
+        padding: 0.35em 0.4em;
+        color: #324f75;
+      }
+      #details small {
+        color: #68768b;
+      }
+      #details strong {
+        font-size: 1.08em;
+      }
+      #busy {
+        position: absolute;
+        top: 48%;
+        width: 100%;
+        text-align: center;
+        color: #40516c;
+        pointer-events: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-height: 740px) and (min-width: 761px) {
+        aside {
+          padding-top: 15px;
+          font-size: min(1.3vw, 16px);
+        }
+        .params {
+          margin-top: 1.45vh;
+        }
+        hr {
+          margin: 1.8vh 0;
+        }
+        #list {
+          margin-top: 0.9vh;
+        }
+        .part {
+          height: max(36px, 6vh);
+        }
+        .play {
+          font-size: 15px;
+        }
+        .tabs,
+        .tool {
+          font-size: 15px;
+        }
+      }
+      @media (max-width: 1000px) {
+        aside {
+          width: 245px;
+        }
+        .play {
+          gap: 0.65em;
+        }
+        #xyz {
+          width: 3.3em;
+          height: 3.3em;
+          bottom: 5.5em;
+        }
+        .play input {
+          width: 13vw;
+        }
+        .tabs button {
+          padding: 0 0.9em;
+        }
+      }
+      @media (max-width: 760px) {
+        body {
+          --h: 56px;
+          --g: 14px;
+        }
+        header {
+          gap: 0.5em;
+        }
+        h1 {
+          font-size: clamp(15px, 4.6vw, 22px);
+        }
+        .model {
+          display: none;
+        }
+        .dark {
+          font-size: 12px;
+          padding: 0.65em;
+        }
+        #full {
+          padding: 0.3em;
+        }
+        #mark svg {
+          width: 29px;
+          height: 29px;
+        }
+        main {
+          display: block;
+          height: auto;
+        }
+        #stage {
+          height: clamp(380px, 66svh, 680px);
+        }
+        aside {
+          width: auto;
+          border: 0;
+          border-top: 1px solid var(--line);
+          padding: 20px;
+        }
+        .params div {
+          font-size: 13px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        aside hr,
+        aside h2:last-of-type,
+        #list {
+          grid-column: 1/-1;
+        }
+        hr {
+          margin: 12px 0;
+        }
+        #list {
+          margin: 0;
+        }
+        .part {
+          height: 45px;
+        }
+        .play {
+          bottom: 14px;
+          gap: 0.72em;
+          min-height: 3.5em;
+          padding: 0.5em 0.85em;
+          font-size: 13px;
+        }
+        .play input {
+          width: clamp(65px, 24vw, 185px);
+        }
+        .tabs {
+          padding: 3px;
+        }
+        .tabs button {
+          font-size: 13px;
+        }
+        #xyz {
+          bottom: 5.1em;
+        }
+        .tool button {
+          width: 2.25em;
+          height: 2.25em;
+        }
+        .play select {
+          min-width: 2.8em;
+        }
+        #stage:fullscreen {
+          height: 100dvh;
+        }
+      }
+      body {
+        font-size: clamp(14px, 1.16vw, 19px);
+      }
+      h1,
+      .part .name span:last-child,
+      #choice {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+      }
+      #mark svg {
+        height: 2.25em;
+        width: 2.25em;
+      }
+      .model {
+        font-size: 1em;
+        letter-spacing: 0.1em;
+      }
+      #stage {
+        background-color: #e7edf4;
+      }
+      #stage:before {
+        left: 21%;
+        width: 58%;
+        bottom: 7%;
+        opacity: 0.54;
+      }
+      #stage[data-spread='true']:before {
+        opacity: 0.1;
+      }
+      #list {
+        margin-top: 1.2em;
+      }
+      .part {
+        height: clamp(42px, 5.7vh, 62px);
+      }
+      .part .name {
+        min-width: 0;
+        gap: 0.76em;
+      }
+      .dot {
+        flex: none;
+      }
+      .params div {
+        height: clamp(37px, 4.65vh, 53px);
+      }
+      .params {
+        margin-top: 1.1em;
+      }
+      .params span {
+        color: #526279;
+      }
+      .params b {
+        font-variant-numeric: tabular-nums;
+      }
+      #note {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 0.89em;
+        color: #56677d;
+        margin-top: 1em;
+        line-height: 1.55;
+      }
+      h2 {
+        font-size: 1.32em;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      h2 button {
+        font-weight: 500;
+        font-size: 0.66em;
+        color: #536b83;
+        padding: 0.38em;
+      }
+      #details {
+        max-width: calc(100% - 6.6em);
+        min-width: min(18em, 74%);
+        line-height: 1.6;
+      }
+      #details .row {
+        margin-bottom: 0.3em;
+      }
+      #details small {
+        display: block;
+      }
+      #details .actions {
+        margin-top: 0.72em;
+        display: flex;
+        gap: 0.65em;
+      }
+      .actions button {
+        padding: 0.5em 0.85em;
+        font-size: 0.94em;
+      }
+      #clip {
+        max-width: 8em;
+        min-width: 0;
+        font-size: 0.87em;
+      }
+      #transport select {
+        padding: 0;
+      }
+      #transport {
+        gap: 1em;
+      }
+      #transport #toggle {
+        flex: none;
+      }
+      #spreadSelect {
+        background: white;
+        border: 0;
+        font-size: 0.94em;
+        color: var(--ink);
+      }
+      #busy {
+        padding: 0 3em;
+      }
+
+      @media (max-width: 760px) {
+        header .spacer {
+          flex: 0 0 0;
+        }
+        h1 {
+          flex: 1;
+        }
+        #mark svg {
+          width: 26px;
+          height: 26px;
+        }
+        #transport {
+          gap: 0.65em;
+          max-width: 96%;
+          font-size: 12px;
+        }
+        #clip {
+          max-width: 4.7em;
+        }
+        #transport input {
+          width: min(21vw, 130px);
+        }
+        #transport output {
+          min-width: 2.6em;
+        }
+        aside {
+          display: block;
+        }
+        #note {
+          font-size: 13px;
+        }
+        #list {
+          margin-top: 0.5em;
+        }
+        #stage {
+          height: clamp(395px, 68svh, 700px);
+        }
+        #details {
+          font-size: 13px;
+        }
+        #xyz {
+          bottom: 5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span id="mark"
+        ><svg viewBox="0 0 32 32">
+          <path d="M16 2 29 9.5v14L16 31 3 23.5v-14Z" fill="#203149" stroke="none" />
+          <path d="M16 2 29 9.5 16 17 3 9.5Z" fill="#ff7906" stroke="none" />
+          <path d="M3 9.5 16 17 29 9.5M16 17v14" stroke="white" stroke-width="1.7" /></svg
+      ></span>
+      <h1 id="title">三维模型</h1>
+      <span class="model">SCULTA</span><span class="spacer"></span>
+      <button id="full" title="全屏" aria-label="全屏"></button
+      ><button id="download" class="dark">下载模型</button>
+      <div id="menu" class="menu float" hidden>
+        <button id="saveGLB">原始模型<small>GLB</small></button
+        ><button id="saveImage">当前视角<small>PNG</small></button>
+      </div>
+    </header>
+    <main>
+      <div id="stage">
+        <div class="tabs float">
+          <button id="assembled" class="on">模型</button><button id="explode" hidden>爆炸图</button
+          ><button id="wire">线框</button>
+        </div>
+        <div class="tool">
+          <button id="reset" class="float" title="重置视角" aria-label="重置视角"></button
+          ><button id="plus" class="float" title="放大" aria-label="放大"></button
+          ><button id="minus" class="float" title="缩小" aria-label="缩小"></button>
+        </div>
+        <div id="busy">正在载入三维模型…</div>
+        <svg id="xyz" viewBox="0 0 100 100"></svg>
+        <div id="details" class="float" hidden>
+          <div class="row">
+            <strong id="choice"></strong><button id="close" aria-label="关闭"></button>
+          </div>
+          <small id="dimensions"></small><small id="triangles"></small>
+          <div class="actions">
+            <button id="isolate" class="on">单独查看</button><button id="stl">下载 STL</button>
+          </div>
+        </div>
+        <div id="transport" class="play float">
+          <button id="toggle" title="播放" aria-label="播放"></button>
+          <select id="clip" hidden aria-label="动画片段"></select>
+          <label for="slider" id="operation">自转</label>
+          <select id="spreadSelect" aria-label="展开方向" hidden>
+            <option value="auto">自动分解</option>
+            <option value="x">沿 X 轴</option>
+            <option value="y">沿 Y 轴</option>
+            <option value="z">沿 Z 轴</option>
+          </select>
+          <input type="range" min="0" max="100" value="30" id="slider" /><output id="readout"></output>
+          <select id="rate" aria-label="动画倍速" hidden>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+      </div>
+      <aside>
+        <h2>模型信息</h2>
+        <div class="params">
+          <div><span>X 方向</span><b id="dx"></b></div>
+          <div><span>Y 方向</span><b id="dy"></b></div>
+          <div><span>Z 方向</span><b id="dz"></b></div>
+          <div><span>三角面</span><b id="tris"></b></div>
+        </div>
+        <p id="note" hidden></p>
+        <hr />
+        <h2><span id="count">零件列表</span><button id="all">全部显示</button></h2>
+        <div id="list"></div>
+      </aside>
+    </main>
+    <div id="data" hidden data-options="@@OPTIONS@@">@@MODEL@@</div>
+    <script>
+      @@SCRIPT@@
+    </script>
+  </body>
+</html>

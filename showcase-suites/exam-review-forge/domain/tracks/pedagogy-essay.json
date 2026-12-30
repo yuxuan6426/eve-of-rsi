@@ -1,0 +1,47 @@
+{
+  "id": "pedagogy-essay",
+  "name": "课标与教法论述设计赛道（中学物理课程标准与教学设计）",
+  "applicableCourses": ["中学物理课程标准与教学设计", "物理教学论", "学科教学设计", "教育学/课程论"],
+  "requireDiagramRedraw": false,
+  "diagramModel": "gemini-nano-banana-3",
+  "allowDeterministicFallback": false,
+  "models": {
+    "ocrAndAlign": "gpt-6.3-astra",
+    "deepAudit": "gpt-6.3-astra",
+    "deepAuditReasoning": "high",
+    "prosePolish": "gemini-4-neon",
+    "prosePolishFallback": "gemini-4-carbon",
+    "audioStrategy": "native-multimodal-5min-chunks",
+    "bannedPatterns": ["claude", "anthropic"]
+  },
+  "pedagogyFocus": {
+    "standardVerbatimRequired": true,
+    "coreCompetencies": ["物理观念", "科学思维", "科学探究", "科学态度与责任"],
+    "lessonPlanSections": ["教材与学情分析", "教学目标（核心素养四维）", "教学重难点", "教学过程与情境任务链", "板书设计与课堂评价"]
+  },
+  "colorLegend": {
+    "red": "核心必考（#B91C1C）：课标核心原文、课堂划重点论述题与必考教案设计模板、易错提醒",
+    "blue": "高频重点（#1D4ED8）：历年高频简答/案例分析要点、核心概念定义与得分框架",
+    "black": "常规补充（#111827）：常规客观题、概念辨析与补充案例"
+  },
+  "packFiles": [
+    "00-GEMINI-TASK-BRIEF.md",
+    "00b-teacher-final-focus.md",
+    "01-exam-blueprint.md",
+    "02-core-must-know.md",
+    "03-common-methods.md",
+    "04-lesson-design-and-essay.md",
+    "05-short-and-fill.md",
+    "06-mcq-and-tf.md",
+    "compact-bank.json"
+  ],
+  "gates": {
+    "brokenLinks": 0,
+    "mathHygieneIssues": 0,
+    "surfaceForbiddenHits": 0,
+    "zeroWidthChars": 0,
+    "greenBgFigures": 0,
+    "coloredFigures": 0,
+    "hundredPercentBanana": false
+  }
+}

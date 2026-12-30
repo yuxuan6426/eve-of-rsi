@@ -1,0 +1,25 @@
+{
+ "version":1,"kind":"construction","title":"平抛 · 两种运动的合成","width":1920,"height":1080,"fps":60,"duration":6,"at":0.58,
+ "params":{
+  "seconds":["sqrt",["/",["*",2,"h"],"g"]],"stop":0.6,"view":[10,5.2,26,14.625],
+  "constants":{"g":9.8,"h":9.8,"v":14},
+  "vars":{"T":["sqrt",["/",["*",2,"h"],"g"]],"time":["*","T","u"],"x":["*","time","v"],"y":["-","h",["*",0.5,["*","g",["*","time","time"]]]],"endX":["+","x",["*",0.19,"v"]],"endY":["-","y",["*",0.19,["*","g","time"]]]},
+  "answer":{"flight_s":"T","range_m":"x"},
+  "events":[{"time":0,"label":"水平抛出"},{"time":0.2,"label":"观察分速度"},{"time":0.83,"label":"预测落地点"}],
+  "layers":[
+   {"type":"arrow","points":[[-1,0],[22,0]],"size":2},
+   {"type":"arrow","points":[[0,-0.8],[0,11.7]],"size":2},
+   {"type":"text","text":"x / m","points":[[21,-0.65]],"size":24},
+   {"type":"text","text":"y / m","points":[[-1.2,11.1]],"size":24},
+   {"type":"path","points":[[0,"y"],["x","y"],["x",0]],"dash":true,"size":1.2},
+   {"type":"trail","points":[["x","y"]],"size":3.2},
+   {"type":"arrow","points":[["x","y"],["endX","y"]],"size":2,"from":0.18,"to":0.83},
+   {"type":"arrow","points":[["x","y"],["x","endY"]],"size":2,"from":0.18,"to":0.83},
+   {"type":"arrow","points":[["x","y"],["endX","endY"]],"red":true,"from":0.18,"to":0.83,"size":3},
+   {"type":"dot","red":true,"points":[["x","y"]],"size":10},
+   {"type":"text","text":"P","points":[[["-","x",0.34],["+","y",0.71]]],"red":true,"size":32},
+   {"type":"text","text":"x = vt","points":[[17,10.2]],"size":32,"from":0.08,"reveal":true},
+   {"type":"text","text":"y = h − gt² / 2","points":[[17,9.2]],"size":32,"from":0.23,"reveal":true}
+  ]
+ }
+}

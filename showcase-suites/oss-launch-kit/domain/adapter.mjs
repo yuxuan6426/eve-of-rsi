@@ -86,7 +86,24 @@ export function test({ rules }) {
     const badMoments = validateSocialCopy('这是带反引号 `SKILL.md` 的文案。'.repeat(25), { mode: 'moments', minCjk: 100, maxCjk: 400 });
     assert.equal(badMoments.ok, false);
 
-    // 7. End-to-end 2-step checkpoint audit -> manifest -> verify
+    // 7. Warn on wide 4-col prose/multi-link README tables while keeping compact 2-3 col tables clean
+    const wideTable = join(temp, 'wide-table');
+    cpSync(sampleRepo, wideTable, { recursive: true });
+    writeFileSync(join(wideTable, 'README.md'), readFileSync(join(wideTable, 'README.md'), 'utf8') +
+      '\n\n| 项目 | 方向 | 简介 | 链接 |\n| :--- | :--- | :--- | :--- |\n| **Demo** | `AI` | 这是一段在窄屏与手机端会被挤压变形的很长很长的项目功能简介说明文字。 | [官网](https://example.com) · [源码](https://github.com/owner/demo) |\n');
+    const wideRes = auditRepo({ repoDir: wideTable, stage: 'public', privateStagingApproved: true }, rules);
+    assert.equal(wideRes.ok, true);
+    assert.ok(wideRes.warnings.some(w => w.includes('wide Markdown table')), 'Expected wide-table warning');
+
+    const compactTable = join(temp, 'compact-table');
+    cpSync(sampleRepo, compactTable, { recursive: true });
+    writeFileSync(join(compactTable, 'README.md'), readFileSync(join(compactTable, 'README.md'), 'utf8') +
+      '\n\n| Flag | Default | Meaning |\n| :--- | :--- | :--- |\n| `--strict` | `false` | Fail on error |\n');
+    const compactRes = auditRepo({ repoDir: compactTable, stage: 'public', privateStagingApproved: true }, rules);
+    assert.equal(compactRes.ok, true);
+    assert.equal(compactRes.warnings.filter(w => w.includes('wide Markdown table')).length, 0);
+
+    // 8. End-to-end 2-step checkpoint audit -> manifest -> verify
     const audited = Buffer.from(runAudit(Buffer.from(JSON.stringify(okSpec)), { rules }));
     const delivered = Buffer.from(runManifest(audited));
     verify(delivered);
@@ -101,6 +118,7 @@ export function test({ rules }) {
     'reject-broken-markdown-link',
     'private-review-gate-policy',
     'social-copy-x-and-moments-gate',
+    'warn-wide-readme-markdown-tables',
     'checkpoint-audit-and-manifest'
   ];
 }

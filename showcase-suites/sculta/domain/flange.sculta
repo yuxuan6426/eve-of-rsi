@@ -1,0 +1,7 @@
+# Flanged hub, dimensions in mm. Radial profile includes chamfers, a recessed band and a stepped bore.
+flange = revolve([(0,0),(49,0),(50,1),(50,9),(49,10),(28,10),(26,12),(26,22),(24,22),(24,25),(26,25),(26,29),(25,30),(17,30),(16,29),(16,24),(0,24)],segs=128)
+ | cut(cyl(12,34,segs=96,at=(0,0,15)))
+ | cut([cyl(4,14,segs=48,at=(38*cos(i*pi/4),38*sin(i*pi/4),5)) for i in range(8)])
+ | cut([cyl(6.5,5,segs=48,at=(38*cos(i*pi/4),38*sin(i*pi/4),9)) for i in range(8)])
+ | mat("Marine",color=(0.10,0.42,0.65),metallic=0.55,roughness=0.32)
+ | smooth(32)

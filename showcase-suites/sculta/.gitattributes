@@ -1,0 +1,3 @@
+* text=auto eol=lf
+domain/** -text
+domain/web/vendor.js -diff linguist-generated=true
