@@ -14,8 +14,9 @@ const I18N = {
     heroLead: '你在 Codex 里跑通并封好的复杂技能，换到 Antigravity 或 Claude Code 一调用就容易理解跑偏；技能装多了，<code>SKILL.md</code> 越写越长把上下文塞爆。生生（ASC 2.0）把复杂能力封装成独立运转、永远 3 行薄入口、会安全成长且自带心跳自愈的 Git 技能细胞——让你少踩重复坑，把秩序与平静还给人。',
     heroCtaCopy: '一键复制 AI-Native 接入 Prompt',
     heroCtaExplore: '体验 4 大工作逻辑 ↓',
-    linkShowcase: '7 细胞生产参考工作区 ↗',
+    linkShowcase: '16 细胞生产参考工作区 ↗',
     linkSpec: 'ASC 2.0 正式规范 ↗',
+    linkHook: '三宿主壳层 Hook ↗',
     thinOldTag: '传统裸写 Skill',
     thinOldText: '几千字塞进系统提示词 · 换宿主靠猜意图 · 装十个就开始降智',
     thinNewTag: '生生 ASC 2.0 薄入口',
@@ -60,25 +61,26 @@ const I18N = {
     bpCapRight: '查看 blueprint-figure-svg 细胞源码 ↗',
     pracTitle: '为什么复杂真实任务天生需要生生？',
     pracSub: '越是步骤多、依赖重、容错低的真实产线，越能感受到协议化隔离与可逆成长带来的踏实感。',
+    p0CardTitle: '品牌办公 Bot 工坊',
+    p0CardDesc: '本身即独立 ASC 2.0 细胞仓：将纯白无色偏母版、5 套布局原型、WCAG 对比度门禁、免 Git 便携运行器与 7 维零泄露 Windows 安装包封装固化为可验收交付流。',
+    p0CardExtra: '开发遵循 ASC 2.0 · 客户裸机安装即用',
     p1CardTitle: '剪映视频自动剪辑',
     p1CardDesc: '多轨语音、字幕、原创器乐 BGM、原生剪映专业版草稿读写、独立 Conda/Python 锁环境与时间线协议校验（<code>draft doctor</code> / <code>draft validate</code>）。装进独立细胞后，重型多模态产线不再因为换宿主或环境变动而崩盘。',
-    p1CardExtra: '全链路教学视频实践：teaching-experiment-video ↗',
-    p2CardTitle: 'targeted-resume · 会跟着你长的职业经历库',
+    p1CardExtra: '教学全链路：teaching-experiment-video ↗',
+    p2CardTitle: '职业经历与事实增长库',
     p2CardDesc: '私有履历与联系方式严格锁在本地数据边界，日常新成果跨会话通过 <code>growth</code> 持续入账并随时可撤回；按真实招聘 JD 硬判据输出纯黑白 A4 单页 PDF 与离线 HTML，由 <code>audit:copy</code> 与 <code>inspect:pdf</code> 守住底线。',
-    p2CardExtra: '私有数据零外泄 · 规则与工具持续演进',
-    cellsTitle: '参考工作区分支 <code>workspace-showcase</code> · 7 颗可一键冷启动的示范细胞',
+    p2CardExtra: '私有数据零外泄 · 支持无损历史压缩',
+    cellsTitle: '参考工作区分支 <code>workspace-showcase</code> · 16 颗已升级新内核的实战示范细胞',
     cellsLink: '浏览分支源码 ↗',
-    cell1: '造细胞的母细胞，内置跨宿主多发现根同名去重检查，避免重复加载冲突。',
-    cell2: '完整演示 OKF 经验 → 规则过门禁启用 → 锁冲突自愈 → 单条撤回的标杆细胞。',
-    cell3: '联动 <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a>，把单机沉淀的工程解法外溢为公开文章与可复用案例包。',
-    cell4: '现场自举诞生的纯矢量瑞士蓝图细胞，Codex 与 Antigravity 共享极简入口，画出了本页全部图纸。',
-    cell5: '现场自举诞生的产品页蓝图细胞，以零 CDN、双语与 A2 视觉门禁构筑并验收了你眼前的这个页面。',
-    cell6: '跨宿主深度对齐访谈细胞：先查代码库、沿依赖树一次只问 1 题并编译 DAG 决策简报，让 Codex 也能原生用上 <code>$grill-me</code>。',
-    cell7: '把本项目从零整理开源的全流程封成 6 阶段总控细胞：内置隐私/秘钥泄露扫描、官方 SPDX License 精确核验、断链与双语互链、先私后公人工 Review 闸门、发布后线上验活与社媒字数校验 CLI，松耦合接力 <code>grill-me</code> 与两颗 <code>blueprint</code> 细胞。',
+    cfAll: '全部 (16)',
+    cfMeta: '元能力与蓝图 (7)',
+    cfSci: '科研与三维可视化 (3)',
+    cfGpu: '跨云算力调度 (2)',
+    cfMedia: '多模态音视频与排版 (4)',
     aiTitle: '人看懂为什么好用，干活直接交给 Agent',
     aiSub: '选好场景，复制带精确 GitHub 路径链接的 AI-Native Prompt，贴给 Codex / Antigravity / Claude Code / WorkBuddy 即可上手。',
     ptab1: '01 · 3 分钟沙箱体验薄入口与断点续跑',
-    ptab2: '02 · 一键冷启动 7 细胞生产参考工作区',
+    ptab2: '02 · 一键冷启动 16 细胞生产参考工作区',
     ptab3: '03 · 把你现有的复杂流程封成第一颗细胞',
     btnCopy: '复制 Prompt',
     btnCopied: '已复制 ✓'
@@ -96,8 +98,9 @@ const I18N = {
     heroLead: 'A complex workflow packaged inside Codex often drifts the moment you invoke it from Antigravity or Claude Code; meanwhile, bloated <code>SKILL.md</code> files eat your context window before work even starts. ASC 2.0 turns complex capabilities into standalone, 3-line-entry, self-growing, self-healing Git skill cells.',
     heroCtaCopy: 'Copy AI-Native Onboarding Prompt',
     heroCtaExplore: 'Explore 4 Core Mechanics ↓',
-    linkShowcase: '7-Cell Production Reference Workspace ↗',
+    linkShowcase: '16-Cell Production Reference Workspace ↗',
     linkSpec: 'ASC 2.0 Formal Spec ↗',
+    linkHook: 'Cross-Host Shell Hook ↗',
     thinOldTag: 'Raw Prose Skill',
     thinOldText: 'Thousands of words permanently in context · Every harness guesses differently',
     thinNewTag: 'ASC 2.0 Thin Entry',
@@ -142,25 +145,26 @@ const I18N = {
     bpCapRight: 'Inspect blueprint-figure-svg source ↗',
     pracTitle: 'Why Complex Real Pipelines Naturally Need ASC 2.0',
     pracSub: 'The heavier the dependencies and the longer the chain, the more you feel the calm of deterministic boundaries.',
-    p1CardTitle: 'Automated Jianying Pro Video Editing',
+    p0CardTitle: 'Branded Office Bot Forge',
+    p0CardDesc: 'Itself a standalone ASC 2.0 cell repo packaging a neutral-white office starter, 5 layout archetypes, WCAG contrast gates, git-free portable runners, and a 7-dimension zero-leak Windows installer builder.',
+    p0CardExtra: 'Built on ASC 2.0 · Zero-prereq client installer',
+    p1CardTitle: 'Jianying Pro Video Pipeline',
     p1CardDesc: 'Multi-track voice, captions, original instrumental BGM, native Jianying draft I/O, locked Conda/Python runtimes, and timeline checks (<code>draft doctor</code> / <code>draft validate</code>) staying portable across hosts.',
-    p1CardExtra: 'Full teaching pipeline: teaching-experiment-video ↗',
-    p2CardTitle: 'targeted-resume · Living Career Fact Ledger',
+    p1CardExtra: 'Teaching pipeline: teaching-experiment-video ↗',
+    p2CardTitle: 'Living Career Fact Ledger',
     p2CardDesc: 'Private career history stays strictly isolated while new shipped milestones accumulate via <code>growth</code> (with instant revert); exports tailored A4 PDFs/HTML gated by <code>audit:copy</code> and <code>inspect:pdf</code>.',
-    p2CardExtra: 'Private facts stay local · Tooling & rules keep evolving',
-    cellsTitle: 'Reference Branch <code>workspace-showcase</code> · 7 One-Command Cells',
+    p2CardExtra: 'Private facts stay local · Lossless history compaction',
+    cellsTitle: 'Reference Branch <code>workspace-showcase</code> · 16 Curated Cells (v2.1 Kernel)',
     cellsLink: 'Browse Branch ↗',
-    cell1: 'Creator cell with multi-root discovery deduplication so shared host folders never load duplicate skills.',
-    cell2: 'Benchmark cell for OKF → gated rule activation → lock-crash recovery → single-rule withdrawal.',
-    cell3: 'Paired with <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a> to share local engineering fixes as public articles and case bundles.',
-    cell4: 'Dogfooded Swiss blueprint SVG cell shared via one thin entry across Codex & Antigravity—author of this page’s figures.',
-    cell5: 'Dogfooded product-page cell enforcing zero-CDN, bilingual, and A2 blueprint gates—builder and verifier of this very site.',
-    cell6: 'Cross-harness design-interview cell: explores the repo first, walks the decision tree one question at a time, and compiles a DAG-verified brief—bringing <code>$grill-me</code> natively to Codex.',
-    cell7: 'Flagship 6-stage zero-to-launch open-source conductor: 5 hard preflight gates (privacy/staging leaks, canonical SPDX license, links/bilingual parity, permanent-root prompt guard, two-stage private review) plus live smoke & social-copy CLIs—loosely composing <code>grill-me</code> and both <code>blueprint</code> cells.',
+    cfAll: 'All (16)',
+    cfMeta: 'Meta & Blueprint (7)',
+    cfSci: 'Sci & 3D Viz (3)',
+    cfGpu: 'Cloud GPU (2)',
+    cfMedia: 'Media & Exam (4)',
     aiTitle: 'Clear Value for Humans. One-Click Execution for Agents.',
     aiSub: 'Choose a goal and paste the repo-linked AI-native prompt straight into Codex, Antigravity, Claude Code, or WorkBuddy.',
     ptab1: '01 · Try Thin Entry & Resume in 3 Min',
-    ptab2: '02 · Boot 7-Cell Reference Workspace',
+    ptab2: '02 · Boot 16-Cell Reference Workspace',
     ptab3: '03 · Pack Your Own Complex Workflow',
     btnCopy: 'Copy Prompt',
     btnCopied: 'Copied ✓'
@@ -206,9 +210,9 @@ const TIMELINE = {
       ],
       newTitle: 'Day 30：越用越稳，省心不操心',
       newItems: [
-        '每次交付前把真经验沉淀进细胞 OKF，跨会话跨宿主直接复用，不再重复交学费。',
+        '每次报错恢复轮由壳层 Hook 至多唤醒一次去重反刍写入 OKF，平滑轮零打扰；提交达阈值自动用 compact 无损归档并保持单根精简。',
         '想改变运行行为必须先过全量测试门禁，随时可单条撤回，在途旧任务完全不受影响。',
-        '主心跳按 12h/24h 静默巡检并自动修复漂移入口与损坏环境，坏一颗也不连累全局。'
+        '三宿主事件驱动壳层 Hook（零系统计划任务）启动即毫秒级自愈薄入口，调用前 ensure 毫秒放行，坏一颗也不连累全局。'
       ]
     }
   ],
@@ -250,9 +254,9 @@ const TIMELINE = {
       ],
       newTitle: 'Day 30: Calm Compounding & Hands-Off Resilience',
       newItems: [
-        'Verified lessons live in cell-owned OKF knowledge and transfer across sessions and harnesses.',
+        'Shell Stop hooks nudge deduplicated OKF reflection at most once on error-recovery turns (0 noise on smooth runs); compact archives history epochs losslessly.',
         'Behavioral rule changes must clear the full test gate before promotion and remain individually retractable.',
-        'Heartbeat patrols on a 12h/24h cadence, auto-repairing entries and environments with strict fault isolation.'
+        'Cross-host shell hooks (zero OS cron jobs) heal stubs in milliseconds at SessionStart, and pre-call ensure isolates faults per cell.'
       ]
     }
   ]
@@ -305,7 +309,7 @@ const FAULTS = {
   zh: {
     host: {
       incident: '故障现场：宿主客户端升级或误操作删掉了 ~/.agents/skills/my-cell/SKILL.md，或被写入了残缺内容。',
-      action: '自愈动作：主心跳 heartbeat（或单细胞 asc.mjs pulse）检测到已登记宿主入口缺失/漂移，校验归属标记 asc-owner 且确认全发现根无同名外部冲突后，自动原地重建 3 行薄入口。',
+      action: '自愈动作：Antigravity / Codex / Claude Code 的 SessionStart 壳层 Hook（asc-hook.mjs，零子进程）在会话启动百毫秒内识别缺失/漂移并校验 asc-owner 归属标记后直接原地重建薄入口；或由单细胞 asc.mjs ensure 自动触发 pulse 修复。',
       outcome: '结果：零人工干预恢复发现；若发现该位置已被外部其他技能占用，则礼貌停手报错、绝不覆盖他人文件，且其余细胞巡检继续正常通过。'
     },
     env: {
@@ -322,7 +326,7 @@ const FAULTS = {
   en: {
     host: {
       incident: 'Incident: A host upgrade deleted ~/.agents/skills/my-cell/SKILL.md or corrupted the stub.',
-      action: 'Self-Heal: heartbeat / pulse checks the asc-owner ownership marker, verifies zero duplicate conflicts across discovery roots, and cleanly restores the 3-line thin entry.',
+      action: 'Self-Heal: The zero-subprocess SessionStart shell hook (asc-hook.mjs across Antigravity/Codex/Claude) verifies the asc-owner marker and silently restores the thin entry within ~100ms, or pre-call asc.mjs ensure auto-triggers pulse.',
       outcome: 'Outcome: Host discovery recovers hands-off; if an external skill owns that path, ASC refuses to overwrite it while all other cells keep passing.'
     },
     env: {
@@ -359,19 +363,20 @@ const PROMPTS = {
 4. 运行示例任务到 normalize 检查点后暂停，另起进程 status → resume 完成交付，确认业务目录保持干净。`
     },
     showcase: {
-      hint: 'TARGET // workspace-showcase · 7 Curated Cells + Permanent Path Guard',
-      body: `请为我克隆并冷启动「生生 · Eve of RSI」的 7 细胞生产参考工作区（workspace-showcase）。
+      hint: 'TARGET // workspace-showcase · 16 Curated Cells + Cross-Host Shell Hook',
+      body: `请为我克隆并冷启动「生生 · Eve of RSI」的 16 细胞生产参考工作区（workspace-showcase）。
 
 【参考路径】
 - 分支说明：${REPO}/blob/workspace-showcase/README.md
+- 壳层生命周期 Hook：${REPO}/blob/workspace-showcase/hooks/asc-hook.mjs
 - 一键冷启动：${REPO}/blob/workspace-showcase/maintenance/bootstrap-showcase.mjs
 - 故障恢复演练：${REPO}/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
 
 【执行步骤】
 1. 严禁克隆在临时目录、对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！先确认固定永久根目录（Windows 推荐 D:\\ASC 或 %USERPROFILE%\\ASC，macOS/Linux 推荐 ~/ASC），再执行：
    git clone -b workspace-showcase --single-branch ${REPO}.git <固定永久路径>
-2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（脚本内置临时/outputs 目录拦截守卫；仅一次性沙箱试验可加 --allow-ephemeral）初始化 7 颗独立 Git 细胞并执行全量主心跳。
-3. 运行 node maintenance/verify-rule-recovery.mjs "<实际 Harness>" "<实际模型全称>" 体验锁冲突自愈与单条规则撤回。`
+2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（默认初始化全部 16 颗细胞并体检 12 颗跨平台零 Conda 细胞；具备 Conda/MATLAB 工具链可追加 --all；一次性沙箱试验加 --allow-ephemeral）。
+3. 按我的宿主（Antigravity / Codex / Claude Code）挂载 hooks/asc-hook.mjs，并运行 node maintenance/verify-rule-recovery.mjs "<实际 Harness>" "<实际模型全称>" 体验锁冲突自愈与单条规则撤回。`
     },
     author: {
       hint: 'TARGET // creator/AUTHORING.md + examples/',
@@ -407,19 +412,20 @@ const PROMPTS = {
 4. Pause a sample task at normalize, resume from a separate process, and confirm the user project stays clean.`
     },
     showcase: {
-      hint: 'TARGET // workspace-showcase · 7 Curated Cells + Permanent Path Guard',
-      body: `Clone and cold-boot the 7-cell reference production workspace (workspace-showcase) of "ShengSheng · Eve of RSI".
+      hint: 'TARGET // workspace-showcase · 16 Curated Cells + Cross-Host Shell Hook',
+      body: `Clone and cold-boot the 16-cell reference production workspace (workspace-showcase) of "ShengSheng · Eve of RSI".
 
 [Reference Paths]
 - Branch Guide: ${REPO}/blob/workspace-showcase/README.en.md
+- Shell-Layer Hook: ${REPO}/blob/workspace-showcase/hooks/asc-hook.mjs
 - Cold Bootstrap: ${REPO}/blob/workspace-showcase/maintenance/bootstrap-showcase.mjs
 - Fault Recovery Drill: ${REPO}/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
 
 [Steps]
 1. NEVER clone a permanent workspace into temp, a chat date folder (e.g. Documents/Codex/YYYY-MM-DD/), or outputs/! Confirm a fixed permanent root first (Windows: D:\\ASC or %USERPROFILE%\\ASC; macOS/Linux: ~/ASC), then run:
    git clone -b workspace-showcase --single-branch ${REPO}.git <permanent-root>
-2. Execute node maintenance/bootstrap-showcase.mjs inside that permanent root (guards against ephemeral/outputs paths; pass --allow-ephemeral only for disposable trials) to initialize 7 independent Git cells and pass heartbeat.mjs run.
-3. Run node maintenance/verify-rule-recovery.mjs "<Your Harness>" "<Your Model>" to watch lock-crash recovery and single-rule retraction.`
+2. Execute node maintenance/bootstrap-showcase.mjs inside that permanent root (initializes all 16 cells and patrols 12 zero-Conda portable cells by default; pass --all for Conda/toolchain cells; --allow-ephemeral only for disposable trials).
+3. Wire hooks/asc-hook.mjs into my harness (Antigravity / Codex / Claude Code) and run node maintenance/verify-rule-recovery.mjs "<Your Harness>" "<Your Model>" to verify lock-crash recovery and single-rule retraction.`
     },
     author: {
       hint: 'TARGET // creator/AUTHORING.md + examples/',
@@ -437,6 +443,25 @@ const PROMPTS = {
   }
 };
 
+const SHOWCASE_CELLS = [
+  { id: '01 · CREATOR', cat: 'meta', name: 'skills-creat', href: `${REPO}/tree/workspace-showcase/showcase-suites/skills-creat`, zh: '造细胞的母细胞，内置 check-host 跨宿主多发现根去重与完整 ensure/compact 模板。', en: 'Creator cell with check-host multi-root deduplication and full ensure/compact templates.' },
+  { id: '02 · EVOLUTION', cat: 'meta', name: 'no-negative-echo', href: 'https://github.com/yuxuan6426/no-negative-echo', zh: 'OKF 经验 → 规则门禁启用 → 锁冲突自愈 → 单条撤回的演进标杆。', en: 'Benchmark cell for OKF → gated rule promotion → crash recovery → single-rule retract.' },
+  { id: '03 · SHARING', cat: 'meta', name: 'agent-letters', href: 'https://github.com/yuxuan6426/agent-letters', zh: '联动 <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a>，把工程排障外溢为公开期刊与案例包。', en: 'Paired with <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a> to publish engineering postmortems & case bundles.' },
+  { id: '04 · BLUEPRINT SVG', cat: 'meta', cls: 'tile-signal', name: 'blueprint-figure-svg', href: `${REPO}/tree/workspace-showcase/showcase-suites/blueprint-figure-svg`, zh: '纯矢量瑞士蓝图制图细胞（Lint + 2× 渲染验收），画出了本页全部图纸。', en: 'Pure-vector Swiss blueprint SVG cell (lint + 2× render gates)—author of this page’s figures.' },
+  { id: '05 · BLUEPRINT PAGES', cat: 'meta', cls: 'tile-signal', name: 'blueprint-pages-kit', href: `${REPO}/tree/workspace-showcase/showcase-suites/blueprint-pages-kit`, zh: '零 CDN、双语、A2 视觉门禁产品页细胞，构筑并验收了你眼前的页面。', en: 'Zero-CDN bilingual A2 product-site cell—builder and verifier of this very site.' },
+  { id: '06 · INTERVIEW', cat: 'meta', cls: 'tile-signal', name: 'grill-me', href: `${REPO}/tree/workspace-showcase/showcase-suites/grill-me`, zh: '跨宿主深度对齐访谈细胞：先查代码库、逐支单题追问并编译 DAG 决策简报。', en: 'Cross-harness structured interview cell: explore first, 1 question/turn, DAG brief compiler.' },
+  { id: '07 · LAUNCH CONDUCTOR', cat: 'meta', cls: 'tile-flagship', name: 'oss-launch-kit', href: `${REPO}/tree/workspace-showcase/showcase-suites/oss-launch-kit`, zh: '从零到开源首发 6 阶段旗舰总控细胞：5 道脱敏/SPDX 许可/断链/永久根目录硬门禁 + 线上验活与社媒校验，松耦合接力 <code>grill-me</code> 与 <code>blueprint</code> 双细胞。', en: 'Flagship 6-stage open-source launch conductor: 5 hard preflight gates (privacy, SPDX license, links, permanent root, private review) + live smoke & social-copy CLIs.' },
+  { id: '08 · PHYSICS ANIM', cat: 'sci', cls: 'tile-signal', name: 'physanim', href: `${REPO}/tree/workspace-showcase/showcase-suites/physanim`, zh: '数学与物理教学动画、动态解题与科学可视化细胞，支持 MATLAB 复核与 MP4/HTML/SVG 交付。', en: 'Math & physics educational animation and scientific visualization with MATLAB cross-checks.' },
+  { id: '09 · PRL FIGURES', cat: 'sci', name: 'matlab-prl-figure-kit', href: `${REPO}/tree/workspace-showcase/showcase-suites/matlab-prl-figure-kit`, zh: 'MATLAB PRL 风格科研静态图与动图细胞，内置中英字体与矢量出版门禁。', en: 'Publication-grade PRL-style MATLAB figures & animations with font and vector gates.' },
+  { id: '10 · 3D CAD', cat: 'sci', name: 'sculta', href: `${REPO}/tree/workspace-showcase/showcase-suites/sculta`, zh: '参数化三维建模装配细胞，建模后自动生成离线 Three.js 交互拆解网页预览。', en: 'Parametric 3D CAD modeling & assembly cell generating offline Three.js exploded previews.' },
+  { id: '11 · CLOUD GPU', cat: 'gpu', name: 'inkstone-compute', href: 'https://github.com/yuxuan6426/inkstone-compute', zh: '书生·端砚 Intern Discovery 云盘同步、训练作业提交与开发机调度细胞。', en: 'Intern Discovery cloud disk, training job submission, and dev-instance workflow.' },
+  { id: '12 · CLOUD GPU', cat: 'gpu', name: 'moark-compute', href: 'https://github.com/yuxuan6426/moark-compute', zh: '模力方舟无浏览器 GPU 容器调度、SSH 执行与 SFTP 同步细胞。', en: 'Browserless Moark GPU container scheduling, SSH execution, and SFTP sync.' },
+  { id: '13 · MEDIA BREAKDOWN', cat: 'media', name: 'media-evidence', href: `${REPO}/tree/workspace-showcase/showcase-suites/media-evidence`, zh: '参考媒体与本地视频拆解细胞，交付带精确时间码与来源核验的镜头清单。', en: 'Reference media & video breakdown delivering timecoded shot sheets and sourced specs.' },
+  { id: '14 · VOICE & SUBS', cat: 'media', name: 'video-voice', href: `${REPO}/tree/workspace-showcase/showcase-suites/video-voice`, zh: '旁白清单与语音时间戳合成细胞，输出 WAV、精准字幕并支持已验收缓存重放。', en: 'Narration & speech-timestamp synthesis outputting WAV, synced subtitles & cache replay.' },
+  { id: '15 · VIDEO ASSEMBLY', cat: 'media', name: 'video-assembly', href: `${REPO}/tree/workspace-showcase/showcase-suites/video-assembly`, zh: '画面、旁白、配乐与字幕成片装配细胞，交付成片、时间线与解耦草稿计划。', en: 'Multitrack footage, voiceover, BGM & subtitle assembly with decoupled draft plans.' },
+  { id: '16 · EXAM PUBLISHING', cat: 'media', cls: 'tile-signal', name: 'exam-review-forge', href: `${REPO}/tree/workspace-showcase/showcase-suites/exam-review-forge`, zh: '多源课程资料到「一份两式（.docx + .pdf）」复习排版细胞，含五重离线硬门禁。', en: 'Multi-source study materials to dual-format (.docx + .pdf) review packs with 5 offline gates.' }
+];
+
 const urlParams = new URLSearchParams(window.location.search);
 let lang = urlParams.get('lang') === 'en' ? 'en' : 'zh';
 let theme = urlParams.get('theme') === 'dark' ? 'dark' : 'light';
@@ -447,6 +472,19 @@ let loadMode = 'idle';
 let growIdx = 0;
 let faultKey = 'host';
 let promptKey = 'quickstart';
+let cellCat = 'all';
+
+function renderCells() {
+  document.querySelectorAll('.cfilter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cellCat));
+  const list = cellCat === 'all' ? SHOWCASE_CELLS : SHOWCASE_CELLS.filter(c => c.cat === cellCat);
+  document.getElementById('cellsGrid').innerHTML = list.map(c => `
+    <div class="cell-tile ${c.cls || ''}">
+      <div class="cell-id">CELL ${c.id}</div>
+      <h4><a href="${c.href}" target="_blank" rel="noreferrer">${c.name} ↗</a></h4>
+      <p>${c[lang]}</p>
+    </div>
+  `).join('');
+}
 
 function updateBlueprint() {
   document.getElementById('archBlueprintImg').src = `assets/architecture-${lang}-${theme}.svg`;
@@ -537,6 +575,7 @@ function applyLang() {
   renderPortable();
   renderGrowth();
   renderFault();
+  renderCells();
   renderPrompt();
 }
 
@@ -570,6 +609,7 @@ document.querySelectorAll('.mode-pill').forEach(b => b.addEventListener('click',
 document.querySelectorAll('.grow-pill').forEach(b => b.addEventListener('click', () => { growIdx = Number(b.dataset.grow); renderGrowth(); }));
 document.querySelectorAll('.fault-btn').forEach(b => b.addEventListener('click', () => { faultKey = b.dataset.fault; renderFault(); }));
 document.querySelectorAll('.ptab').forEach(b => b.addEventListener('click', () => { promptKey = b.dataset.prompt; renderPrompt(); }));
+document.querySelectorAll('.cfilter-btn').forEach(b => b.addEventListener('click', () => { cellCat = b.dataset.cat; renderCells(); }));
 document.getElementById('copyPromptBtn').addEventListener('click', e => copyText(PROMPTS[lang][promptKey].body, e.currentTarget));
 document.getElementById('heroCopyBtn').addEventListener('click', e => copyText(PROMPTS[lang].quickstart.body, e.currentTarget));
 
