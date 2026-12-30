@@ -43,7 +43,7 @@ const I18N = {
     bCellNote: '装 30 个不同 Python 版本的技能也零冲突；换新电脑只需克隆细胞 Git 仓，私有隐私绝不进技能包。',
     w1t: '项目零污染', w1d: '删改业务目录绝不伤技能',
     w2t: '依赖不打架', w2d: '每颗细胞独享锁定运行时',
-    w3t: '隐私零外泄', w3d: '显式清单自动阻断 .env',
+    w3t: '契约零穿透', w3d: '白名单解析 + DAG 门禁防穿仓',
     w4t: '迁机秒复现', w4d: '脱离母版也能从 Git 冷启动',
     p3Head: '能力怎么越用越强，同时绝不把昨天好好的流程改坏？',
     p3Body: '生生把“记笔记（经验）”和“改行为（规则）”明确拆成两级安全门禁——点击下方三个阶段体会可逆成长的掌控感：',
@@ -64,13 +64,13 @@ const I18N = {
     p0CardTitle: '品牌办公 Bot 工坊',
     p0CardDesc: '本身即独立 ASC 2.0 细胞仓：将纯白无色偏母版、5 套布局原型、WCAG 对比度门禁、免 Git 便携运行器与 7 维零泄露 Windows 安装包封装固化为可验收交付流。',
     p0CardExtra: '开发遵循 ASC 2.0 · 客户裸机安装即用',
-    p1CardTitle: '剪映视频自动剪辑',
-    p1CardDesc: '多轨语音、字幕、原创器乐 BGM、原生剪映专业版草稿读写、独立 Conda/Python 锁环境与时间线协议校验（<code>draft doctor</code> / <code>draft validate</code>）。装进独立细胞后，重型多模态产线不再因为换宿主或环境变动而崩盘。',
-    p1CardExtra: '教学全链路：teaching-experiment-video ↗',
+    p1CardTitle: '多模态音视频与科学动画组群',
+    p1CardDesc: '<code>media-evidence</code> + <code>video-voice</code> + <code>music-production</code> + <code>video-assembly</code> + <code>physanim</code> 各自隔离 Conda/Python 锁环境，通过版本化 <code>exports / consumes</code> 契约与 48kHz WAV / 词级时间码工件协议接力，由 <code>heartbeat graph</code> DAG 门禁拦截跨仓路径穿透。',
+    p1CardExtra: '9 技能剪映组合套件：jianying-editing-suite ↗',
     p2CardTitle: '职业经历与事实增长库',
     p2CardDesc: '私有履历与联系方式严格锁在本地数据边界，日常新成果跨会话通过 <code>growth</code> 持续入账并随时可撤回；按真实招聘 JD 硬判据输出纯黑白 A4 单页 PDF 与离线 HTML，由 <code>audit:copy</code> 与 <code>inspect:pdf</code> 守住底线。',
     p2CardExtra: '私有数据零外泄 · 支持无损历史压缩',
-    cellsTitle: '参考工作区分支 <code>workspace-showcase</code> · 16 颗已升级新内核的实战示范细胞',
+    cellsTitle: '参考工作区分支 <code>workspace-showcase</code> · 16 颗 v2.2 契约解耦示范细胞',
     cellsLink: '浏览分支源码 ↗',
     cfAll: '全部 (16)',
     cfMeta: '元能力与蓝图 (7)',
@@ -127,7 +127,7 @@ const I18N = {
     bCellNote: 'Run 30 conflicting Python/Node stacks side-by-side; cold-boot on a new machine from Git without touching private project files.',
     w1t: 'Spotless Repos', w1d: 'Editing projects never breaks cells',
     w2t: 'Zero Dependency Clashes', w2d: 'Isolated locked runtime per cell',
-    w3t: 'No Secret Leaks', w3d: 'Explicit manifests exclude .env',
+    w3t: 'Contract DAG Guard', w3d: 'Allowlisted resolve blocks path piercing',
     w4t: 'Instant Migration', w4d: 'Cold-boot anywhere from Git alone',
     p3Head: 'How Do Capabilities Grow Without Breaking Yesterday’s Pipeline?',
     p3Body: 'ShengSheng separates reusable notes (OKF) from active behavioral rules behind an acceptance gate. Click through the three moments:',
@@ -148,13 +148,13 @@ const I18N = {
     p0CardTitle: 'Branded Office Bot Forge',
     p0CardDesc: 'Itself a standalone ASC 2.0 cell repo packaging a neutral-white office starter, 5 layout archetypes, WCAG contrast gates, git-free portable runners, and a 7-dimension zero-leak Windows installer builder.',
     p0CardExtra: 'Built on ASC 2.0 · Zero-prereq client installer',
-    p1CardTitle: 'Jianying Pro Video Pipeline',
-    p1CardDesc: 'Multi-track voice, captions, original instrumental BGM, native Jianying draft I/O, locked Conda/Python runtimes, and timeline checks (<code>draft doctor</code> / <code>draft validate</code>) staying portable across hosts.',
-    p1CardExtra: 'Teaching pipeline: teaching-experiment-video ↗',
+    p1CardTitle: 'Multimodal & Physics Constellation',
+    p1CardDesc: '<code>media-evidence</code> + <code>video-voice</code> + <code>music-production</code> + <code>video-assembly</code> + <code>physanim</code> isolate locked Conda/Python runtimes and hand off via versioned <code>exports / consumes</code> contracts—guarded against path piercing and triangles by <code>heartbeat graph</code>.',
+    p1CardExtra: '9-skill suite: Monica-423/jianying-editing-suite ↗',
     p2CardTitle: 'Living Career Fact Ledger',
     p2CardDesc: 'Private career history stays strictly isolated while new shipped milestones accumulate via <code>growth</code> (with instant revert); exports tailored A4 PDFs/HTML gated by <code>audit:copy</code> and <code>inspect:pdf</code>.',
     p2CardExtra: 'Private facts stay local · Lossless history compaction',
-    cellsTitle: 'Reference Branch <code>workspace-showcase</code> · 16 Curated Cells (v2.1 Kernel)',
+    cellsTitle: 'Reference Branch <code>workspace-showcase</code> · 16 Curated Cells (v2.2 DAG)',
     cellsLink: 'Browse Branch ↗',
     cfAll: 'All (16)',
     cfMeta: 'Meta & Blueprint (7)',
@@ -363,19 +363,19 @@ const PROMPTS = {
 4. 运行示例任务到 normalize 检查点后暂停，另起进程 status → resume 完成交付，确认业务目录保持干净。`
     },
     showcase: {
-      hint: 'TARGET // workspace-showcase · 16 Curated Cells + Cross-Host Shell Hook',
-      body: `请为我克隆并冷启动「生生 · Eve of RSI」的 16 细胞生产参考工作区（workspace-showcase）。
+      hint: 'TARGET // workspace-showcase · 16 v2.2 Cells + Contract DAG + Shell Hook',
+      body: `请为我克隆并冷启动「生生 · Eve of RSI」的 16 细胞生产参考工作区（workspace-showcase，v2.2 契约解耦版）。
 
 【参考路径】
 - 分支说明：${REPO}/blob/workspace-showcase/README.md
 - 壳层生命周期 Hook：${REPO}/blob/workspace-showcase/hooks/asc-hook.mjs
+- 拓扑与契约门禁：${REPO}/blob/workspace-showcase/topology.mjs
 - 一键冷启动：${REPO}/blob/workspace-showcase/maintenance/bootstrap-showcase.mjs
-- 故障恢复演练：${REPO}/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
 
 【执行步骤】
 1. 严禁克隆在临时目录、对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！先确认固定永久根目录（Windows 推荐 D:\\ASC 或 %USERPROFILE%\\ASC，macOS/Linux 推荐 ~/ASC），再执行：
    git clone -b workspace-showcase --single-branch ${REPO}.git <固定永久路径>
-2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（默认初始化全部 16 颗细胞并体检 12 颗跨平台零 Conda 细胞；具备 Conda/MATLAB 工具链可追加 --all；一次性沙箱试验加 --allow-ephemeral）。
+2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（默认初始化全部 16 颗细胞并体检 12 颗跨平台零 Conda 细胞；具备 Conda/MATLAB 工具链可追加 --all），随后运行 node heartbeat.mjs graph 核验全图无环/无传递三角/契约一致。
 3. 按我的宿主（Antigravity / Codex / Claude Code）挂载 hooks/asc-hook.mjs，并运行 node maintenance/verify-rule-recovery.mjs "<实际 Harness>" "<实际模型全称>" 体验锁冲突自愈与单条规则撤回。`
     },
     author: {
@@ -412,19 +412,19 @@ const PROMPTS = {
 4. Pause a sample task at normalize, resume from a separate process, and confirm the user project stays clean.`
     },
     showcase: {
-      hint: 'TARGET // workspace-showcase · 16 Curated Cells + Cross-Host Shell Hook',
-      body: `Clone and cold-boot the 16-cell reference production workspace (workspace-showcase) of "ShengSheng · Eve of RSI".
+      hint: 'TARGET // workspace-showcase · 16 v2.2 Cells + Contract DAG + Shell Hook',
+      body: `Clone and cold-boot the 16-cell reference production workspace (workspace-showcase, v2.2 contract DAG edition) of "ShengSheng · Eve of RSI".
 
 [Reference Paths]
 - Branch Guide: ${REPO}/blob/workspace-showcase/README.en.md
 - Shell-Layer Hook: ${REPO}/blob/workspace-showcase/hooks/asc-hook.mjs
+- Topology & DAG Gate: ${REPO}/blob/workspace-showcase/topology.mjs
 - Cold Bootstrap: ${REPO}/blob/workspace-showcase/maintenance/bootstrap-showcase.mjs
-- Fault Recovery Drill: ${REPO}/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
 
 [Steps]
 1. NEVER clone a permanent workspace into temp, a chat date folder (e.g. Documents/Codex/YYYY-MM-DD/), or outputs/! Confirm a fixed permanent root first (Windows: D:\\ASC or %USERPROFILE%\\ASC; macOS/Linux: ~/ASC), then run:
    git clone -b workspace-showcase --single-branch ${REPO}.git <permanent-root>
-2. Execute node maintenance/bootstrap-showcase.mjs inside that permanent root (initializes all 16 cells and patrols 12 zero-Conda portable cells by default; pass --all for Conda/toolchain cells; --allow-ephemeral only for disposable trials).
+2. Execute node maintenance/bootstrap-showcase.mjs inside that permanent root, then run node heartbeat.mjs graph to verify zero cycles, zero transitive triangles, and clean contract ports across all cells.
 3. Wire hooks/asc-hook.mjs into my harness (Antigravity / Codex / Claude Code) and run node maintenance/verify-rule-recovery.mjs "<Your Harness>" "<Your Model>" to verify lock-crash recovery and single-rule retraction.`
     },
     author: {
