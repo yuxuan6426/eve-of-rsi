@@ -37,7 +37,7 @@
 | **2. `SKILL.md` 越写越长，塞爆上下文** | 注册到任何宿主目录的永远只有**极简薄入口**（正文仅 1 行指令，含元信息与归属标记共 7 行 / ~200 字节） | **常驻零负担、按需逐层加载**：平时几乎不占 Token；只有真正命中任务时，才按需展开 `GUIDE.md`、运行说明与相关经验，装几十个技能依然不降智 |
 | **3. 依赖打架、临时文件弄脏业务项目** | **套件内跑工作区，业务留在项目**：运行环境、临时作业与写锁隔离在细胞内部 `.local/`，项目只放输入、检查点与成品 | **目录极度干净、隐私绝不混入、迁机秒复现**：删改项目不伤技能，升级技能不脏项目；不同技能的 Python / Node 依赖互不冲突，换台电脑克隆细胞仓即可冷启动 |
 | **4. 教过的坑明天忘，改了又怕改坏** | 验收通过后自动把有效方法写进细胞自有 **OKF 经验库**；想改变行为的新规则须先闯过全量验收门禁再原子启用 | **能力真的越用越强，且随时可逆**：经验跨会话跨宿主复用；规则不通过门禁绝不上线，上线后可随时单条撤回，且正在跑的旧任务不受影响 |
-| **5. 入口漂移、环境坏了没人管** | 每个细胞自带 `pulse` 自检自愈，主 `heartbeat` 按 12h/24h 节拍静默看护全部细胞 | **免保姆运维、故障严格隔离**：宿主升级弄丢入口、虚拟环境被删、任务中途强退都能自动修复或断点 `resume`，坏一颗细胞绝不拖垮整个工作区 |
+| **5. 入口漂移、历史膨胀、计划任务像病毒** | **事件驱动壳层 Hook（[asc-hook.mjs](hub/asc-hook.mjs)）+ 调用前 `ensure` + 无损历史压缩 `compact`**，彻底告别系统计划任务 | **零底层常驻、毫秒级自愈、轻盈可回溯**：会话启动零子进程静默修复薄入口，报错恢复轮单次去重反刍；提交数达阈值自动无损归档至 `history/epoch-NNN.jsonl` 并瘦身 Git 根 |
 
 ## AI-Native 一键接入（复制给任意 Coding Agent）
 
@@ -77,7 +77,7 @@
 核心工作逻辑只有三句话：
 1. **薄入口接入**：宿主只加载正文 1 行的极简 `SKILL.md`（含元信息与归属注释共 7 行 / ~200 字节）；命中任务时才按需读取细胞内的 `GUIDE.md`、`ASC-RUN.md` 与相关 OKF 经验。
 2. **双边界隔离**：细胞在自己的 `.local/` 锁环境与临时区里干活，绝不污染业务项目；业务项目干净持有输入、检查点（`.asc/tasks/`）与最终成品，随时支持跨会话、跨宿主 `resume`。
-3. **可逆自生长**：交付前复盘新经验写入 `domain/okf/`；需要升级行为规则时先跑全量领域验收，通过才原子推进 `refs/asc/live`，不满意可单条撤回；主心跳 `heartbeat` 静默巡检并修复漂移。
+3. **可逆自生长、壳层自愈与无损压缩**：三宿主壳层 Hook（`SessionStart` / `PostToolUse` / `Stop`）替代系统计划任务——启动零子进程自愈薄入口、报错恢复轮至多唤醒一次去重反刍；调用前 `ensure` 毫秒级放行或单细胞自愈；规则变更经 `queue` 入箱、通过全量验收才原子推进 `refs/asc/live` 且支持单条撤回；提交达阈值通过 `compact` 无损归档至 `history/INDEX.md` 并保持单根精简。
 
 <details>
 <summary><strong>AI-Native Prompt：把你现有的复杂工作流封装成跨宿主通用的第一颗自生长细胞</strong></summary>
@@ -118,41 +118,56 @@
 
 </details>
 
-## 两个真实复杂任务的最佳实践
+## 三个真实复杂任务的最佳实践
 
 简单问答看不出这套协议的威力，真正体现差距的是**重依赖、多步骤、绝不能中途跑偏或弄丢进度**的真实复杂任务：
 
+- **品牌化桌面办公 Bot 工坊 · [`yuxuan6426/asc-bot-forge`](https://github.com/yuxuan6426/asc-bot-forge)**：本身即独立的 ASC 2.0 细胞仓库，把纯白无色偏母版、5 套差异化布局原型、WCAG 对比度门禁、免 Git 便携运行器与 7 维零泄露 Windows 安装包封装固化进可重复验收的细胞工作流，实现「开发遵循 ASC 2.0，客户裸机安装即用」。
 - **剪映视频自动剪辑 · [`yuxuan6426/jianying-draft-collab`](https://github.com/yuxuan6426/jianying-draft-collab)**（全链路教学视频见 [`teaching-experiment-video`](https://github.com/yuxuan6426/teaching-experiment-video)）：把多轨语音、字幕、原创配乐、原生剪映草稿读写、独立 Conda/Python 锁环境与时间线协议自检（`draft doctor` / `draft validate`）封装成独立细胞——哪怕换宿主调用或中途断点续跑，整条多模态重链路依然步步可控、不丢素材、不互相污染环境。
 - **岗位定制一页简历与职业事实增长库 · [`yuchen486/targeted-resume`](https://github.com/yuchen486/targeted-resume)**：最直观地体现“数据边界干净 + 能力随日常持续生长”。个人履历与联系方式严格隔离在私有数据边界内，跨会话通过 `growth` 持续录入新成果并随时可撤回；每次投递按真实 JD 硬判据导出纯黑白 A4 单页 PDF 与离线 HTML，并强制通过文案审计（`audit:copy`）与 PDF 视觉检视（`inspect:pdf`）。
 
-## 生产参考工作区与生态联动
+## 生产参考工作区与生态联动（16 颗示范细胞）
 
-独立分支 **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase)** 1:1 复刻脱敏后的真实工作区根目录（升级版主心跳、Windows 定时巡检注册、跨宿主同名入口去重、规则故障恢复演练），内置七颗开箱可浏览源码的示范细胞：
+独立分支 **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase)** 1:1 复刻脱敏后的真实工作区根目录（生产/开发态双台账隔离、三宿主事件驱动壳层 Hook `hooks/asc-hook.mjs`、跨宿主同名入口去重、规则故障恢复演练），内置 **16 颗**已升级至最新 `ensure` / `compact` 内核、开箱可浏览源码的实战细胞：
 
-- **`skills-creat`**：造细胞的母细胞，自带跨宿主多发现根去重 `lib/discovery.mjs`，避免同一技能在 `~/.agents/skills` 与 `~/.codex/skills` 重复加载；
-- **`no-negative-echo`**（上游开源仓：[`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)）：完整演示 OKF 经验 → 规则原子启用 → 锁冲突自愈 → 单条撤回的演进标杆；
-- **`agent-letters`**（上游开源仓：[`yuxuan6426/agent-letters`](https://github.com/yuxuan6426/agent-letters) · 在线期刊：[letters.yuxuan.wiki](https://letters.yuxuan.wiki)）：把日常攻克的工程难题与 Agent 协作心得外溢为公开文章与可复用 GitHub 案例包；
-- **`blueprint-figure-svg`**：本项目现场自举诞生的瑞士网格论文 Figure 1 纯矢量蓝图细胞（内置纯矢量 Lint 门禁、Chrome/Edge 2× 实拍渲染与路由避障 OKF）；
-- **`blueprint-pages-kit`**：本项目现场自举诞生的瑞士蓝图 A2 零依赖 GitHub Pages 产品页细胞（内置零外部 CDN / 断链 / 虚荣指标守卫与 2× 无头截图验收，直接构建并验收了本项目的 [在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/) / [`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages) 分支）；
-- **`grill-me`**：跨宿主结构化深度对齐访谈细胞（先查代码库 → 沿设计依赖树一次只问 1 题 → 首项给 `(Recommended)` 推荐 → 内置 Codex / Antigravity / Claude Code / 终端适配表与 DAG 决策简报编译器），让 Codex 也能直接用 `$grill-me` 无偏移对齐复杂方案；
-- **`oss-launch-kit`**：从零到开源首发 6 阶段旗舰总控细胞（内置 5 道发布前硬门禁、官方 SPDX `LICENSE` 原文校验、先私后公 Review 闸门、发布后线上验活与社媒字数校验 CLI，松耦合接力 `grill-me` 与两颗 `blueprint` 细胞）。
+- **元能力、发布与蓝图（7 颗）**：
+  - **`skills-creat`**：造细胞的母细胞，内置 `check-host` 与跨宿主多发现根去重 `lib/discovery.mjs`；
+  - **`no-negative-echo`**（上游：[`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)）：OKF 经验 → 规则原子启用 → 锁冲突自愈 → 单条撤回的演进标杆；
+  - **`agent-letters`**（上游：[`yuxuan6426/agent-letters`](https://github.com/yuxuan6426/agent-letters) · 在线期刊：[letters.yuxuan.wiki](https://letters.yuxuan.wiki)）：将工程排障与 Agent 协作心得沉淀为公开期刊文章与案例包；
+  - **`blueprint-figure-svg`**：瑞士网格论文 Figure 1 纯矢量蓝图细胞（纯矢量 Lint 门禁 + 2× 无头渲染审校，直接生成了本页全部架构图）；
+  - **`blueprint-pages-kit`**：瑞士蓝图 A2 零依赖 GitHub Pages 产品页细胞（直接构建并验收了本项目的 [在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/)）；
+  - **`grill-me`**：跨宿主结构化深度对齐访谈细胞（先查代码库 → 沿依赖树一次 1 题 → 首项 `(Recommended)` → DAG 决策账本编译）；
+  - **`oss-launch-kit`**：从零到开源首发 6 阶段总控细胞（5 道脱敏/许可/断链硬门禁 + 线上验活 + 社媒字数校验）。
+- **科研计算与三维教学可视化（3 颗）**：
+  - **`physanim`**：数学与物理教学动画、动态解题与科学可视化细胞（支持黑红速剪、课堂预测、参数探究、MATLAB 复核与 MP4/HTML/SVG 交付）；
+  - **`matlab-prl-figure-kit`**：MATLAB PRL 风格科研静态图与动图细胞（内建中英文字体、矢量导出与期刊版式核验）；
+  - **`sculta`**：Sculta 参数化三维建模与装配细胞（建模后自动生成离线 Three.js 交互拆解网页并打开预览）。
+- **跨云 GPU 算力调度（2 颗）**：
+  - **`inkstone-compute`**（上游：[`yuxuan6426/inkstone-compute`](https://github.com/yuxuan6426/inkstone-compute)）：书生·端砚 Intern Discovery 云盘管理、训练作业与开发机工作流；
+  - **`moark-compute`**（上游：[`yuxuan6426/moark-compute`](https://github.com/yuxuan6426/moark-compute)）：模力方舟无浏览器 GPU 容器调度、SSH 执行与 SFTP 同步细胞。
+- **解耦多模态音视频与资料排版（4 颗）**：
+  - **`media-evidence`**：参考媒体与本地视频拆解细胞（交付带精确时间码与来源核验的镜头拆解与素材清单）；
+  - **`video-voice`**：旁白清单与语音时间戳合成细胞（生成 WAV 与精准字幕并支持已验收缓存重放）；
+  - **`video-assembly`**：画面、旁白、配乐与字幕成片装配细胞（交付成片、时间线与解耦的剪映草稿计划）；
+  - **`exam-review-forge`**：多源课程资料到「一份两式（`.docx` + `.pdf`）」复习排版细胞（含五重离线硬门禁与纯净归档瘦身）。
 
 <details>
-<summary><strong>AI-Native Prompt：一键冷启动 7 细胞生产参考工作区并体验心跳自检</strong></summary>
+<summary><strong>AI-Native Prompt：一键冷启动 16 细胞生产参考工作区并体验壳层 Hook 与心跳自检</strong></summary>
 
 ```text
-请为我克隆并冷启动「生生 · Eve of RSI」的生产参考工作区分支（workspace-showcase），体验七颗独立细胞的主心跳巡检与规则故障自愈。
+请为我克隆并冷启动「生生 · Eve of RSI」的生产参考工作区分支（workspace-showcase），体验 16 颗独立细胞的主心跳巡检、壳层 Hook 自愈与规则故障恢复。
 
 【参考路径】
 - 分支主页与说明：https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.md
+- 壳层生命周期 Hook：https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/hooks/asc-hook.mjs
 - 一键冷启动脚本：https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/maintenance/bootstrap-showcase.mjs
 - 规则故障恢复演练：https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
 
 【执行步骤】
 1. 严禁把正式工作区克隆在临时目录、当前对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！先确认固定永久根目录（Windows 推荐 D:\ASC 或 %USERPROFILE%\ASC，macOS/Linux 推荐 ~/ASC），再执行：
    git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git <固定永久路径>
-2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（脚本内置临时/outputs 目录路径守卫，确保工作区落在正式路径；一次性沙箱演练可显式加 --allow-ephemeral），将 showcase-suites/ 初始化为 suites/ 下的七颗独立 Git 细胞并执行全量主心跳。
-3. 运行 node maintenance/verify-rule-recovery.mjs "<当前 Harness 全称>" "<当前模型全称>" 体验锁冲突自动恢复与单条规则撤回。
+2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（脚本内置临时/outputs 目录路径守卫，确保工作区落在正式路径；一次性沙箱演练可显式加 --allow-ephemeral），将 showcase-suites/ 初始化为 suites/ 下的独立 Git 细胞并执行全量主心跳。
+3. 可按需将 hooks/asc-hook.mjs 挂载到 Antigravity / Codex / Claude Code 的原生 hooks 配置，并运行 node maintenance/verify-rule-recovery.mjs "<当前 Harness 全称>" "<当前模型全称>" 体验锁冲突自动恢复与单条规则撤回。
 ```
 
 </details>

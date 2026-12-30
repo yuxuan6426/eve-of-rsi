@@ -37,7 +37,7 @@ Use agents long enough and the rest piles up too: `SKILL.md` files bloat until s
 | **2. `SKILL.md` bloats and eats your context window** | Registers only an **ultra-thin stub** into any host skills folder (1 instruction line, 7 lines / ~200 bytes total with frontmatter & owner tag) | **Zero always-on context bloat**: install dozens of cells without dulling the model; `GUIDE.md`, runtime rules, and relevant OKF notes load strictly on demand |
 | **3. Dependency clashes & messy project folders** | **Cell runs in its own workspace; project owns only work files**: locked runtimes, scratch jobs, and write locks live inside the cell's `.local/` | **Clean repos, zero secret leaks, instant machine migration**: projects stay spotless with inputs, checkpoints, and deliverables; clone any cell repo on a new machine to cold-boot |
 | **4. Lessons vanish overnight; edits break old runs** | Post-verification reflection commits proven fixes into cell-owned **OKF knowledge**; behavioral rules must clear full domain tests before atomic activation | **Real compounding growth that stays reversible**: knowledge transfers across sessions and harnesses; failing rules never ship; any single rule can be retracted while in-flight tasks stay pinned |
-| **5. Broken entries & drifted environments** | Every cell carries `pulse` self-repair; a master `heartbeat` patrols all cells on a 12h/24h cadence | **Hands-off resilience & fault isolation**: deleted host stubs, corrupted venvs, or mid-run crashes recover cleanly—one broken cell never drags down the workspace |
+| **5. Broken entries, bloated history & intrusive OS cron jobs** | **Event-driven shell hooks ([asc-hook.mjs](hub/asc-hook.mjs)) + sub-10ms `ensure` + lossless `compact`**, completely retiring OS scheduled tasks | **Zero background daemons, millisecond self-healing, bounded Git roots**: `SessionStart` heals drifted stubs with zero subprocesses; `Stop` nudges deduplicated reflection only on error-recovery turns; `compact` archives epochs losslessly into `history/epoch-NNN.jsonl` |
 
 ## AI-Native One-Click Entry (Paste into Any Coding Agent)
 
@@ -77,7 +77,7 @@ Please set up and walk me through "ShengSheng · Eve of RSI (ASC 2.0)" in an iso
 Three clear operating boundaries make the whole loop click:
 1. **Thin Entry, On-Demand Depth**: Hosts register only a tiny `SKILL.md` stub (1 instruction line, 7 lines / ~200 bytes total); full instructions (`GUIDE.md`, `ASC-RUN.md`) and matching OKF topics load only when triggered.
 2. **Isolated Cell Workspace vs. Clean Project**: Locked environments, temporary jobs, and write locks live inside each cell's `.local/`; user projects hold only inputs, `.asc/tasks/` checkpoints, and final deliverables for clean cross-session `resume`.
-3. **Reversible Growth & Self-Healing**: Verified lessons commit to `domain/okf/`; rule proposals pass full domain tests before atomically advancing `refs/asc/live` and remain individually retractable; `heartbeat` heals drift on schedule.
+3. **Reversible Growth, Shell-Layer Self-Healing & Lossless Compaction**: Cross-host shell hooks (`SessionStart` / `PostToolUse` / `Stop`) replace OS scheduled tasks—silently healing stubs on startup and waking reflection at most once per error-recovery turn; pre-call `ensure` passes in milliseconds or auto-heals; queued rules clear full acceptance before atomically advancing `refs/asc/live`; `compact` losslessly archives epochs into `history/INDEX.md` to keep every cell's Git root lean.
 
 <details>
 <summary><strong>AI-Native Prompt: Package one of your complex workflows into a portable ASC cell</strong></summary>
@@ -118,41 +118,56 @@ Inside a disposable clone of my deployed ASC 2.0 cell, walk through one full loo
 
 </details>
 
-## Two Real-World Complex Workflow Practices
+## Three Real-World Complex Workflow Practices
 
 Simple prompts rarely expose why protocol-level isolation matters; complex, heavy-dependency, multi-stage production pipelines do:
 
+- **Branded Office Bot Forge · [`yuxuan6426/asc-bot-forge`](https://github.com/yuxuan6426/asc-bot-forge)**: Itself a standalone ASC 2.0 cell repository packaging a neutral-white office starter, 5 layout archetypes, WCAG contrast gates, git-free portable runners, and a 7-dimension zero-leak Windows installer builder.
 - **Automated Jianying (CapCut Pro) Video Editing · [`yuxuan6426/jianying-draft-collab`](https://github.com/yuxuan6426/jianying-draft-collab)** (full teaching pipeline: [`teaching-experiment-video`](https://github.com/yuxuan6426/teaching-experiment-video)): Packages multi-track voice, captions, original BGM, native draft I/O, locked Conda/Python runtimes, and timeline checks (`draft doctor` / `draft validate`) into standalone cells so heavy multimodal runs stay portable, resumable, and isolated from host clutter.
 - **Fact-Verified Single-Page Resume & Career Growth Ledger · [`yuchen486/targeted-resume`](https://github.com/yuchen486/targeted-resume)**: Shows clean data isolation paired with continuous personal growth. Private career facts stay strictly inside a local data boundary, grow across sessions via `growth` with instant revert, and compile tailored black-and-white A4 PDFs/HTML gated by `audit:copy` and `inspect:pdf`.
 
-## Reference Workspace & Ecosystem
+## Reference Workspace & Ecosystem (16 Curated Cells)
 
-The orphan branch **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md)** mirrors a real sanitized workspace root (upgraded master heartbeat, Windows scheduled-task setup, multi-root host deduplication, and crash-recovery drill) with seven browsable cells:
+The orphan branch **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md)** mirrors a real sanitized workspace root (production vs. dev-only registry isolation, cross-host `hooks/asc-hook.mjs` replacing Windows scheduled tasks, multi-root host deduplication, and crash-recovery drill) with **16 browsable cells** upgraded to the latest `ensure` / `compact` kernel:
 
-- **`skills-creat`**: Creator cell upgraded with multi-root discovery deduplication (`lib/discovery.mjs`) so shared host folders never load duplicate skills;
-- **`no-negative-echo`** (upstream: [`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)): Reference cell for OKF → gated rule promotion → crash recovery → single-rule withdrawal;
-- **`agent-letters`** (upstream: [`yuxuan6426/agent-letters`](https://github.com/yuxuan6426/agent-letters) · journal: [letters.yuxuan.wiki](https://letters.yuxuan.wiki)): Turns solved local engineering lessons into public articles and reusable GitHub case bundles;
-- **`blueprint-figure-svg`**: Dogfooded Swiss Grid Figure 1 pure-vector SVG cell (with vector lint gates, 2× headless Chrome rendering, and routing OKF notes);
-- **`blueprint-pages-kit`**: Dogfooded Swiss Blueprint A2 GitHub Pages product-site cell (zero-CDN / broken-asset / vanity-metric lint gates and 2× headless browser verification—used to build and verify this repository's [live interactive product site](https://yuxuan6426.github.io/eve-of-rsi/) on the [`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages) branch);
-- **`grill-me`**: Cross-harness structured design-interview cell (explore codebase first → walk the decision tree one question at a time → lead with `(Recommended)` → compile a DAG-validated alignment brief) bringing Antigravity-style `/grill-me` cleanly into Codex (`$grill-me`), Claude Code, and terminal workflows;
-- **`oss-launch-kit`**: Flagship 6-stage zero-to-launch open-source release conductor (5 hard preflight gates covering privacy/staging leaks, canonical SPDX `LICENSE`, links & bilingual parity, permanent-root prompts, and private-review gate, plus live post-publish & social-copy CLIs—loosely composing `grill-me` and both `blueprint` cells).
+- **Meta, Release & Blueprint Engineering (7)**:
+  - **`skills-creat`**: Creator cell with `check-host` and multi-root discovery deduplication (`lib/discovery.mjs`);
+  - **`no-negative-echo`** (upstream: [`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)): Reference cell for OKF → gated rule promotion → crash recovery → single-rule withdrawal;
+  - **`agent-letters`** (upstream: [`yuxuan6426/agent-letters`](https://github.com/yuxuan6426/agent-letters) · journal: [letters.yuxuan.wiki](https://letters.yuxuan.wiki)): Turns solved engineering problems into public articles and reusable GitHub case bundles;
+  - **`blueprint-figure-svg`**: Dogfooded Swiss Grid Figure 1 pure-vector SVG cell (with vector lint gates and 2× headless Chrome verification—used to generate every diagram on this page);
+  - **`blueprint-pages-kit`**: Dogfooded Swiss Blueprint A2 zero-dependency GitHub Pages cell (built and verified this repo's [live interactive product site](https://yuxuan6426.github.io/eve-of-rsi/));
+  - **`grill-me`**: Cross-harness structured design-interview cell (explore first → one question at a time → `(Recommended)` defaults → DAG alignment brief compiler);
+  - **`oss-launch-kit`**: Flagship 6-stage zero-to-launch open-source release conductor (5 hard preflight gates, canonical SPDX `LICENSE` checks, live post-publish & social copy checks).
+- **Scientific Computing & 3D Educational Visualization (3)**:
+  - **`physanim`**: Math & physics educational animation, dynamic problem solving, and scientific visualization cell (MATLAB cross-checks + MP4/HTML/SVG deliverables);
+  - **`matlab-prl-figure-kit`**: Publication-grade PRL-style MATLAB static figures & animations with CJK/Latin font and vector export checks;
+  - **`sculta`**: Parametric 3D CAD modeling & assembly cell generating offline interactive Three.js exploded-view previews automatically.
+- **Multi-Cloud GPU Compute Orchestration (2)**:
+  - **`inkstone-compute`** (upstream: [`yuxuan6426/inkstone-compute`](https://github.com/yuxuan6426/inkstone-compute)): Intern Discovery cloud disk, training job submission, and dev-instance workflow;
+  - **`moark-compute`** (upstream: [`yuxuan6426/moark-compute`](https://github.com/yuxuan6426/moark-compute)): Browserless Moark GPU container scheduling, SSH execution, and SFTP sync.
+- **Decoupled Multimodal Media & Study Publishing (4)**:
+  - **`media-evidence`**: Reference media & local video breakdown cell delivering timecoded shot lists and sourced production specs;
+  - **`video-voice`**: Narration script & speech-timestamp synthesis cell producing WAV audio, synced subtitles, and verified cache replay;
+  - **`video-assembly`**: Footage, voiceover, BGM, and subtitle assembly cell delivering final video, timeline, and decoupled draft plans;
+  - **`exam-review-forge`**: Multi-source study materials to dual-format (`.docx` + `.pdf`) exam review publishing pipeline with 5 offline hard gates.
 
 <details>
-<summary><strong>AI-Native Prompt: Cold-boot the 7-cell reference workspace in one command</strong></summary>
+<summary><strong>AI-Native Prompt: Cold-boot the 16-cell reference workspace with shell hooks & heartbeat</strong></summary>
 
 ```text
-Clone and bootstrap the "ShengSheng · Eve of RSI" 7-cell reference workspace (`workspace-showcase`) to see heartbeat self-check and crash-safe rule recovery in action.
+Clone and bootstrap the "ShengSheng · Eve of RSI" 16-cell reference workspace (`workspace-showcase`) to see shell-layer hooks, heartbeat self-check, and crash-safe rule recovery in action.
 
 [Reference Paths]
 - Branch Guide: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md
+- Shell-Layer Lifecycle Hook: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/hooks/asc-hook.mjs
 - One-Command Bootstrap: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/maintenance/bootstrap-showcase.mjs
 - Crash-Recovery Drill: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/maintenance/verify-rule-recovery.mjs
 
 [Steps]
 1. NEVER clone a permanent ASC workspace into a temp directory, chat date folder (e.g. `Documents/Codex/YYYY-MM-DD/`), or `outputs/`! Confirm a permanent root first (Windows: `D:\ASC` or `%USERPROFILE%\ASC`; macOS/Linux: `~/ASC`), then run:
    `git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git <permanent-root>`
-2. Execute `node maintenance/bootstrap-showcase.mjs` inside that permanent root (the script guards against ephemeral/outputs paths; pass `--allow-ephemeral` only for disposable CI/sandbox trials) to initialize all seven independent Git cells under `suites/` and run the master heartbeat.
-3. Run `node maintenance/verify-rule-recovery.mjs "<Your Full Harness>" "<Your Full Model>"` to watch lock-crash recovery and single-rule withdrawal succeed.
+2. Execute `node maintenance/bootstrap-showcase.mjs` inside that permanent root (the script guards against ephemeral/outputs paths; pass `--allow-ephemeral` only for disposable CI/sandbox trials) to initialize the standalone Git cells under `suites/` and run the master heartbeat.
+3. Optionally wire `hooks/asc-hook.mjs` into Antigravity, Codex, or Claude Code native hooks, and run `node maintenance/verify-rule-recovery.mjs "<Your Full Harness>" "<Your Full Model>"` to verify lock-crash recovery and single-rule withdrawal.
 ```
 
 </details>

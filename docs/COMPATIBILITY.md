@@ -17,7 +17,7 @@
 
 ## 可随克隆重放的结果
 
-母版 ASC 2.0 功能基线运行源码检查与 11 个自动化测试，全数通过。测试覆盖独立生成、冷启动、真实 Git 提交、入口维护、强制中断、续跑、规则发布与撤回、Python 及 npm 环境重建。临时宿主目录用于验证入口文件。见 [验收记录](VERIFICATION.md) · [自动化用例](../test/acceptance.test.mjs)。
+母版 ASC 2.0 功能基线运行源码检查与 **14 个自动化测试**（[自动化用例](../test/acceptance.test.mjs) 与 [壳层生命周期用例](../test/shell-lifecycle.test.mjs)），全数通过。测试覆盖独立生成、冷启动、真实 Git 提交、入口维护、强制中断、续跑、规则发布与撤回、Python 及 npm 环境重建，以及 `asc.mjs ensure` 毫秒级快路径与慢路径自愈、`asc.mjs compact` 多 epoch 无损归档压缩、三宿主（Antigravity / Codex / Claude Code）壳层 Hook（`SessionStart` / `PostToolUse` / `Stop`）协议与防循环门禁。见 [验收记录](VERIFICATION.md)。
 
 文本示例的输入是“甲”、空行和“乙”。按照仓库上手步骤，结果为 `{"lines":2,"characters":2}`，末尾有 LF。这个结果文件的 SHA-256 为
 
@@ -33,8 +33,10 @@
 
 | 实践方向 | 验证的核心机制 | 架构要点 |
 | --- | --- | --- |
+| **品牌化办公 Bot 工坊**（[`asc-bot-forge`](https://github.com/yuxuan6426/asc-bot-forge)） | 独立 ASC 2.0 细胞仓库、纯白无色偏母版、5 套差异化布局与 WCAG 门禁、免 Git 便携运行器与 7 维零泄露 Windows 安装包封装 | 将“开发态遵循 ASC 2.0，客户裸机安装即用”固化为可验收的端到端交付细胞。 |
 | **剪映视频自动剪辑**（[`jianying-draft-collab`](https://github.com/yuxuan6426/jianying-draft-collab)） | 重依赖 Conda/Python 锁环境、原生草稿读写、时间线协议级校验（`draft doctor` / `draft validate`）与多模态长链路续跑 | 将音轨、字幕、配乐与剪映专业版草稿装配封装为独立自检细胞，避免长链路脚本静默损坏或环境漂移。 |
-| **`targeted-resume` 岗位定制简历**（[`yuchen486/targeted-resume`](https://github.com/yuchen486/targeted-resume)） | 事实 ID 溯源、跨会话经历增长（`growth`）与撤回、自动文案与 PDF 版式验收（`audit:copy` / `inspect:pdf`） | 业务数据保留在私有数据边界内，能力脚本、验收规则与经验独立版本化，实现个人事实库的可审计持续生长。 |
+| **`targeted-resume` 岗位定制简历**（[`yuchen486/targeted-resume`](https://github.com/yuchen486/targeted-resume)） | 事实 ID 溯源、跨会话经历增长（`growth`）与撤回、自动文案与 PDF 版式验收（`audit:copy` / `inspect:pdf`）、无损历史压缩实测（10→1 提交，保留 3 条生效规则） | 业务数据保留在私有数据边界内，能力脚本、验收规则与经验独立版本化，实现个人事实库的可审计持续生长。 |
+| **跨宿主壳层自愈与 39 套全量工作区治理** | Antigravity / Codex / Claude Code 三宿主 `asc-hook.mjs`、生产 26 套 + 开发态 13 套双台账硬隔离、`ensure` 26/26 快路径 | 用事件驱动壳层 Hook 替代 Windows 计划任务，启动零子进程自愈薄入口且稳态零上下文开销。 |
 | **跨进程交互验收（几何画板案例）** | 检查点中断、另一进程接续、原生重开保存与逐页产物 SHA-256 校验，以及 OKF 经验经反证后的适用条件修订 | 验证了标准检查点续跑在真实桌面软件交互中的可复现性与经验条目的严谨收敛。 |
 
 上述案例涉及的私有业务原件与单机日志由独立本地边界保管。公开可完整克隆复现的参考工作区位于本仓库 `workspace-showcase` 分支，仓库内开箱演示使用文本与 Python 样例。
