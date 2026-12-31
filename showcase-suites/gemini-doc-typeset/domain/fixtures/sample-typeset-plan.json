@@ -1,0 +1,6 @@
+{
+  "title": "项目技术方案与验收说明",
+  "preset": "spec",
+  "colorTags": true,
+  "extraInstructions": "关键风险项保留深红字色提示。"
+}

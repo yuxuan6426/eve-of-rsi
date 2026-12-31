@@ -59,7 +59,7 @@ node <suite>/domain/cli.mjs init-course --dir <course-dir> --slug <short-slug> -
    - **纯白无底纹 + 三色标签**：去除灰底块引用，统一黑白三线表与 `(红)/(蓝)/(黑)` 括号色标，便于 Gemini 静默去括号直染深红/深蓝/纯黑字体；
    - **`00-GEMINI-TASK-BRIEF.md`**：内置可直接复制的一键「一份两式」排版提示词。
 2. 调用 OpenDev **`gemini-4-neon`**（备选 `gemini-4-carbon`，`maxTokens: 32768`）按章节分块平实润色，回写前通过代码级不变量校验锁死全部中文编号、公式卫生与 `./figures/*.png` 链接。
-3. 运行离线五重硬门禁验收并一键封装可直接上传 Gemini 的纯净 `.zip`（任一门禁不通过均拒绝打 `.zip`）：
+3. 运行离线五重硬门禁验收并一键封装可直接上传 Gemini 的纯净 `.zip`（默认经 `asc.doc.gemini-typeset-pack@1` 契约委派至独立原子细胞 `gemini-doc-typeset` 执行，独立部署时自动回退本地引擎；任一门禁不通过均拒绝打 `.zip`）：
 ```bash
 node <suite>/domain/cli.mjs package-pack --pack <course-dir>/gemini-task-pack --bw-results <course-dir>/bank/audit-archive/banana-results.jsonl --track <stem-physics|pedagogy-essay>
 ```

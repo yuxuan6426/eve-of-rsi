@@ -11,25 +11,26 @@
 </p>
 
 <p align="center">
-  <img alt="ASC 2.0 v2.2" src="https://img.shields.io/badge/Protocol-ASC%202.0%20v2.2-C2410C?style=flat-square" />
-  <img alt="16 Showcase Cells" src="https://img.shields.io/badge/Cells-16%20Reference%20Cells-1E3A5F?style=flat-square" />
+  <img alt="Protocol ASC 2.0" src="https://img.shields.io/badge/Protocol-ASC%202.0-C2410C?style=flat-square" />
+  <img alt="Release v2.2.1" src="https://img.shields.io/badge/Release-v2.2.1-0F172A?style=flat-square" />
+  <img alt="17 Showcase Cells" src="https://img.shields.io/badge/Cells-17%20Reference%20Cells-1E3A5F?style=flat-square" />
   <img alt="Zero-Cron Shell Hook" src="https://img.shields.io/badge/Hooks-Antigravity%20%7C%20Codex%20%7C%20Claude-0F172A?style=flat-square" />
   <img alt="Apache-2.0 License" src="https://img.shields.io/badge/License-Apache--2.0-334155?style=flat-square" />
 </p>
 
 ---
 
-> 本分支为独立 orphan 分支，1:1 展示基于 **「生生 · Eve of RSI」（ASC 2.0 v2.2）** 搭建的脱敏生产级工作区根目录（生产/开发双台账隔离 + 全图契约 DAG 与零三角门禁 + 三宿主事件驱动壳层 Hook + 16 颗实战示范细胞）。
+> 本分支为独立 orphan 分支，1:1 展示基于 **「生生 · Eve of RSI」（ASC 2.0 协议 · 发行版 `v2.2.1`）** 搭建的脱敏生产级工作区根目录（生产/开发双台账隔离 + 全图契约 DAG 与零三角门禁 + 三宿主事件驱动壳层 Hook + 17 颗实战示范细胞）。
 > 寻找核心规范、通用细胞母版与自动化验收，请切换回 **[`main` 分支](https://github.com/yuxuan6426/eve-of-rsi/tree/main)**；体验零依赖交互产品页，请访问 **[在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/)**（源码见 [`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages)）。
 
 [运行与数据维护](workflows/workspace-maintenance.md) · [项目调用与接续](workflows/project-tasks.md) · [办公 Bot 工坊实践](https://github.com/yuxuan6426/asc-bot-forge) · [解耦音视频与教学成片实践](https://github.com/yuxuan6426/teaching-experiment-video) · [`targeted-resume` 实践](https://github.com/yuchen486/targeted-resume)
 
 ## AI-Native 一键冷启动（复制给任意 Coding Agent）
 
-把下面的 Prompt 直接贴给 **Codex / Claude Code / Antigravity / WorkBuddy / Cursor**，即可自动拉取本分支、初始化 16 颗独立 Git 技能细胞、跑通主心跳与规则故障恢复演练，并按需挂载跨宿主壳层 Hook：
+把下面的 Prompt 直接贴给 **Codex / Claude Code / Antigravity / WorkBuddy / Cursor**，即可自动拉取本分支、初始化 17 颗独立 Git 技能细胞、跑通主心跳与规则故障恢复演练，并按需挂载跨宿主壳层 Hook：
 
 ```text
-请为我克隆并冷启动「生生 · Eve of RSI」的生产参考工作区（workspace-showcase），完成主心跳体检与规则故障恢复演练。
+请为我克隆并冷启动「生生 · Eve of RSI」（ASC 2.0 协议 · v2.2.1 发行版）的生产参考工作区（workspace-showcase），完成主心跳体检、契约拓扑门禁与规则故障恢复演练。
 
 【参考路径】
 - 分支说明：https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.md
@@ -42,7 +43,7 @@
 1. 核对本机具备 Node.js 24+、Git、有效 Git 提交身份、Python 3.10+ 与本机 Chrome/Edge（供 blueprint-figure-svg 与 blueprint-pages-kit 2× 无头渲染验收）。
 2. **严禁克隆在临时目录、对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！**先确认或采用固定永久根目录（Windows 推荐 D:\ASC 或 %USERPROFILE%\ASC，macOS/Linux 推荐 ~/ASC），再执行：
    git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git <固定永久路径>
-3. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（默认初始化全部 16 颗独立 Git 细胞并体检 12 颗跨平台零 Conda 细胞；如本机具备 Conda/MATLAB 等重工具链可追加 --all 全量体检；一次性沙箱演练可显式加 --allow-ephemeral）。
+3. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（默认初始化全部 17 颗独立 Git 细胞并体检 13 颗跨平台零 Conda 细胞；如本机具备 Conda/MATLAB 等重工具链可追加 --all 全量体检；一次性沙箱演练可显式加 --allow-ephemeral）。
 4. 运行 node maintenance/verify-rule-recovery.mjs "<当前 Harness 全称>" "<当前模型全称>" 验证锁冲突中断恢复与单条规则撤回。
 5. 汇报固定工作区绝对路径、初始化结果与主心跳回执，并按我的宿主（Antigravity / Codex / Claude Code）给出 hooks/asc-hook.mjs 的挂载配置供我确认。
 ```
@@ -62,14 +63,14 @@
 ├── hooks/
 │   └── asc-hook.mjs                      # Antigravity / Codex / Claude Code 三宿主事件驱动壳层 Hook（SessionStart / PostToolUse / Stop）
 ├── maintenance/
-│   ├── bootstrap-showcase.mjs            # 一键将 showcase-suites/ 16 颗快照初始化为 suites/ 独立 Git 套件并执行首轮心跳
+│   ├── bootstrap-showcase.mjs            # 一键将 showcase-suites/ 17 颗快照初始化为 suites/ 独立 Git 套件并执行首轮心跳
 │   ├── verify-rule-recovery.mjs          # 规则原子发布中断恢复与单条撤回端到端压测脚本
 │   ├── restore-suites.mjs                # 按 registry.json 从独立套件 Git 来源精确检出并恢复整个工作区
 │   └── recover-codex-entries.mjs         # Codex 宿主入口演练、原子回滚与重放工具
 ├── workflows/
 │   ├── project-tasks.md                  # 跨会话项目调用与检查点接续约定
 │   └── workspace-maintenance.md          # 宿主发现、壳层 Hook、历史压缩与数据边界维护规范
-└── showcase-suites/                      # 16 颗已升级至 v2.2（ensure/compact/contract/resolve）17 文件新内核、可直接浏览源码的精选示范细胞
+└── showcase-suites/                      # 17 颗已升级至 v2.2.1（ensure/compact/contract/resolve）17 文件新内核、可直接浏览源码的精选示范细胞
     ├── skills-creat/                     # 元封装细胞 + check-host + 跨宿主多发现根去重
     ├── no-negative-echo/                 # OKF 经验 → 规则原子激活 / 故障恢复 / 单条撤回标杆
     ├── agent-letters/                    # 工程复盘期刊文章与可复用 GitHub 案例包制作细胞
@@ -85,10 +86,11 @@
     ├── media-evidence/                   # 参考媒体与本机视频拆解（时间码镜头表与来源核验）
     ├── video-voice/                      # 旁白清单与语音时间戳合成 WAV / 字幕及缓存重放（含 environment.json）
     ├── video-assembly/                   # 画面、旁白、配乐与字幕成片装配与解耦草稿计划（含 environment.json）
-    └── exam-review-forge/                # 多源课程资料到「一份两式（.docx + .pdf）」复习排版流水线
+    ├── gemini-doc-typeset/               # 独立多文体 Gemini 一份两式（.docx + .pdf）排版封装原子细胞（导出 asc.doc.gemini-typeset-pack@1）
+    └── exam-review-forge/                # 多源课程资料复习流水线（经 asc.doc.gemini-typeset-pack@1 与 gemini-doc-typeset 解耦）
 ```
 
-## 16 颗精选示范细胞（全量升级 v2.2 `ensure` / `compact` / `contract` / `resolve` 内核）
+## 17 颗精选示范细胞（全量升级 v2.2.1 `ensure` / `compact` / `contract` / `resolve` 内核）
 
 ### 1. 元能力、发布与蓝图工程（7 颗）
 
@@ -123,7 +125,7 @@
 - **`moark-compute`** — 模力方舟无浏览器 GPU 容器调度（上游：[`yuxuan6426/moark-compute`](https://github.com/yuxuan6426/moark-compute)）；容器创建、SSH 执行、SFTP 同步与沐曦默认路由。
   入口：[domain/guide.md](showcase-suites/moark-compute/domain/guide.md) · [domain/adapter.mjs](showcase-suites/moark-compute/domain/adapter.mjs)
 
-### 4. 解耦多模态音视频与复习排版（4 颗）
+### 4. 解耦多模态音视频与文档排版（5 颗）
 
 - **`media-evidence`** — 参考媒体与本地视频拆解细胞；输出带时间码和来源核验的拆解报告、素材清单与拍摄说明。
   入口：[domain/guide.md](showcase-suites/media-evidence/domain/guide.md) · [domain/adapter.mjs](showcase-suites/media-evidence/domain/adapter.mjs)
@@ -131,19 +133,21 @@
   入口：[domain/guide.md](showcase-suites/video-voice/domain/guide.md) · [domain/environment.json](showcase-suites/video-voice/domain/environment.json)
 - **`video-assembly`** — 多轨成片装配与解耦草稿计划细胞（含 `environment.json`）；从画面、旁白、配乐与字幕生成成片、时间线及可解耦剪映草稿计划。
   入口：[domain/guide.md](showcase-suites/video-assembly/domain/guide.md) · [domain/environment.json](showcase-suites/video-assembly/domain/environment.json)
-- **`exam-review-forge`** — 多源课程资料到「一份两式（`.docx` + `.pdf`）」复习排版细胞；内置五重离线硬门禁、防拉伸黑白配图与纯净归档瘦身。
+- **`gemini-doc-typeset`** — 独立多文体 Gemini 任务模式「一份两式（`.docx` + `.pdf`）」纯白无底纹排版封装原子细胞；内置讲义/论文/项目方案/通用四套预设，导出公开契约 `asc.doc.gemini-typeset-pack@1`。
+  入口：[domain/guide.md](showcase-suites/gemini-doc-typeset/domain/guide.md) · [domain/skill.json](showcase-suites/gemini-doc-typeset/domain/skill.json)
+- **`exam-review-forge`** — 多源课程资料复习流水线细胞；通过 `consumes: asc.doc.gemini-typeset-pack@1` 委派排版封装，保留课程扫描、双赛道题库聚类与纯黑白配图专属能力。
   入口：[domain/guide.md](showcase-suites/exam-review-forge/domain/guide.md) · [OKF 索引](showcase-suites/exam-review-forge/domain/okf/index.md)
 
 ## 手动冷启动命令
 
-基础 12 颗跨平台细胞仅需 **Node.js 24+**、**Git**、**Python 3.10+** 与 **Chrome / Edge**；其余 4 颗带 `environment.json` 的专业细胞（`matlab-prl-figure-kit`、`sculta`、`video-voice`、`video-assembly`）在具备 Conda / 对应领域工具链时传 `--all` 一并体检：
+基础 13 颗跨平台细胞仅需 **Node.js 24+**、**Git**、**Python 3.10+** 与 **Chrome / Edge**；其余 4 颗带 `environment.json` 的专业细胞（`matlab-prl-figure-kit`、`sculta`、`video-voice`、`video-assembly`）在具备 Conda / 对应领域工具链时传 `--all` 一并体检：
 
 ```bash
 # 请选择固定永久目录（Windows 推荐 D:/ASC 或 ~/ASC，macOS/Linux 推荐 ~/ASC；严禁放在 temp / outputs / 对话日期目录）
 git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git ~/ASC
 cd ~/ASC
 
-# 1. 初始化全部 16 颗独立 Git 套件到 suites/，登记并对 12 颗跨平台细胞跑主心跳
+# 1. 初始化全部 17 颗独立 Git 套件到 suites/，登记并对 13 颗跨平台细胞跑主心跳
 # （追加 --all 可将 4 颗 Conda/重工具链细胞一并登记体检；一次性沙箱试验加 --allow-ephemeral）
 node maintenance/bootstrap-showcase.mjs
 

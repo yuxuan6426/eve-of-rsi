@@ -37,6 +37,12 @@ function main() {
     console.log(JSON.stringify(resolveCapability(join(import.meta.dirname, '..'), { contract }), null, 2));
     return;
   }
+  if (cmd === 'resolve-typeset') {
+    console.log(
+      JSON.stringify(resolveCapability(join(import.meta.dirname, '..'), { contract: 'asc.doc.gemini-typeset-pack@1' }), null, 2)
+    );
+    return;
+  }
   if (cmd === 'probe-opendev') {
     const resolved = resolveCapability(join(import.meta.dirname, '..'), { contract: 'asc.compute.opendev-probe@1' });
     if (!resolved.available) {
@@ -72,9 +78,24 @@ function main() {
   }
   if (cmd === 'audit-pack') {
     if (!opts.pack) throw new Error('--pack is required for audit-pack');
+    const trackId = opts.track || 'stem-physics';
+    const resolved = !opts.local
+      ? resolveCapability(join(import.meta.dirname, '..'), { contract: 'asc.doc.gemini-typeset-pack@1' })
+      : { available: false };
+    if (resolved.available) {
+      const args = [resolved.entryPath, 'audit-pack', '--pack', resolve(opts.pack), '--preset', 'handout', '--png-only', '--require-json', 'compact-bank.json'];
+      if (opts['allow-english-ids']) args.push('--allow-english-ids');
+      if (opts['even-figures']) args.push('--even-figures');
+      if (trackId === 'stem-physics' && opts['bw-results']) {
+        args.push('--provenance', resolve(opts['bw-results']), '--require-model', 'gemini-nano-banana-3');
+      }
+      const out = execFileSync(process.execPath, args, { encoding: 'utf8', windowsHide: true });
+      process.stdout.write(out);
+      return;
+    }
     const res = auditPackDir(opts.pack, {
       bwResultsPath: opts['bw-results'] ? resolve(opts['bw-results']) : '',
-      trackId: opts.track || 'stem-physics',
+      trackId,
       allowEnglishIds: Boolean(opts['allow-english-ids']),
       requireEvenFigures: opts['even-figures'] ? true : undefined
     });
@@ -84,11 +105,27 @@ function main() {
   }
   if (cmd === 'package-pack') {
     if (!opts.pack) throw new Error('--pack is required for package-pack');
+    const trackId = opts.track || 'stem-physics';
+    const resolved = !opts.local
+      ? resolveCapability(join(import.meta.dirname, '..'), { contract: 'asc.doc.gemini-typeset-pack@1' })
+      : { available: false };
+    if (resolved.available) {
+      const args = [resolved.entryPath, 'package-pack', '--pack', resolve(opts.pack), '--preset', 'handout', '--png-only', '--require-json', 'compact-bank.json'];
+      if (opts.out) args.push('--out', resolve(opts.out));
+      if (opts['allow-english-ids']) args.push('--allow-english-ids');
+      if (opts['even-figures']) args.push('--even-figures');
+      if (trackId === 'stem-physics' && opts['bw-results']) {
+        args.push('--provenance', resolve(opts['bw-results']), '--require-model', 'gemini-nano-banana-3');
+      }
+      const out = execFileSync(process.execPath, args, { encoding: 'utf8', windowsHide: true });
+      process.stdout.write(out);
+      return;
+    }
     const res = packageGeminiPack({
       packDir: opts.pack,
       outZip: opts.out || '',
       bwResultsPath: opts['bw-results'] ? resolve(opts['bw-results']) : '',
-      trackId: opts.track || 'stem-physics',
+      trackId,
       allowEnglishIds: Boolean(opts['allow-english-ids']),
       requireEvenFigures: opts['even-figures'] ? true : undefined
     });
@@ -99,6 +136,17 @@ function main() {
   if (cmd === 'archive-final') {
     if (!opts.dir) throw new Error('--dir is required for archive-final');
     const mode = opts['keep-workspace'] ? 'keep-workspace' : (opts.mode || 'minimal');
+    const resolved = !opts.local
+      ? resolveCapability(join(import.meta.dirname, '..'), { contract: 'asc.doc.gemini-typeset-pack@1' })
+      : { available: false };
+    if (resolved.available) {
+      const args = [resolved.entryPath, 'archive-final', '--dir', resolve(opts.dir), '--mode', mode, '--extra-remove', 'scripts,bank,focus,course.config.json'];
+      if (opts['dry-run']) args.push('--dry-run');
+      if (opts['allow-empty-final']) args.push('--allow-empty-final');
+      const out = execFileSync(process.execPath, args, { encoding: 'utf8', windowsHide: true });
+      process.stdout.write(out);
+      return;
+    }
     const res = archiveFinalCourse({
       dirPath: opts.dir,
       mode,
@@ -114,11 +162,12 @@ function main() {
     '  node cli.mjs tracks',
     '  node cli.mjs probe-opendev [--models] [--proxy <url>] [--allow-direct]',
     '  node cli.mjs resolve-opendev [--contract <id>]',
+    '  node cli.mjs resolve-typeset',
     '  node cli.mjs scan --dir <course-dir> [--title <name>]',
     '  node cli.mjs init-course --dir <course-dir> --slug <slug> --title <name> [--track stem-physics|pedagogy-essay]',
-    '  node cli.mjs audit-pack --pack <gemini-task-pack-dir> [--bw-results <results.jsonl>] [--track stem-physics|pedagogy-essay] [--allow-english-ids] [--even-figures]',
-    '  node cli.mjs package-pack --pack <gemini-task-pack-dir> [--out <pack.zip>] [--bw-results <results.jsonl>] [--track stem-physics|pedagogy-essay] [--allow-english-ids] [--even-figures]',
-    '  node cli.mjs archive-final --dir <course-dir> [--keep-workspace] [--dry-run] [--allow-empty-final]'
+    '  node cli.mjs audit-pack --pack <gemini-task-pack-dir> [--bw-results <results.jsonl>] [--track stem-physics|pedagogy-essay] [--allow-english-ids] [--even-figures] [--local]',
+    '  node cli.mjs package-pack --pack <gemini-task-pack-dir> [--out <pack.zip>] [--bw-results <results.jsonl>] [--track stem-physics|pedagogy-essay] [--allow-english-ids] [--even-figures] [--local]',
+    '  node cli.mjs archive-final --dir <course-dir> [--keep-workspace] [--dry-run] [--allow-empty-final] [--local]'
   ].join('\n'));
 }
 

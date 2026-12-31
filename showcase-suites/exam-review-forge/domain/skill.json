@@ -19,6 +19,12 @@
       "provider": "opendev-workflow",
       "optional": true,
       "fallback": "Pass pre-rendered diagram PNGs via --offline-raw-dir for pure B&W pixel lock and offline packaging"
+    },
+    {
+      "contract": "asc.doc.gemini-typeset-pack@1",
+      "provider": "gemini-doc-typeset",
+      "optional": true,
+      "fallback": "Use built-in local 5-gate audit, UTF-8 ZIP packager, and archive-final fallback when running standalone"
     }
   ],
   "files": [
