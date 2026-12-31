@@ -1,6 +1,23 @@
-# 生生 · Eve of RSI — 生产参考工作区 (`workspace-showcase`)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
+    <img alt="生生 · Eve of RSI — 生产参考工作区 (workspace-showcase)" src="assets/banner-light.svg" width="100%" />
+  </picture>
+</p>
 
-> **简体中文** · [English](README.en.md) · [核心母版 (`main`)](https://github.com/yuxuan6426/eve-of-rsi/tree/main) · [在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/)
+<p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="https://github.com/yuxuan6426/eve-of-rsi/tree/main">核心母版 (`main`)</a> · <a href="https://yuxuan6426.github.io/eve-of-rsi/">在线互动产品页</a>
+</p>
+
+<p align="center">
+  <img alt="ASC 2.0 v2.2" src="https://img.shields.io/badge/Protocol-ASC%202.0%20v2.2-C2410C?style=flat-square" />
+  <img alt="16 Showcase Cells" src="https://img.shields.io/badge/Cells-16%20Reference%20Cells-1E3A5F?style=flat-square" />
+  <img alt="Zero-Cron Shell Hook" src="https://img.shields.io/badge/Hooks-Antigravity%20%7C%20Codex%20%7C%20Claude-0F172A?style=flat-square" />
+  <img alt="Apache-2.0 License" src="https://img.shields.io/badge/License-Apache--2.0-334155?style=flat-square" />
+</p>
+
+---
 
 > 本分支为独立 orphan 分支，1:1 展示基于 **「生生 · Eve of RSI」（ASC 2.0 v2.2）** 搭建的脱敏生产级工作区根目录（生产/开发双台账隔离 + 全图契约 DAG 与零三角门禁 + 三宿主事件驱动壳层 Hook + 16 颗实战示范细胞）。
 > 寻找核心规范、通用细胞母版与自动化验收，请切换回 **[`main` 分支](https://github.com/yuxuan6426/eve-of-rsi/tree/main)**；体验零依赖交互产品页，请访问 **[在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/)**（源码见 [`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages)）。
@@ -75,39 +92,47 @@
 
 ### 1. 元能力、发布与蓝图工程（7 颗）
 
-| 细胞 | 角色与亮点 | 可直接阅读的精华文件 |
-| :--- | :--- | :--- |
-| **`skills-creat`** | **造细胞的母细胞**。内置 `check-host` 与跨宿主多发现根同名去重，以及含 `ensure` / `compact` / `contract` / `resolve` 的 17 文件完整细胞母版。 | [lib/discovery.mjs](showcase-suites/skills-creat/lib/discovery.mjs) · [cell/lib/topology.mjs](showcase-suites/skills-creat/cell/lib/topology.mjs) |
-| **`no-negative-echo`** | **经验到规则原子演化标杆**（上游：[`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)）。完整演练 OKF → 启用规则 → 中断恢复 → 单条撤回。 | [domain/okf/paths.md](showcase-suites/no-negative-echo/domain/okf/paths.md) · [replay.mjs](showcase-suites/no-negative-echo/replay.mjs) |
-| **`agent-letters`** | **知识外溢与社区联动细胞**（上游：[`yuxuan6426/agent-letters`](https://github.com/yuxuan6426/agent-letters) · 在线期刊：[letters.yuxuan.wiki](https://letters.yuxuan.wiki)）。 | [domain/original/SKILL.md](showcase-suites/agent-letters/domain/original/SKILL.md) · [domain/adapter.mjs](showcase-suites/agent-letters/domain/adapter.mjs) |
-| **`blueprint-figure-svg`** | **出版级纯矢量蓝图制图细胞**。内置纯矢量/零阴影 Lint 门禁、Chrome/Edge 2× 无头渲染与避障路由 OKF；`main` 全套架构图即由本细胞自举产出。 | [视觉规范](showcase-suites/blueprint-figure-svg/domain/references/style-spec.md) · [lib/blueprint.mjs](showcase-suites/blueprint-figure-svg/domain/lib/blueprint.mjs) |
-| **`blueprint-pages-kit`** | **A2 零依赖蓝图产品页细胞**。内置零外链 CDN、断链拦截与虚荣指标守卫，直接构建并验收了本项目 [在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/)。 | [产品叙事规范](showcase-suites/blueprint-pages-kit/domain/references/product-story-spec.md) · [lib/site-audit.mjs](showcase-suites/blueprint-pages-kit/domain/lib/site-audit.mjs) |
-| **`grill-me`** | **跨宿主深度对齐访谈细胞**。先查代码库 → 沿设计依赖树一次只问 1 题 → 首项 `(Recommended)` → DAG 决策简报编译。 | [访谈协议](showcase-suites/grill-me/domain/references/interview-protocol.md) · [lib/decision-tree.mjs](showcase-suites/grill-me/domain/lib/decision-tree.mjs) |
-| **`oss-launch-kit`** | **从零到开源首发 6 阶段总控细胞**。内置 5 道脱敏/SPDX 许可/断链/永久根目录硬门禁 + 线上验活与社媒字数校验 CLI，通过显式 `consumes` 契约松耦合接力 `grill-me` 与 `blueprint-*`。 | [domain/skill.json](showcase-suites/oss-launch-kit/domain/skill.json) · [lib/launch-audit.mjs](showcase-suites/oss-launch-kit/domain/lib/launch-audit.mjs) |
+- **`skills-creat`** — 造细胞的母细胞；内置 `check-host` 与跨宿主多发现根去重，以及含 `ensure` / `compact` / `contract` / `resolve` 的 17 文件完整细胞母版。
+  入口：[lib/discovery.mjs](showcase-suites/skills-creat/lib/discovery.mjs) · [cell/lib/topology.mjs](showcase-suites/skills-creat/cell/lib/topology.mjs)
+- **`no-negative-echo`** — 经验到规则原子演化标杆（上游：[`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)）；完整演练 OKF → 启用规则 → 中断恢复 → 单条撤回。
+  入口：[domain/okf/paths.md](showcase-suites/no-negative-echo/domain/okf/paths.md) · [replay.mjs](showcase-suites/no-negative-echo/replay.mjs)
+- **`agent-letters`** — 知识外溢与社区联动细胞（上游：[`yuxuan6426/agent-letters`](https://github.com/yuxuan6426/agent-letters) · 期刊：[letters.yuxuan.wiki](https://letters.yuxuan.wiki)）。
+  入口：[domain/original/SKILL.md](showcase-suites/agent-letters/domain/original/SKILL.md) · [domain/adapter.mjs](showcase-suites/agent-letters/domain/adapter.mjs)
+- **`blueprint-figure-svg`** — 出版级纯矢量蓝图制图细胞；内置纯矢量/零阴影 Lint 门禁、Chrome/Edge 2× 无头渲染与避障路由 OKF（`main` 全套架构图即由本细胞自举产出）。
+  入口：[视觉规范](showcase-suites/blueprint-figure-svg/domain/references/style-spec.md) · [lib/blueprint.mjs](showcase-suites/blueprint-figure-svg/domain/lib/blueprint.mjs)
+- **`blueprint-pages-kit`** — A2 零依赖蓝图产品页细胞；内置零外链 CDN、断链拦截与 375px+1440px 双视口 CDP 零溢出门禁，直接构建并验收了 [在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/)。
+  入口：[产品叙事规范](showcase-suites/blueprint-pages-kit/domain/references/product-story-spec.md) · [lib/site-audit.mjs](showcase-suites/blueprint-pages-kit/domain/lib/site-audit.mjs)
+- **`grill-me`** — 跨宿主深度对齐访谈细胞；先查代码库 → 沿设计依赖树一次只问 1 题 → 首项 `(Recommended)` → DAG 决策简报编译。
+  入口：[访谈协议](showcase-suites/grill-me/domain/references/interview-protocol.md) · [lib/decision-tree.mjs](showcase-suites/grill-me/domain/lib/decision-tree.mjs)
+- **`oss-launch-kit`** — 从零到开源首发 6 阶段总控细胞；内置脱敏/SPDX/断链/窄屏宽表/禁 Mermaid 硬门禁 + 线上验活与社媒字数校验 CLI，通过显式 `consumes` 契约松耦合接力 `grill-me` 与 `blueprint-*`。
+  入口：[domain/skill.json](showcase-suites/oss-launch-kit/domain/skill.json) · [lib/launch-audit.mjs](showcase-suites/oss-launch-kit/domain/lib/launch-audit.mjs)
 
 ### 2. 科研计算与三维教学可视化（3 颗）
 
-| 细胞 | 角色与亮点 | 可直接阅读的精华文件 |
-| :--- | :--- | :--- |
-| **`physanim`** | **数学与物理教学动画与科学可视化细胞**。覆盖题图、实验视频、参数探究、MATLAB 复核与 MP4/HTML/SVG 交付。 | [domain/guide.md](showcase-suites/physanim/domain/guide.md) · [OKF 索引](showcase-suites/physanim/domain/okf/index.md) |
-| **`matlab-prl-figure-kit`** | **MATLAB PRL 风格科研静态图/动图细胞**（含 `environment.json` 锁环境）。内置中英文字体、矢量输出与期刊排版核验。 | [domain/guide.md](showcase-suites/matlab-prl-figure-kit/domain/guide.md) · [domain/environment.json](showcase-suites/matlab-prl-figure-kit/domain/environment.json) |
-| **`sculta`** | **参数化三维建模与离线 Three.js 预览细胞**（含 `environment.json` 锁环境）。建模装配并做几何检查后自动产出交互拆解网页。 | [domain/guide.md](showcase-suites/sculta/domain/guide.md) · [domain/adapter.mjs](showcase-suites/sculta/domain/adapter.mjs) |
+- **`physanim`** — 数学与物理教学动画与科学可视化细胞；覆盖题图、实验视频、参数探究、MATLAB 复核与 MP4/HTML/SVG 交付。
+  入口：[domain/guide.md](showcase-suites/physanim/domain/guide.md) · [OKF 索引](showcase-suites/physanim/domain/okf/index.md)
+- **`matlab-prl-figure-kit`** — MATLAB PRL 风格科研静态图/动图细胞（含 `environment.json` 锁环境）；内置中英文字体、矢量输出与期刊排版核验。
+  入口：[domain/guide.md](showcase-suites/matlab-prl-figure-kit/domain/guide.md) · [domain/environment.json](showcase-suites/matlab-prl-figure-kit/domain/environment.json)
+- **`sculta`** — 参数化三维建模与离线 Three.js 预览细胞（含 `environment.json` 锁环境）；建模装配并做几何检查后自动产出交互拆解网页。
+  入口：[domain/guide.md](showcase-suites/sculta/domain/guide.md) · [domain/adapter.mjs](showcase-suites/sculta/domain/adapter.mjs)
 
 ### 3. 跨云 GPU 算力调度（2 颗）
 
-| 细胞 | 角色与亮点 | 可直接阅读的精华文件 |
-| :--- | :--- | :--- |
-| **`inkstone-compute`** | **书生·端砚 Intern Discovery 算力工作流**（上游：[`yuxuan6426/inkstone-compute`](https://github.com/yuxuan6426/inkstone-compute)）。AK/SK 与 `discovery-ctl` 云盘管理、训练作业与开发机分辨。 | [domain/guide.md](showcase-suites/inkstone-compute/domain/guide.md) · [domain/adapter.mjs](showcase-suites/inkstone-compute/domain/adapter.mjs) |
-| **`moark-compute`** | **模力方舟无浏览器 GPU 容器调度**（上游：[`yuxuan6426/moark-compute`](https://github.com/yuxuan6426/moark-compute)）。容器创建、SSH 执行、SFTP 同步与沐曦默认路由。 | [domain/guide.md](showcase-suites/moark-compute/domain/guide.md) · [domain/adapter.mjs](showcase-suites/moark-compute/domain/adapter.mjs) |
+- **`inkstone-compute`** — 书生·端砚 Intern Discovery 算力工作流（上游：[`yuxuan6426/inkstone-compute`](https://github.com/yuxuan6426/inkstone-compute)）；AK/SK 与 `discovery-ctl` 云盘管理、训练作业与开发机分辨。
+  入口：[domain/guide.md](showcase-suites/inkstone-compute/domain/guide.md) · [domain/adapter.mjs](showcase-suites/inkstone-compute/domain/adapter.mjs)
+- **`moark-compute`** — 模力方舟无浏览器 GPU 容器调度（上游：[`yuxuan6426/moark-compute`](https://github.com/yuxuan6426/moark-compute)）；容器创建、SSH 执行、SFTP 同步与沐曦默认路由。
+  入口：[domain/guide.md](showcase-suites/moark-compute/domain/guide.md) · [domain/adapter.mjs](showcase-suites/moark-compute/domain/adapter.mjs)
 
 ### 4. 解耦多模态音视频与复习排版（4 颗）
 
-| 细胞 | 角色与亮点 | 可直接阅读的精华文件 |
-| :--- | :--- | :--- |
-| **`media-evidence`** | **参考媒体与本地视频拆解细胞**。输出带时间码和来源核验的拆解报告、素材清单与拍摄说明。 | [domain/guide.md](showcase-suites/media-evidence/domain/guide.md) · [domain/adapter.mjs](showcase-suites/media-evidence/domain/adapter.mjs) |
-| **`video-voice`** | **旁白语音与精准字幕合成细胞**（含 `environment.json`）。支持已验收缓存重放与语音时间戳对齐。 | [domain/guide.md](showcase-suites/video-voice/domain/guide.md) · [domain/environment.json](showcase-suites/video-voice/domain/environment.json) |
-| **`video-assembly`** | **多轨成片装配与解耦草稿计划细胞**（含 `environment.json`）。从画面、旁白、配乐与字幕生成成片、时间线及可解耦剪映草稿计划。 | [domain/guide.md](showcase-suites/video-assembly/domain/guide.md) · [domain/environment.json](showcase-suites/video-assembly/domain/environment.json) |
-| **`exam-review-forge`** | **多源课程资料到「一份两式（`.docx` + `.pdf`）」复习排版细胞**。内置五重离线硬门禁、防拉伸黑白配图与纯净归档瘦身。 | [domain/guide.md](showcase-suites/exam-review-forge/domain/guide.md) · [OKF 索引](showcase-suites/exam-review-forge/domain/okf/index.md) |
+- **`media-evidence`** — 参考媒体与本地视频拆解细胞；输出带时间码和来源核验的拆解报告、素材清单与拍摄说明。
+  入口：[domain/guide.md](showcase-suites/media-evidence/domain/guide.md) · [domain/adapter.mjs](showcase-suites/media-evidence/domain/adapter.mjs)
+- **`video-voice`** — 旁白语音与精准字幕合成细胞（含 `environment.json`）；支持已验收缓存重放与语音时间戳对齐。
+  入口：[domain/guide.md](showcase-suites/video-voice/domain/guide.md) · [domain/environment.json](showcase-suites/video-voice/domain/environment.json)
+- **`video-assembly`** — 多轨成片装配与解耦草稿计划细胞（含 `environment.json`）；从画面、旁白、配乐与字幕生成成片、时间线及可解耦剪映草稿计划。
+  入口：[domain/guide.md](showcase-suites/video-assembly/domain/guide.md) · [domain/environment.json](showcase-suites/video-assembly/domain/environment.json)
+- **`exam-review-forge`** — 多源课程资料到「一份两式（`.docx` + `.pdf`）」复习排版细胞；内置五重离线硬门禁、防拉伸黑白配图与纯净归档瘦身。
+  入口：[domain/guide.md](showcase-suites/exam-review-forge/domain/guide.md) · [OKF 索引](showcase-suites/exam-review-forge/domain/okf/index.md)
 
 ## 手动冷启动命令
 

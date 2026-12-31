@@ -86,22 +86,39 @@ export function test({ rules }) {
     const badMoments = validateSocialCopy('这是带反引号 `SKILL.md` 的文案。'.repeat(25), { mode: 'moments', minCjk: 100, maxCjk: 400 });
     assert.equal(badMoments.ok, false);
 
-    // 7. Warn on wide 4-col prose/multi-link README tables while keeping compact 2-3 col tables clean
+    // 7. Reject wide 3-col prose / 2-col long-code / 4-col tables and Mermaid blocks under strict rules while keeping compact tables clean
     const wideTable = join(temp, 'wide-table');
     cpSync(sampleRepo, wideTable, { recursive: true });
     writeFileSync(join(wideTable, 'README.md'), readFileSync(join(wideTable, 'README.md'), 'utf8') +
-      '\n\n| 项目 | 方向 | 简介 | 链接 |\n| :--- | :--- | :--- | :--- |\n| **Demo** | `AI` | 这是一段在窄屏与手机端会被挤压变形的很长很长的项目功能简介说明文字。 | [官网](https://example.com) · [源码](https://github.com/owner/demo) |\n');
-    const wideRes = auditRepo({ repoDir: wideTable, stage: 'public', privateStagingApproved: true }, rules);
-    assert.equal(wideRes.ok, true);
-    assert.ok(wideRes.warnings.some(w => w.includes('wide Markdown table')), 'Expected wide-table warning');
+      '\n\n| 痛点 | 解法 | 收益 |\n| :--- | :--- | :--- |\n| **换宿主跑偏** | 把步骤与契约抽离出提示词并固化到统一确定性协议 | **一次封装全宿主同义执行**：绝不靠模型临场猜意图 |\n');
+    const wideSoft = auditRepo({ repoDir: wideTable, stage: 'public', privateStagingApproved: true }, rules);
+    assert.equal(wideSoft.ok, !policy.forbidWideMarkdownTables);
+    const wideStrict = auditRepo({ repoDir: wideTable, stage: 'public', privateStagingApproved: true }, { s: { forbidWideMarkdownTables: true } });
+    assert.equal(wideStrict.ok, false);
+    assert.ok(wideStrict.errors.some(e => e.includes('narrow-screen-breaking Markdown table')), 'Expected 3-col prose table error');
+
+    const wide2Col = join(temp, 'wide-2col');
+    cpSync(sampleRepo, wide2Col, { recursive: true });
+    writeFileSync(join(wide2Col, 'README.md'), readFileSync(join(wide2Col, 'README.md'), 'utf8') +
+      '\n\n| Key | Value |\n| :--- | :--- |\n| `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` | Long code token breaks 309px mobile container |\n');
+    const wide2Strict = auditRepo({ repoDir: wide2Col, stage: 'public', privateStagingApproved: true }, { s: { forbidWideMarkdownTables: true } });
+    assert.equal(wide2Strict.ok, false);
+
+    const mermaidRepo = join(temp, 'mermaid-repo');
+    cpSync(sampleRepo, mermaidRepo, { recursive: true });
+    writeFileSync(join(mermaidRepo, 'README.md'), readFileSync(join(mermaidRepo, 'README.md'), 'utf8') +
+      '\n\n```mermaid\nflowchart LR\n  A --> B\n```\n');
+    const mmStrict = auditRepo({ repoDir: mermaidRepo, stage: 'public', privateStagingApproved: true }, { s: { forbidMermaidDiagrams: true } });
+    assert.equal(mmStrict.ok, false);
+    assert.ok(mmStrict.errors.some(e => e.includes('Mermaid diagram')));
 
     const compactTable = join(temp, 'compact-table');
     cpSync(sampleRepo, compactTable, { recursive: true });
     writeFileSync(join(compactTable, 'README.md'), readFileSync(join(compactTable, 'README.md'), 'utf8') +
       '\n\n| Flag | Default | Meaning |\n| :--- | :--- | :--- |\n| `--strict` | `false` | Fail on error |\n');
-    const compactRes = auditRepo({ repoDir: compactTable, stage: 'public', privateStagingApproved: true }, rules);
+    const compactRes = auditRepo({ repoDir: compactTable, stage: 'public', privateStagingApproved: true }, { s: { forbidWideMarkdownTables: true, forbidMermaidDiagrams: true } });
     assert.equal(compactRes.ok, true);
-    assert.equal(compactRes.warnings.filter(w => w.includes('wide Markdown table')).length, 0);
+    assert.equal(compactRes.warnings.filter(w => w.includes('Markdown table')).length, 0);
 
     // 8. End-to-end 2-step checkpoint audit -> manifest -> verify
     const audited = Buffer.from(runAudit(Buffer.from(JSON.stringify(okSpec)), { rules }));

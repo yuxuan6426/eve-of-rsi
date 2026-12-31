@@ -58,7 +58,9 @@
     }
   };
 
-  let lang = 'zh';
+  const params = new URLSearchParams(window.location.search);
+  let lang = params.get('lang') === 'en' ? 'en' : 'zh';
+  let theme = params.get('theme') === 'dark' ? 'dark' : 'light';
   let activeTab = 'execute';
 
   const root = document.documentElement;
@@ -67,6 +69,12 @@
   const tabDesc = document.getElementById('tab-desc');
   const copyBtn = document.getElementById('copy-prompt');
   const promptEl = document.getElementById('prompt-text');
+
+  function applyTheme(nextTheme) {
+    theme = nextTheme === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-theme', theme);
+    if (themeBtn) themeBtn.textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
+  }
 
   function applyLang(nextLang) {
     lang = nextLang;
@@ -87,11 +95,7 @@
   }
 
   if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      themeBtn.textContent = next === 'dark' ? 'LIGHT' : 'DARK';
-    });
+    themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
   }
 
   document.querySelectorAll('.tab').forEach((btn) => {
@@ -116,4 +120,6 @@
       }
     });
   }
+  applyTheme(theme);
+  applyLang(lang);
 })();

@@ -22,16 +22,17 @@ node <suite>/asc.mjs run --project . --task pages-qa --until lint
 node <suite>/asc.mjs resume --project . --task pages-qa
 ```
 
-### 3. 快捷静态审计 + 2× 本地临时服务器实拍
+### 3. 快捷静态审计 + 2× 桌面/375px 移动端双视口实拍与全标签页 CDP 零溢出门禁
 
-自动拉起 `127.0.0.1` 随机空闲端口静态服务，用本机 Chrome/Edge（可用 `ASC_BROWSER` 覆盖路径）2× 截屏并立即关闭临时服务：
+自动拉起 `127.0.0.1` 随机空闲端口静态服务，用本机 Chrome/Edge（可用 `ASC_BROWSER` 覆盖路径）执行 2× 截屏；加 `--strict` 时自动遍历 `375px` 与 `1440px` 双视口与全部交互标签页，拦截任何横向溢出、表格挤压截断与断图：
 
 ```bash
-node <suite>/domain/verify-site.mjs <站点目录> <输出截图.png> --strict
+node <suite>/domain/verify-site.mjs <站点目录> <输出截图.png> --mobile-out <移动端截图.png> --strict
 ```
 
 ## 交付前必须核对
 
 1. **讲用户好处，不炫耀自测次数**：严禁在首屏堆砌“跑了多少次测试 / 多少行代码”等开发者自嗨面板，首屏必须 3 秒讲清痛点、解法与收益。
 2. **零外部 CDN**：禁止引用外部字体、脚本或图床 URL，保证 GitHub Pages 与离线环境零阻塞秒开。
-3. **2× 实拍肉眼复核**：必须打开生成的 2× PNG 核查排版对齐、单行徽章折行、对比度与架构图联动，确认零截断、零断图后再发布。
+3. **375px 窄屏零溢出与表格自适应堆叠**：Grid/Flex 子项须设 `min-width: 0`，`<pre>` 严禁撑爆父容器，窄屏下原生 `<table>` 须转为块级堆叠卡片，并通过 `verify-site.mjs --strict` 双视口全标签页 CDP 门禁。
+4. **2× 实拍肉眼复核**：必须打开生成的桌面与移动端 2× PNG 核查排版对齐、单行徽章折行、对比度与架构图联动，确认零截断、零断图后再发布。

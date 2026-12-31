@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { captureSite, lintSite, resolvePolicy } from './lib/site-audit.mjs';
+import { auditResponsiveDom, captureSite, lintSite, resolvePolicy } from './lib/site-audit.mjs';
 
 function runLint(input, { rules }) {
   const spec = JSON.parse(input.toString('utf8').replace(/^\uFEFF/, ''));
@@ -87,16 +87,27 @@ export async function test({ rules }) {
       .replace('REGISTERED IN ANY HARNESS', 'DOSSIER // LIVE TELEMETRY 11/11'));
     assert.equal(lintSite(vanitySite, rules).ok, !policy.forbidVanityMetrics);
 
-    // 4. End-to-end checkpoint lint + local HTTP 2x headless capture
+    // 4. End-to-end checkpoint lint + local HTTP 2x headless capture + 375px/1440px responsive DOM gate
     const linted = Buffer.from(runLint(Buffer.from(JSON.stringify({ siteDir: starter, width: 960, height: 640, scale: 2 })), { rules }));
     const delivered = Buffer.from(await runCapture(linted, { temp: join(temp, 'run') }));
     verify(delivered);
     const parsed = JSON.parse(delivered.toString('utf8'));
     assert.equal(parsed.capture.pixelWidth, 1920);
     assert.equal(parsed.capture.pixelHeight, 1280);
+
+    const cleanResp = await auditResponsiveDom(starter, { viewports: [375, 1440], queries: ['/', '/?lang=en'] });
+    assert.equal(cleanResp.ok, true, 'Starter must have zero 375px/1440px overflow: ' + JSON.stringify(cleanResp.violations));
+
+    // 5. Reject 375px horizontal overflow caused by rigid wide pre/table blocks
+    const leakySite = join(temp, 'overflow-site');
+    cpSync(starter, leakySite, { recursive: true });
+    writeFileSync(join(leakySite, 'index.html'), readFileSync(join(leakySite, 'index.html'), 'utf8')
+      .replace('</main>', '<div style="width:620px;height:20px">wide</div></main>'));
+    const badResp = await auditResponsiveDom(leakySite, { viewports: [375], queries: ['/'] });
+    assert.equal(badResp.ok, false, 'Responsive CDP audit must catch 375px overflow');
   } finally {
     rmSync(temp, { recursive: true, force: true, maxRetries: 4 });
   }
 
-  return ['starter-a2-lint', 'reject-external-cdn', 'reject-broken-asset', 'vanity-policy-check', 'headless-http-2x-capture'];
+  return ['starter-a2-lint', 'reject-external-cdn', 'reject-broken-asset', 'vanity-policy-check', 'headless-http-2x-capture', 'responsive-375px-cdp-gate'];
 }

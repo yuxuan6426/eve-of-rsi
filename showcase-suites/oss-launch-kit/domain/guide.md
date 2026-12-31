@@ -50,4 +50,6 @@ node <suite>/domain/check-social-copy.mjs --mode moments --file post.txt --min 3
 - `requirePrivateReviewGate` (`boolean`)：要求正式 `public` 清单具备 `privateStagingApproved: true`（或显式 `allowDirectPublic: true`）。
 - `enforcePermanentRootGuidance` (`boolean`)：检查 AI-Native 启动指令避免引导把长期工作区克隆进相对目录或 `outputs/`。
 - `forbidVanityMetrics` (`boolean`)：拦截首页顶部堆砌内部测试计数等虚荣指标。
+- `forbidWideMarkdownTables` (`boolean`)：拦截窄屏（375px）必溢出的宽表格（`≥4` 列、3 列长文/多链接/长代码串表、或 2 列超长代码串表），在 `preflight.mjs --strict` 下自动启用。
+- `forbidMermaidDiagrams` (`boolean`)：拦截 README 中直接内嵌的原始 Mermaid 流程图块，强制使用上传的明暗双语纯矢量 SVG 或静态图片架构图，在 `preflight.mjs --strict` 下自动启用。
 - `maxTrackedFileBytes` (`integer`)：限制单文件体积，防止误提交大体积二进制产物。

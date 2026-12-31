@@ -1,10 +1,10 @@
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { captureSite, lintSite } from './lib/site-audit.mjs';
+import { auditResponsiveDom, captureSite, lintSite } from './lib/site-audit.mjs';
 
 const args = process.argv.slice(2);
 if (!args.length || args.includes('--help') || args.includes('-h')) {
-  console.log('Usage: node domain/verify-site.mjs <site-dir> <output.png> [--width 1440] [--height 1900] [--scale 2] [--strict]');
+  console.log('Usage: node domain/verify-site.mjs <site-dir> <output.png> [--width 1440] [--height 1900] [--scale 2] [--mobile-out <mobile.png>] [--strict]');
   process.exit(0);
 }
 
@@ -27,7 +27,7 @@ if (!siteArg || !outArg) {
   process.exit(1);
 }
 
-const rules = opts.strict ? { strict: { requireBilingual: true, forbidVanityMetrics: true } } : {};
+const rules = opts.strict ? { strict: { requireBilingual: true, forbidVanityMetrics: true, forbidNarrowOverflow: true } } : {};
 const lint = lintSite(siteArg, rules);
 if (!lint.ok) {
   console.error(JSON.stringify({ ok: false, lint }, null, 2));
@@ -42,4 +42,18 @@ const capture = await captureSite(siteArg, outPath, {
   scale: opts.scale ? Number(opts.scale) : 2
 });
 
-console.log(JSON.stringify({ ok: true, lint, capture }, null, 2));
+let responsive = null;
+if (opts.strict || opts['mobile-out']) {
+  const queries = lint.hasBilingual ? ['/', '/?lang=en'] : ['/'];
+  responsive = await auditResponsiveDom(siteArg, {
+    viewports: [375, 1440],
+    queries,
+    mobileScreenshot: opts['mobile-out'] ? resolve(opts['mobile-out']) : null
+  });
+  if (!responsive.ok) {
+    console.error(JSON.stringify({ ok: false, lint, capture, responsive }, null, 2));
+    process.exit(1);
+  }
+}
+
+console.log(JSON.stringify({ ok: true, lint, capture, ...(responsive ? { responsive } : {}) }, null, 2));

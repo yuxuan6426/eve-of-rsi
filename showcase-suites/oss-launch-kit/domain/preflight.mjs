@@ -31,7 +31,9 @@ const rules = opts.strict
         requireBilingual: true,
         requirePrivateReviewGate: true,
         enforcePermanentRootGuidance: true,
-        forbidVanityMetrics: true
+        forbidVanityMetrics: true,
+        forbidWideMarkdownTables: true,
+        forbidMermaidDiagrams: true
       }
     }
   : {};

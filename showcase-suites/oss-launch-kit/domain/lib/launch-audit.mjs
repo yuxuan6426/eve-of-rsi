@@ -7,6 +7,8 @@ const ALLOWED_RULE_KEYS = new Set([
   'requirePrivateReviewGate',
   'enforcePermanentRootGuidance',
   'forbidVanityMetrics',
+  'forbidWideMarkdownTables',
+  'forbidMermaidDiagrams',
   'maxTrackedFileBytes'
 ]);
 
@@ -55,22 +57,45 @@ export function detectWideMarkdownTables(text) {
       const cols = splitTableCells(lines[i + 1]).length;
       const startLine = i + 1;
       let maxUnits = 0;
+      let maxRowSum = 0;
       let maxLinks = 0;
+      let maxCodeToken = 0;
       let j = i + 2;
       while (j < lines.length && lines[j].trim() && lines[j].includes('|') && !/^\s*(?:```|~~~)/.test(lines[j])) {
         const cells = splitTableCells(lines[j]);
         const rowLinks = (lines[j].match(/\[[^\]]+\]\([^)]+\)/g) || []).length;
         if (rowLinks > maxLinks) maxLinks = rowLinks;
+        for (const cm of lines[j].matchAll(/`([^`]+)`/g)) {
+          if (cm[1].length > maxCodeToken) maxCodeToken = cm[1].length;
+        }
+        let rowSum = 0;
         for (const cell of cells) {
           const u = visibleCellUnits(cell);
+          rowSum += u;
           if (u > maxUnits) maxUnits = u;
         }
+        if (rowSum > maxRowSum) maxRowSum = rowSum;
         j++;
       }
-      if (cols >= 5 || (cols >= 4 && (maxUnits >= 28 || maxLinks >= 2))) {
-        hits.push({ line: startLine, cols, maxUnits, maxLinks });
+      const tooWide =
+        cols >= 4 ||
+        (cols === 3 && (maxRowSum >= 72 || maxUnits >= 36 || maxLinks >= 2 || maxCodeToken >= 22)) ||
+        (cols === 2 && (maxUnits >= 70 || maxLinks >= 3 || maxCodeToken >= 32));
+      if (tooWide) {
+        hits.push({ line: startLine, cols, maxUnits, maxRowSum, maxLinks, maxCodeToken });
       }
       i = j - 1;
+    }
+  }
+  return hits;
+}
+
+export function detectMermaidBlocks(text) {
+  const lines = String(text || '').split(/\r?\n/);
+  const hits = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (/^\s*(?:```|~~~)\s*mermaid\b/i.test(lines[i])) {
+      hits.push({ line: i + 1 });
     }
   }
   return hits;
@@ -82,6 +107,8 @@ export function resolvePolicy(rules = {}) {
     requirePrivateReviewGate: true,
     enforcePermanentRootGuidance: false,
     forbidVanityMetrics: false,
+    forbidWideMarkdownTables: false,
+    forbidMermaidDiagrams: false,
     maxTrackedFileBytes: 5 * 1024 * 1024
   };
   for (const [id, rule] of Object.entries(rules || {})) {
@@ -108,6 +135,14 @@ export function resolvePolicy(rules = {}) {
     if ('forbidVanityMetrics' in rule) {
       if (typeof rule.forbidVanityMetrics !== 'boolean') throw new Error(`forbidVanityMetrics must be boolean in ${id}`);
       if (rule.forbidVanityMetrics) policy.forbidVanityMetrics = true;
+    }
+    if ('forbidWideMarkdownTables' in rule) {
+      if (typeof rule.forbidWideMarkdownTables !== 'boolean') throw new Error(`forbidWideMarkdownTables must be boolean in ${id}`);
+      if (rule.forbidWideMarkdownTables) policy.forbidWideMarkdownTables = true;
+    }
+    if ('forbidMermaidDiagrams' in rule) {
+      if (typeof rule.forbidMermaidDiagrams !== 'boolean') throw new Error(`forbidMermaidDiagrams must be boolean in ${id}`);
+      if (rule.forbidMermaidDiagrams) policy.forbidMermaidDiagrams = true;
     }
     if ('maxTrackedFileBytes' in rule) {
       if (!Number.isInteger(rule.maxTrackedFileBytes) || rule.maxTrackedFileBytes < 4096 || rule.maxTrackedFileBytes > 52428800) {
@@ -283,13 +318,18 @@ export function auditRepo(spec, rules = {}) {
     }
   }
 
-  // Advisory check: warn when root README files use wide prose/multi-link Markdown tables
+  // Narrow-screen Markdown table & Mermaid diagram gates on root READMEs
   for (const [label, content] of [['README.md', readmeText], ['README.en.md', readmeEnText]]) {
     if (!content) continue;
     for (const tbl of detectWideMarkdownTables(content)) {
-      warnings.push(
-        `${label}:${tbl.line} contains a wide Markdown table (${tbl.cols} cols, max cell ~${tbl.maxUnits} units, ${tbl.maxLinks} links/row) that breaks in narrow/mobile containers; prefer a two-line structured bullet list (see okf/readme-markdown-tables.md).`
-      );
+      const msg = `${label}:${tbl.line} contains a narrow-screen-breaking Markdown table (${tbl.cols} cols, max cell ~${tbl.maxUnits}u, row sum ~${tbl.maxRowSum}u, ${tbl.maxLinks} links/row, max code ${tbl.maxCodeToken}c); convert to a structured two-line list (see okf/readme-markdown-tables.md).`;
+      if (policy.forbidWideMarkdownTables) errors.push(`Active rule forbidWideMarkdownTables: ${msg}`);
+      else warnings.push(msg);
+    }
+    for (const mm of detectMermaidBlocks(content)) {
+      const msg = `${label}:${mm.line} embeds a raw Mermaid diagram block; prefer uploaded pure-vector light/dark SVG or raster architecture diagrams for consistent cross-device rendering.`;
+      if (policy.forbidMermaidDiagrams) errors.push(`Active rule forbidMermaidDiagrams: ${msg}`);
+      else warnings.push(msg);
     }
   }
 

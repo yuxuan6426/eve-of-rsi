@@ -1,9 +1,26 @@
-# ShengSheng · Eve of RSI — Production Reference Workspace (`workspace-showcase`)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
+    <img alt="ShengSheng · Eve of RSI — Production Reference Workspace (workspace-showcase)" src="assets/banner-light.svg" width="100%" />
+  </picture>
+</p>
 
-> [简体中文](README.md) · **English** · [Core Template (`main`)](https://github.com/yuxuan6426/eve-of-rsi/blob/main/README.en.md) · [Interactive Product Site](https://yuxuan6426.github.io/eve-of-rsi/?lang=en) ([`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages))
+<p align="center">
+  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://github.com/yuxuan6426/eve-of-rsi/blob/main/README.en.md">Core Template (`main`)</a> · <a href="https://yuxuan6426.github.io/eve-of-rsi/?lang=en">Interactive Product Site</a>
+</p>
+
+<p align="center">
+  <img alt="ASC 2.0 v2.2" src="https://img.shields.io/badge/Protocol-ASC%202.0%20v2.2-C2410C?style=flat-square" />
+  <img alt="16 Showcase Cells" src="https://img.shields.io/badge/Cells-16%20Reference%20Cells-1E3A5F?style=flat-square" />
+  <img alt="Zero-Cron Shell Hook" src="https://img.shields.io/badge/Hooks-Antigravity%20%7C%20Codex%20%7C%20Claude-0F172A?style=flat-square" />
+  <img alt="Apache-2.0 License" src="https://img.shields.io/badge/License-Apache--2.0-334155?style=flat-square" />
+</p>
+
+---
 
 > This orphan branch mirrors a sanitized, production-ready workspace root built on **ShengSheng · Eve of RSI (ASC 2.0 v2.2)**—featuring production/dev-only registry isolation, workspace-wide contract DAG & anti-triangle gates (`topology.mjs`), event-driven cross-host shell hooks (`hooks/asc-hook.mjs`), and **16 browsable reference cells** upgraded to `ensure`, `compact`, `contract`, and `resolve`.
-> For the formal protocol spec, core cell templates, and 16-test framework suite, see the **[`main` branch](https://github.com/yuxuan6426/eve-of-rsi/blob/main/README.en.md)**.
+> For the formal protocol spec, core cell templates, and full framework suite, see the **[`main` branch](https://github.com/yuxuan6426/eve-of-rsi/blob/main/README.en.md)**; source of the product site lives on [`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages).
 
 [Workspace Maintenance (ZH)](workflows/workspace-maintenance.md) · [Project Task Continuity (ZH)](workflows/project-tasks.md) · [Office Bot Forge](https://github.com/yuxuan6426/asc-bot-forge) · [Decoupled Teaching Video Pipeline](https://github.com/yuxuan6426/teaching-experiment-video) · [`targeted-resume` Ledger](https://github.com/yuchen486/targeted-resume)
 
@@ -59,39 +76,47 @@ No private project files, no OS scheduled tasks—just a lean operations skeleto
 
 ### 1. Meta, Release & Blueprint Engineering (7)
 
-| Cell | Role & Highlights | Key Files |
-| :--- | :--- | :--- |
-| **`skills-creat`** | **Creator cell** with `check-host`, multi-root discovery deduplication, and the full 17-file v2.2 (`ensure`/`compact`/`contract`/`resolve`) template. | [lib/discovery.mjs](showcase-suites/skills-creat/lib/discovery.mjs) · [cell/lib/topology.mjs](showcase-suites/skills-creat/cell/lib/topology.mjs) |
-| **`no-negative-echo`** | **Reversible evolution benchmark** (upstream: [`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)): OKF → gated rule → crash recovery → single-rule retract. | [domain/okf/paths.md](showcase-suites/no-negative-echo/domain/okf/paths.md) · [replay.mjs](showcase-suites/no-negative-echo/replay.mjs) |
-| **`agent-letters`** | **Engineering postmortem & case-bundle author** (upstream: [`yuxuan6426/agent-letters`](https://github.com/yuxuan6426/agent-letters) · [letters.yuxuan.wiki](https://letters.yuxuan.wiki)). | [domain/original/SKILL.md](showcase-suites/agent-letters/domain/original/SKILL.md) · [domain/adapter.mjs](showcase-suites/agent-letters/domain/adapter.mjs) |
-| **`blueprint-figure-svg`** | **Publication-grade pure-vector SVG diagrammer** with vector lint gates & 2× headless rendering—authored all `main` diagrams. | [Style Spec](showcase-suites/blueprint-figure-svg/domain/references/style-spec.md) · [lib/blueprint.mjs](showcase-suites/blueprint-figure-svg/domain/lib/blueprint.mjs) |
-| **`blueprint-pages-kit`** | **Zero-CDN Swiss Blueprint A2 product-site kit**—built and verified the [live interactive product site](https://yuxuan6426.github.io/eve-of-rsi/?lang=en). | [Story Spec](showcase-suites/blueprint-pages-kit/domain/references/product-story-spec.md) · [lib/site-audit.mjs](showcase-suites/blueprint-pages-kit/domain/lib/site-audit.mjs) |
-| **`grill-me`** | **Cross-harness structured design-interview cell** (explore first → 1 question/turn → `(Recommended)` → DAG brief compiler). | [Interview Protocol](showcase-suites/grill-me/domain/references/interview-protocol.md) · [lib/decision-tree.mjs](showcase-suites/grill-me/domain/lib/decision-tree.mjs) |
-| **`oss-launch-kit`** | **6-stage zero-to-launch open-source conductor** (5 hard preflight gates, SPDX license exactness, live smoke & social-copy CLIs, and typed `consumes` contracts for `grill-me` & `blueprint-*`). | [domain/skill.json](showcase-suites/oss-launch-kit/domain/skill.json) · [lib/launch-audit.mjs](showcase-suites/oss-launch-kit/domain/lib/launch-audit.mjs) |
+- **`skills-creat`** — Creator cell with `check-host`, multi-root discovery deduplication, and the full 17-file v2.2 (`ensure`/`compact`/`contract`/`resolve`) template.
+  Files: [lib/discovery.mjs](showcase-suites/skills-creat/lib/discovery.mjs) · [cell/lib/topology.mjs](showcase-suites/skills-creat/cell/lib/topology.mjs)
+- **`no-negative-echo`** — Reversible evolution benchmark (upstream: [`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)): OKF → gated rule → crash recovery → single-rule retract.
+  Files: [domain/okf/paths.md](showcase-suites/no-negative-echo/domain/okf/paths.md) · [replay.mjs](showcase-suites/no-negative-echo/replay.mjs)
+- **`agent-letters`** — Engineering postmortem & case-bundle author (upstream: [`yuxuan6426/agent-letters`](https://github.com/yuxuan6426/agent-letters) · [letters.yuxuan.wiki](https://letters.yuxuan.wiki)).
+  Files: [domain/original/SKILL.md](showcase-suites/agent-letters/domain/original/SKILL.md) · [domain/adapter.mjs](showcase-suites/agent-letters/domain/adapter.mjs)
+- **`blueprint-figure-svg`** — Publication-grade pure-vector SVG diagrammer with vector lint gates & 2× headless rendering—authored all `main` diagrams.
+  Files: [Style Spec](showcase-suites/blueprint-figure-svg/domain/references/style-spec.md) · [lib/blueprint.mjs](showcase-suites/blueprint-figure-svg/domain/lib/blueprint.mjs)
+- **`blueprint-pages-kit`** — Zero-CDN Swiss Blueprint A2 product-site kit with 375px + 1440px CDP overflow gates—built and verified the [live interactive product site](https://yuxuan6426.github.io/eve-of-rsi/?lang=en).
+  Files: [Story Spec](showcase-suites/blueprint-pages-kit/domain/references/product-story-spec.md) · [lib/site-audit.mjs](showcase-suites/blueprint-pages-kit/domain/lib/site-audit.mjs)
+- **`grill-me`** — Cross-harness structured design-interview cell (explore first → 1 question/turn → `(Recommended)` → DAG brief compiler).
+  Files: [Interview Protocol](showcase-suites/grill-me/domain/references/interview-protocol.md) · [lib/decision-tree.mjs](showcase-suites/grill-me/domain/lib/decision-tree.mjs)
+- **`oss-launch-kit`** — 6-stage zero-to-launch open-source conductor (privacy, SPDX license, link, wide-table & no-Mermaid gates, live smoke CLIs, and typed `consumes` contracts for `grill-me` & `blueprint-*`).
+  Files: [domain/skill.json](showcase-suites/oss-launch-kit/domain/skill.json) · [lib/launch-audit.mjs](showcase-suites/oss-launch-kit/domain/lib/launch-audit.mjs)
 
 ### 2. Scientific Computing & 3D Educational Visualization (3)
 
-| Cell | Role & Highlights | Key Files |
-| :--- | :--- | :--- |
-| **`physanim`** | **Math & physics animation and scientific visualization** with MATLAB cross-verification and MP4/HTML/SVG deliverables. | [domain/guide.md](showcase-suites/physanim/domain/guide.md) · [OKF Index](showcase-suites/physanim/domain/okf/index.md) |
-| **`matlab-prl-figure-kit`** | **PRL-style MATLAB figures & animations** (locked `environment.json`) with CJK/Latin font and vector export checks. | [domain/guide.md](showcase-suites/matlab-prl-figure-kit/domain/guide.md) · [domain/environment.json](showcase-suites/matlab-prl-figure-kit/domain/environment.json) |
-| **`sculta`** | **Parametric 3D CAD modeling & offline Three.js preview** (locked `environment.json`) with automatic exploded-view web viewer. | [domain/guide.md](showcase-suites/sculta/domain/guide.md) · [domain/adapter.mjs](showcase-suites/sculta/domain/adapter.mjs) |
+- **`physanim`** — Math & physics animation and scientific visualization with MATLAB cross-verification and MP4/HTML/SVG deliverables.
+  Files: [domain/guide.md](showcase-suites/physanim/domain/guide.md) · [OKF Index](showcase-suites/physanim/domain/okf/index.md)
+- **`matlab-prl-figure-kit`** — PRL-style MATLAB figures & animations (locked `environment.json`) with CJK/Latin font and vector export checks.
+  Files: [domain/guide.md](showcase-suites/matlab-prl-figure-kit/domain/guide.md) · [domain/environment.json](showcase-suites/matlab-prl-figure-kit/domain/environment.json)
+- **`sculta`** — Parametric 3D CAD modeling & offline Three.js preview (locked `environment.json`) with automatic exploded-view web viewer.
+  Files: [domain/guide.md](showcase-suites/sculta/domain/guide.md) · [domain/adapter.mjs](showcase-suites/sculta/domain/adapter.mjs)
 
 ### 3. Multi-Cloud GPU Compute Orchestration (2)
 
-| Cell | Role & Highlights | Key Files |
-| :--- | :--- | :--- |
-| **`inkstone-compute`** | **Intern Discovery cloud compute** (upstream: [`yuxuan6426/inkstone-compute`](https://github.com/yuxuan6426/inkstone-compute)): cloud disk sync, training jobs, and dev instances. | [domain/guide.md](showcase-suites/inkstone-compute/domain/guide.md) · [domain/adapter.mjs](showcase-suites/inkstone-compute/domain/adapter.mjs) |
-| **`moark-compute`** | **Browserless Moark GPU scheduling** (upstream: [`yuxuan6426/moark-compute`](https://github.com/yuxuan6426/moark-compute)): containers, SSH runs, and SFTP transfers. | [domain/guide.md](showcase-suites/moark-compute/domain/guide.md) · [domain/adapter.mjs](showcase-suites/moark-compute/domain/adapter.mjs) |
+- **`inkstone-compute`** — Intern Discovery cloud compute (upstream: [`yuxuan6426/inkstone-compute`](https://github.com/yuxuan6426/inkstone-compute)): cloud disk sync, training jobs, and dev instances.
+  Files: [domain/guide.md](showcase-suites/inkstone-compute/domain/guide.md) · [domain/adapter.mjs](showcase-suites/inkstone-compute/domain/adapter.mjs)
+- **`moark-compute`** — Browserless Moark GPU scheduling (upstream: [`yuxuan6426/moark-compute`](https://github.com/yuxuan6426/moark-compute)): containers, SSH runs, and SFTP transfers.
+  Files: [domain/guide.md](showcase-suites/moark-compute/domain/guide.md) · [domain/adapter.mjs](showcase-suites/moark-compute/domain/adapter.mjs)
 
 ### 4. Decoupled Multimodal Media & Study Publishing (4)
 
-| Cell | Role & Highlights | Key Files |
-| :--- | :--- | :--- |
-| **`media-evidence`** | **Reference media & video breakdown** delivering timecoded shot sheets, sourced assets, and production notes. | [domain/guide.md](showcase-suites/media-evidence/domain/guide.md) · [domain/adapter.mjs](showcase-suites/media-evidence/domain/adapter.mjs) |
-| **`video-voice`** | **Narration & speech-timestamp synthesis** (locked `environment.json`) with WAV/subtitle export and verified cache replay. | [domain/guide.md](showcase-suites/video-voice/domain/guide.md) · [domain/environment.json](showcase-suites/video-voice/domain/environment.json) |
-| **`video-assembly`** | **Multitrack video assembly & decoupled draft plans** (locked `environment.json`) combining video, narration, BGM, and captions. | [domain/guide.md](showcase-suites/video-assembly/domain/guide.md) · [domain/environment.json](showcase-suites/video-assembly/domain/environment.json) |
-| **`exam-review-forge`** | **Multi-source study materials to dual-format (`.docx` + `.pdf`) exam packs** with 5 offline hard gates and clean archival. | [domain/guide.md](showcase-suites/exam-review-forge/domain/guide.md) · [OKF Index](showcase-suites/exam-review-forge/domain/okf/index.md) |
+- **`media-evidence`** — Reference media & video breakdown delivering timecoded shot sheets, sourced assets, and production notes.
+  Files: [domain/guide.md](showcase-suites/media-evidence/domain/guide.md) · [domain/adapter.mjs](showcase-suites/media-evidence/domain/adapter.mjs)
+- **`video-voice`** — Narration & speech-timestamp synthesis (locked `environment.json`) with WAV/subtitle export and verified cache replay.
+  Files: [domain/guide.md](showcase-suites/video-voice/domain/guide.md) · [domain/environment.json](showcase-suites/video-voice/domain/environment.json)
+- **`video-assembly`** — Multitrack video assembly & decoupled draft plans (locked `environment.json`) combining video, narration, BGM, and captions.
+  Files: [domain/guide.md](showcase-suites/video-assembly/domain/guide.md) · [domain/environment.json](showcase-suites/video-assembly/domain/environment.json)
+- **`exam-review-forge`** — Multi-source study materials to dual-format (`.docx` + `.pdf`) exam packs with 5 offline hard gates and clean archival.
+  Files: [domain/guide.md](showcase-suites/exam-review-forge/domain/guide.md) · [OKF Index](showcase-suites/exam-review-forge/domain/okf/index.md)
 
 ## Manual Cold-Boot Commands
 
