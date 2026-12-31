@@ -52,7 +52,7 @@
 ├── workflows/
 │   ├── project-tasks.md                  # 跨会话项目调用与检查点接续约定
 │   └── workspace-maintenance.md          # 宿主发现、壳层 Hook、历史压缩与数据边界维护规范
-└── showcase-suites/                      # 16 颗已升级至 ensure/compact 新内核、可直接浏览源码的精选示范细胞
+└── showcase-suites/                      # 16 颗已升级至 v2.2（ensure/compact/contract/resolve）17 文件新内核、可直接浏览源码的精选示范细胞
     ├── skills-creat/                     # 元封装细胞 + check-host + 跨宿主多发现根去重
     ├── no-negative-echo/                 # OKF 经验 → 规则原子激活 / 故障恢复 / 单条撤回标杆
     ├── agent-letters/                    # 工程复盘期刊文章与可复用 GitHub 案例包制作细胞
@@ -71,19 +71,19 @@
     └── exam-review-forge/                # 多源课程资料到「一份两式（.docx + .pdf）」复习排版流水线
 ```
 
-## 16 颗精选示范细胞（全量升级 `ensure` / `compact` 内核）
+## 16 颗精选示范细胞（全量升级 v2.2 `ensure` / `compact` / `contract` / `resolve` 内核）
 
 ### 1. 元能力、发布与蓝图工程（7 颗）
 
 | 细胞 | 角色与亮点 | 可直接阅读的精华文件 |
 | :--- | :--- | :--- |
-| **`skills-creat`** | **造细胞的母细胞**。内置 `check-host` 与跨宿主多发现根同名去重，以及含 `ensure` / `compact` 的 15 文件完整细胞母版。 | [lib/discovery.mjs](showcase-suites/skills-creat/lib/discovery.mjs) · [OKF: 宿主发现与同名入口](showcase-suites/skills-creat/domain/okf/host-discovery.md) |
+| **`skills-creat`** | **造细胞的母细胞**。内置 `check-host` 与跨宿主多发现根同名去重，以及含 `ensure` / `compact` / `contract` / `resolve` 的 17 文件完整细胞母版。 | [lib/discovery.mjs](showcase-suites/skills-creat/lib/discovery.mjs) · [cell/lib/topology.mjs](showcase-suites/skills-creat/cell/lib/topology.mjs) |
 | **`no-negative-echo`** | **经验到规则原子演化标杆**（上游：[`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)）。完整演练 OKF → 启用规则 → 中断恢复 → 单条撤回。 | [domain/okf/paths.md](showcase-suites/no-negative-echo/domain/okf/paths.md) · [replay.mjs](showcase-suites/no-negative-echo/replay.mjs) |
 | **`agent-letters`** | **知识外溢与社区联动细胞**（上游：[`yuxuan6426/agent-letters`](https://github.com/yuxuan6426/agent-letters) · 在线期刊：[letters.yuxuan.wiki](https://letters.yuxuan.wiki)）。 | [domain/original/SKILL.md](showcase-suites/agent-letters/domain/original/SKILL.md) · [domain/adapter.mjs](showcase-suites/agent-letters/domain/adapter.mjs) |
 | **`blueprint-figure-svg`** | **出版级纯矢量蓝图制图细胞**。内置纯矢量/零阴影 Lint 门禁、Chrome/Edge 2× 无头渲染与避障路由 OKF；`main` 全套架构图即由本细胞自举产出。 | [视觉规范](showcase-suites/blueprint-figure-svg/domain/references/style-spec.md) · [lib/blueprint.mjs](showcase-suites/blueprint-figure-svg/domain/lib/blueprint.mjs) |
 | **`blueprint-pages-kit`** | **A2 零依赖蓝图产品页细胞**。内置零外链 CDN、断链拦截与虚荣指标守卫，直接构建并验收了本项目 [在线互动产品页](https://yuxuan6426.github.io/eve-of-rsi/)。 | [产品叙事规范](showcase-suites/blueprint-pages-kit/domain/references/product-story-spec.md) · [lib/site-audit.mjs](showcase-suites/blueprint-pages-kit/domain/lib/site-audit.mjs) |
 | **`grill-me`** | **跨宿主深度对齐访谈细胞**。先查代码库 → 沿设计依赖树一次只问 1 题 → 首项 `(Recommended)` → DAG 决策简报编译。 | [访谈协议](showcase-suites/grill-me/domain/references/interview-protocol.md) · [lib/decision-tree.mjs](showcase-suites/grill-me/domain/lib/decision-tree.mjs) |
-| **`oss-launch-kit`** | **从零到开源首发 6 阶段总控细胞**。内置 5 道脱敏/SPDX 许可/断链/永久根目录硬门禁 + 线上验活与社媒字数校验 CLI。 | [六阶段手册](showcase-suites/oss-launch-kit/domain/references/six-stage-playbook.md) · [lib/launch-audit.mjs](showcase-suites/oss-launch-kit/domain/lib/launch-audit.mjs) |
+| **`oss-launch-kit`** | **从零到开源首发 6 阶段总控细胞**。内置 5 道脱敏/SPDX 许可/断链/永久根目录硬门禁 + 线上验活与社媒字数校验 CLI，通过显式 `consumes` 契约松耦合接力 `grill-me` 与 `blueprint-*`。 | [domain/skill.json](showcase-suites/oss-launch-kit/domain/skill.json) · [lib/launch-audit.mjs](showcase-suites/oss-launch-kit/domain/lib/launch-audit.mjs) |
 
 ### 2. 科研计算与三维教学可视化（3 颗）
 

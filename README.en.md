@@ -52,7 +52,7 @@ No private project files, no OS scheduled tasks—just a lean operations skeleto
 ├── workflows/
 │   ├── project-tasks.md                  # Cross-session project invocation & checkpoint resume conventions
 │   └── workspace-maintenance.md          # Host discovery, shell hooks, history compaction & data ownership policy
-└── showcase-suites/                      # 16 browsable reference cells upgraded to the ensure/compact kernel
+└── showcase-suites/                      # 16 browsable reference cells upgraded to the v2.2 (ensure/compact/contract/resolve) 17-file kernel
 ```
 
 ## 16 Curated Reference Cells
@@ -61,13 +61,13 @@ No private project files, no OS scheduled tasks—just a lean operations skeleto
 
 | Cell | Role & Highlights | Key Files |
 | :--- | :--- | :--- |
-| **`skills-creat`** | **Creator cell** with `check-host`, multi-root discovery deduplication, and the full 15-file `ensure`/`compact` template. | [lib/discovery.mjs](showcase-suites/skills-creat/lib/discovery.mjs) · [OKF: Host Discovery](showcase-suites/skills-creat/domain/okf/host-discovery.md) |
+| **`skills-creat`** | **Creator cell** with `check-host`, multi-root discovery deduplication, and the full 17-file v2.2 (`ensure`/`compact`/`contract`/`resolve`) template. | [lib/discovery.mjs](showcase-suites/skills-creat/lib/discovery.mjs) · [cell/lib/topology.mjs](showcase-suites/skills-creat/cell/lib/topology.mjs) |
 | **`no-negative-echo`** | **Reversible evolution benchmark** (upstream: [`yuxuan6426/no-negative-echo`](https://github.com/yuxuan6426/no-negative-echo)): OKF → gated rule → crash recovery → single-rule retract. | [domain/okf/paths.md](showcase-suites/no-negative-echo/domain/okf/paths.md) · [replay.mjs](showcase-suites/no-negative-echo/replay.mjs) |
 | **`agent-letters`** | **Engineering postmortem & case-bundle author** (upstream: [`yuxuan6426/agent-letters`](https://github.com/yuxuan6426/agent-letters) · [letters.yuxuan.wiki](https://letters.yuxuan.wiki)). | [domain/original/SKILL.md](showcase-suites/agent-letters/domain/original/SKILL.md) · [domain/adapter.mjs](showcase-suites/agent-letters/domain/adapter.mjs) |
 | **`blueprint-figure-svg`** | **Publication-grade pure-vector SVG diagrammer** with vector lint gates & 2× headless rendering—authored all `main` diagrams. | [Style Spec](showcase-suites/blueprint-figure-svg/domain/references/style-spec.md) · [lib/blueprint.mjs](showcase-suites/blueprint-figure-svg/domain/lib/blueprint.mjs) |
 | **`blueprint-pages-kit`** | **Zero-CDN Swiss Blueprint A2 product-site kit**—built and verified the [live interactive product site](https://yuxuan6426.github.io/eve-of-rsi/?lang=en). | [Story Spec](showcase-suites/blueprint-pages-kit/domain/references/product-story-spec.md) · [lib/site-audit.mjs](showcase-suites/blueprint-pages-kit/domain/lib/site-audit.mjs) |
 | **`grill-me`** | **Cross-harness structured design-interview cell** (explore first → 1 question/turn → `(Recommended)` → DAG brief compiler). | [Interview Protocol](showcase-suites/grill-me/domain/references/interview-protocol.md) · [lib/decision-tree.mjs](showcase-suites/grill-me/domain/lib/decision-tree.mjs) |
-| **`oss-launch-kit`** | **6-stage zero-to-launch open-source conductor** (5 hard preflight gates, SPDX license exactness, live smoke & social-copy CLIs). | [6-Stage Playbook](showcase-suites/oss-launch-kit/domain/references/six-stage-playbook.md) · [lib/launch-audit.mjs](showcase-suites/oss-launch-kit/domain/lib/launch-audit.mjs) |
+| **`oss-launch-kit`** | **6-stage zero-to-launch open-source conductor** (5 hard preflight gates, SPDX license exactness, live smoke & social-copy CLIs, and typed `consumes` contracts for `grill-me` & `blueprint-*`). | [domain/skill.json](showcase-suites/oss-launch-kit/domain/skill.json) · [lib/launch-audit.mjs](showcase-suites/oss-launch-kit/domain/lib/launch-audit.mjs) |
 
 ### 2. Scientific Computing & 3D Educational Visualization (3)
 
