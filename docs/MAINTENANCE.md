@@ -50,7 +50,7 @@ git -C $suite show --stat $learning.commit
 
 - **首发范围。** 可写 Windows 上的 WorkBuddy 和 Codex 技能接入、项目检查点、OKF 和规则验收。把正式入口的文件审计、真实 WorkBuddy 试验会话和几何画板独立案例各自标清。见 [兼容范围](COMPATIBILITY.md)。
 - **开源许可证。** 本项目采用 [Apache-2.0](../LICENSE) 开源协议，允许自由使用、修改与商业化，附带明确的专利授权与变更声明条款。
-- **发布载体。** 正式开源版本沿用已通过 `npm run verify` 与 `npm test` 验收的提交发布 GitHub Release（`v2.0.0`），写清依赖、最短演示、验证范围与兼容边界。
+- **发布载体。** 正式开源版本沿用已通过 `npm run verify` 与 `npm test` 验收的提交发布 GitHub Release（当前 **`v2.2.1`**，协议系列 `ASC 2.0`，与 `package.json` 及 Git Tag 严格一致），写清依赖、最短演示、验证范围与兼容边界。
 - **后续验收。** 优先补齐新版 WorkBuddy 正式入口的真实会话、不同 Windows 配置和受限终端的实测。自动准备系统工具、Miniconda 与外部专用软件仍需各自的安装来源和端到端证据。
 
 发布说明可复用 [项目简介](PROJECT.md)、[架构图](ARCHITECTURE.md) 和 [验收摘要](COMPATIBILITY.md)。对外案例优先使用仓库可复跑样例。准备公开原始现场材料时，应确认文件归属与公开范围。

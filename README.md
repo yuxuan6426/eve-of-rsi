@@ -11,10 +11,15 @@
 </p>
 
 <p align="center">
-  <img alt="ASC 2.0" src="https://img.shields.io/badge/Protocol-ASC%202.0-C2410C?style=flat-square" />
+  <img alt="Protocol ASC 2.0" src="https://img.shields.io/badge/Protocol-ASC%202.0-C2410C?style=flat-square" />
+  <img alt="Release v2.2.1" src="https://img.shields.io/badge/Release-v2.2.1-0F172A?style=flat-square" />
   <img alt="Cross-Harness" src="https://img.shields.io/badge/Harnesses-Codex%20%7C%20Antigravity%20%7C%20Claude%20Code%20%7C%20WorkBuddy-1E3A5F?style=flat-square" />
   <img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-0F172A?style=flat-square" />
   <img alt="Apache-2.0 License" src="https://img.shields.io/badge/License-Apache--2.0-334155?style=flat-square" />
+</p>
+
+<p align="center">
+  <sub><strong>版本与协议口径</strong>：协议系列名为 <code>ASC 2.0</code>（Autonomous Self-Growing Skill Cell 2.0），当前仓库发行版与 <code>package.json</code> / Git Tag 统一为 <strong><code>v2.2.1</code></strong>（含 v2.1 壳层自愈 Hook / <code>ensure</code> / 无损 <code>compact</code> 与 v2.2 版本化契约端口 / 零三角 DAG 门禁）。</sub>
 </p>
 
 ---
@@ -49,16 +54,17 @@
 这份 README 写给人类读懂产品价值与工作逻辑；真正动手部署、封装细胞或演练自进化闭环，只需把下面的 Prompt 直接贴给 **Codex / Antigravity / Claude Code / WorkBuddy / Cursor**（下方核心场景均附带对应 GitHub 路径链接的 AI-Native Prompt）：
 
 ```text
-请为我部署并体验「生生 · Eve of RSI（ASC 2.0）」自生长技能细胞环境。
+请为我部署并体验「生生 · Eve of RSI」（协议系列：ASC 2.0，当前发行版：v2.2.1）自生长技能细胞环境。
 
-【参考来源】
+【参考来源（对应 v2.2.1 主干与 Tag）】
 - 仓库主页：https://github.com/yuxuan6426/eve-of-rsi
+- 当前发行版：https://github.com/yuxuan6426/eve-of-rsi/releases/tag/v2.2.1
 - 正式规范：https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.md
 - 代理约定：https://github.com/yuxuan6426/eve-of-rsi/blob/main/AGENTS.md
 - Windows 指引：https://github.com/yuxuan6426/eve-of-rsi/blob/main/docs/WINDOWS.md
 
 【执行步骤】
-1. 核对本机具备 Node.js 24+、Git 与有效 Git 提交身份；克隆仓库并执行 npm run verify 确认环境就绪。
+1. 核对本机具备 Node.js 24+、Git 与有效 Git 提交身份；克隆仓库并核对 package.json 版本为 2.2.1（或最新主干），执行 npm run verify 确认环境就绪。
 2. 将 ASC_HARNESS 与 ASC_MODEL 设为本次实际 Harness 全称与完整模型名。
 3. 先明确区分「一次性体验」还是「长期正式部署」：
    - 一次性体验：在临时沙箱派生母细胞（skills-creat）与主心跳（hub），封装示例文本细胞（text-report），仅绑定临时宿主目录（不要写入正式 ~/.agents/skills），给我看生成的极简薄入口 SKILL.md（正文 1 行，含元信息共 7 行）并完成首轮心跳体检。
@@ -82,14 +88,14 @@
 核心工作逻辑只有四句话：
 1. **薄入口接入**：宿主只加载正文 1 行的极简 `SKILL.md`（含元信息与归属注释共 7 行 / ~200 字节）；命中任务时才按需读取细胞内的 `GUIDE.md`、`ASC-RUN.md` 与相关 OKF 经验。
 2. **双边界隔离**：细胞在自己的 `.local/` 锁环境与临时区里干活，绝不污染业务项目；业务项目干净持有输入、检查点（`.asc/tasks/`）与最终成品，随时支持跨会话、跨宿主 `resume`。
-3. **契约化组合与零三角拓扑门禁（v2.2）**：多细胞协作（`A + B + C = X`）一律在 `skill.json` 显式声明版本化 `exports / consumes`（`asc.<domain>.<cap>@<major>`），通过 `< 500B` 的 `asc.mjs contract` 极简契约卡与 `asc.mjs resolve` 白名单寻址（支持 `ASC_SUITE_MAP` 独立打包注入）协作；主心跳 `heartbeat.mjs graph` 与 `SessionStart` 钩子自动拦截路径硬编码穿透、循环依赖、传递三角（`C→A→B` 且 `C→B`）及开发态泄露。
+3. **契约化组合与零三角拓扑门禁（v2.2 / 当前 v2.2.1）**：多细胞协作（`A + B + C = X`）一律在 `skill.json` 显式声明版本化 `exports / consumes`（`asc.<domain>.<cap>@<major>`），通过 `< 500B` 的 `asc.mjs contract` 极简契约卡与 `asc.mjs resolve` 白名单寻址（支持 `ASC_SUITE_MAP` 独立打包注入）协作；主心跳 `heartbeat.mjs graph` 与 `SessionStart` 钩子自动拦截路径硬编码穿透、循环依赖、传递三角（`C→A→B` 且 `C→B`）及开发态泄露。
 4. **可逆自生长、壳层自愈与无损压缩**：三宿主壳层 Hook（`SessionStart` / `PostToolUse` / `Stop`）替代系统计划任务——启动零子进程自愈薄入口、报错恢复轮至多唤醒一次去重反刍；调用前 `ensure` 毫秒级放行或单细胞自愈；规则变更经 `queue` 入箱、通过全量验收才原子推进 `refs/asc/live` 且支持单条撤回；提交达阈值通过 `compact` 无损归档至 `history/INDEX.md` 并保持单根精简。
 
 <details>
 <summary><strong>AI-Native Prompt：把你现有的复杂工作流封装成跨宿主通用的第一颗自生长细胞</strong></summary>
 
 ```text
-请帮我按「生生 · Eve of RSI（ASC 2.0）」协议，把我当前项目的复杂能力封装成一颗跨 Harness 零偏移、极简薄入口的自生长技能细胞。
+请帮我按「生生 · Eve of RSI」（ASC 2.0 协议 · v2.2.1 发行版）规范，把我当前项目的复杂能力封装成一颗跨 Harness 零偏移、极简薄入口、带版本化契约声明的自生长技能细胞。
 
 【参考路径】
 - 领域包编写契约：https://github.com/yuxuan6426/eve-of-rsi/blob/main/creator/AUTHORING.md
@@ -109,7 +115,7 @@
 <summary><strong>AI-Native Prompt：演练一次「经验沉淀 → 门禁启用 → 单条撤回」可逆成长闭环</strong></summary>
 
 ```text
-请在我已部署的 ASC 2.0 技能细胞的一次性临时克隆中，完整演练「OKF 经验回流 → 规则候选门禁验证 → 原子切换 refs/asc/live → 单条撤回」。
+请在我已部署的「生生 · Eve of RSI」（ASC 2.0 · v2.2.1）技能细胞的一次性临时克隆中，完整演练「OKF 经验回流 → 规则候选门禁验证 → 原子切换 refs/asc/live → 单条撤回」。
 
 【参考路径】
 - 运行与经验回流说明：https://github.com/yuxuan6426/eve-of-rsi/blob/main/cell/ASC-RUN.md
@@ -128,7 +134,7 @@
 <summary><strong>AI-Native Prompt：审计并解耦多细胞组合拓扑（消除过度链接、路径穿透与传递三角）</strong></summary>
 
 ```text
-请按「生生 · Eve of RSI（ASC 2.0 v2.2）」契约与拓扑门禁规范，对我工作区内的多技能引用链路做全图解耦审计。
+请按「生生 · Eve of RSI」（ASC 2.0 协议 · v2.2.1 发行版）的契约与拓扑门禁规范，对我工作区内的多技能引用链路做全图解耦审计。
 
 【参考路径】
 - 契约与反过度链接正式规范：https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.md
@@ -152,9 +158,9 @@
 - **解耦多模态音视频与科学教学成片组群 · `media-evidence` + `video-voice` + `music-production` + `video-assembly` + `physanim`**（全链路教学视频案例见 [`teaching-experiment-video`](https://github.com/yuxuan6426/teaching-experiment-video)）：同族组群细胞各自管理独立 Conda/Python 锁环境，通过版本化 `exports / consumes` 契约与标准 48kHz WAV / 词级时间码工件协议接力；高阶教学动画细胞仅固化物理求解与接触帧动效 LoRA 增量，主心跳全图 DAG 门禁拦截任何跨仓路径穿透与传递三角，换宿主或单点升级均零击穿续跑。
 - **岗位定制一页简历与职业事实增长库 · [`yuchen486/targeted-resume`](https://github.com/yuchen486/targeted-resume)**：最直观地体现“数据边界干净 + 能力随日常持续生长”。个人履历与联系方式严格隔离在私有数据边界内，跨会话通过 `growth` 持续录入新成果并随时可撤回；每次投递按真实 JD 硬判据导出纯黑白 A4 单页 PDF 与离线 HTML，并强制通过文案审计（`audit:copy`）与 PDF 视觉检视（`inspect:pdf`）。
 
-## 生产参考工作区与生态联动（16 颗示范细胞）
+## 生产参考工作区与生态联动（17 颗示范细胞）
 
-独立分支 **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase)** 1:1 复刻脱敏后的真实工作区根目录（生产/开发态双台账隔离、全图契约 DAG 与零三角拓扑门禁 `topology.mjs`、三宿主事件驱动壳层 Hook `hooks/asc-hook.mjs`、跨宿主同名入口去重、规则故障恢复演练），内置 **16 颗**已升级至最新 v2.2（`ensure` / `compact` / `contract` / `resolve`）17 文件内核、开箱可浏览源码的实战细胞：
+独立分支 **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase)** 1:1 复刻脱敏后的真实工作区根目录（生产/开发态双台账隔离、全图契约 DAG 与零三角拓扑门禁 `topology.mjs`、三宿主事件驱动壳层 Hook `hooks/asc-hook.mjs`、跨宿主同名入口去重、规则故障恢复演练），内置 **17 颗**已升级至最新 `v2.2.1`（`ensure` / `compact` / `contract` / `resolve`）17 文件内核、开箱可浏览源码的实战细胞：
 
 - **元能力、发布与蓝图（7 颗）**：
   - **`skills-creat`**：造细胞的母细胞，内置 `check-host` 与跨宿主多发现根去重 `lib/discovery.mjs`；
@@ -171,17 +177,18 @@
 - **跨云 GPU 算力调度（2 颗）**：
   - **`inkstone-compute`**（上游：[`yuxuan6426/inkstone-compute`](https://github.com/yuxuan6426/inkstone-compute)）：书生·端砚 Intern Discovery 云盘管理、训练作业与开发机工作流；
   - **`moark-compute`**（上游：[`yuxuan6426/moark-compute`](https://github.com/yuxuan6426/moark-compute)）：模力方舟无浏览器 GPU 容器调度、SSH 执行与 SFTP 同步细胞。
-- **解耦多模态音视频与资料排版（4 颗）**：
+- **解耦多模态音视频与资料排版（5 颗）**：
   - **`media-evidence`**：参考媒体与本地视频拆解细胞（交付带精确时间码与来源核验的镜头拆解与素材清单）；
   - **`video-voice`**：旁白清单与语音时间戳合成细胞（生成 WAV 与精准字幕并支持已验收缓存重放）；
   - **`video-assembly`**：画面、旁白、配乐与字幕成片装配细胞（交付成片、时间线与解耦的剪映草稿计划）；
-  - **`exam-review-forge`**：多源课程资料到「一份两式（`.docx` + `.pdf`）」复习排版细胞（含五重离线硬门禁与纯净归档瘦身）。
+  - **`gemini-doc-typeset`**：独立多文体 Gemini 任务模式「一份两式（`.docx` + `.pdf`）」纯白无底纹排版封装原子细胞（内置讲义/论文/项目方案/通用四套预设，导出公开契约 `asc.doc.gemini-typeset-pack@1`）；
+  - **`exam-review-forge`**：多源课程资料复习流水线细胞（消费 `asc.doc.gemini-typeset-pack@1` 契约，保留课程扫描、双赛道题库聚类与纯黑白配图专属能力，实现零三角解耦）。
 
 <details>
-<summary><strong>AI-Native Prompt：一键冷启动 16 细胞生产参考工作区并体验壳层 Hook 与心跳自检</strong></summary>
+<summary><strong>AI-Native Prompt：一键冷启动 17 细胞生产参考工作区并体验壳层 Hook 与心跳自检</strong></summary>
 
 ```text
-请为我克隆并冷启动「生生 · Eve of RSI」的生产参考工作区分支（workspace-showcase），体验 16 颗独立细胞的主心跳巡检、壳层 Hook 自愈与规则故障恢复。
+请为我克隆并冷启动「生生 · Eve of RSI」（ASC 2.0 协议 · v2.2.1 发行版）的生产参考工作区分支（workspace-showcase），体验 17 颗独立细胞的主心跳巡检、契约拓扑门禁、壳层 Hook 自愈与规则故障恢复。
 
 【参考路径】
 - 分支主页与说明：https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.md
@@ -252,7 +259,7 @@ cat result.json
 <summary><strong>AI-Native Prompt：基于母版内核二次开发或贡献 PR</strong></summary>
 
 ```text
-请先阅读「生生 · Eve of RSI」母版的正式规范与维护约定，再协助我修改或扩展 ASC 2.0 内核。
+请先阅读「生生 · Eve of RSI」（ASC 2.0 协议 · v2.2.1 发行版）母版的正式规范与维护约定，再协助我修改或扩展 ASC 2.0 内核。
 
 【必读路径】
 - 维护约定：https://github.com/yuxuan6426/eve-of-rsi/blob/main/AGENTS.md

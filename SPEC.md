@@ -1,6 +1,6 @@
 # 生生 · Eve of RSI — ASC 2.0 正式规范
 
-> **简体中文** · [English](SPEC.en.md)
+> **简体中文** · [English](SPEC.en.md) · **协议系列**：`ASC 2.0` · **当前发行版**：`v2.2.1`（与 `package.json` 及 Git Tag `v2.2.1` 严格一致，含 v2.1 壳层 Hook / `ensure` / `compact` 与 v2.2 版本化契约端口 / 白名单 `resolve` / 全图零三角 DAG 门禁）
 
 **生生 · Eve of RSI** 以 **ASC 2.0（Autonomous Self-Growing Skill Cell，自主自生长技能细胞）** 作为核心能力单元，定义能独立部署、接受项目调用、积累经验并在验证门禁下自我演化的技能套件。本文规定可观察行为。目录、进程与文件格式给出本仓库的参考实现。
 

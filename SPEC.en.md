@@ -1,6 +1,6 @@
 # ShengSheng · Eve of RSI — ASC 2.0 Formal Specification
 
-> [简体中文](SPEC.md) · **English**
+> [简体中文](SPEC.md) · **English** · **Protocol Family**: `ASC 2.0` · **Current Release**: `v2.2.1` (strictly aligned with `package.json` and Git tag `v2.2.1`, including v2.1 shell hooks/`ensure`/`compact` and v2.2 versioned contract ports, allowlisted `resolve`, and anti-triangle workspace DAG gates)
 
 **ShengSheng · Eve of RSI** defines **ASC 2.0 (Autonomous Self-Growing Skill Cell)** as its core capability unit: a standalone, deployable, project-invocable skill suite that accumulates verified knowledge and evolves safely behind automated verification gates. This specification defines observable behavior; directory layouts, processes, and file formats describe this repository's reference implementation.
 

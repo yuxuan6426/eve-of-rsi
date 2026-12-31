@@ -11,10 +11,15 @@
 </p>
 
 <p align="center">
-  <img alt="ASC 2.0" src="https://img.shields.io/badge/Protocol-ASC%202.0-C2410C?style=flat-square" />
+  <img alt="Protocol ASC 2.0" src="https://img.shields.io/badge/Protocol-ASC%202.0-C2410C?style=flat-square" />
+  <img alt="Release v2.2.1" src="https://img.shields.io/badge/Release-v2.2.1-0F172A?style=flat-square" />
   <img alt="Cross-Harness" src="https://img.shields.io/badge/Harnesses-Codex%20%7C%20Antigravity%20%7C%20Claude%20Code%20%7C%20WorkBuddy-1E3A5F?style=flat-square" />
   <img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-0F172A?style=flat-square" />
   <img alt="Apache-2.0 License" src="https://img.shields.io/badge/License-Apache--2.0-334155?style=flat-square" />
+</p>
+
+<p align="center">
+  <sub><strong>Protocol vs. Release Versioning</strong>: The protocol family is <code>ASC 2.0</code> (Autonomous Self-Growing Skill Cell 2.0); the current repository release, <code>package.json</code>, and Git tag are unified at <strong><code>v2.2.1</code></strong> (including v2.1 shell hooks / <code>ensure</code> / lossless <code>compact</code> and v2.2 versioned contract ports / anti-triangle DAG gates).</sub>
 </p>
 
 ---
@@ -49,16 +54,17 @@ Use agents long enough and the rest piles up too: `SKILL.md` files bloat until s
 This README is written for humans to see the value and design; to try it hands-on, paste the prompt below straight into **Codex / Antigravity / Claude Code / WorkBuddy / Cursor** (every section below also provides a repo-linked AI-native prompt):
 
 ```text
-Please set up and walk me through "ShengSheng · Eve of RSI (ASC 2.0)" in an isolated sandbox.
+Please set up and walk me through "ShengSheng · Eve of RSI" (Protocol: ASC 2.0, Release: v2.2.1) in an isolated sandbox.
 
-[Reference Paths]
+[Reference Paths (aligned with v2.2.1 main & tag)]
 - Repository: https://github.com/yuxuan6426/eve-of-rsi
+- Release Tag: https://github.com/yuxuan6426/eve-of-rsi/releases/tag/v2.2.1
 - Formal Spec: https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.en.md
 - Agent Conventions: https://github.com/yuxuan6426/eve-of-rsi/blob/main/AGENTS.md
 - Windows Quickstart: https://github.com/yuxuan6426/eve-of-rsi/blob/main/docs/WINDOWS.en.md
 
 [Steps]
-1. Verify Node.js 24+, Git, and Git author config; clone the repo and run `npm run verify`.
+1. Verify Node.js 24+, Git, and Git author config; clone the repo, confirm package.json is 2.2.1 (or latest main), and run `npm run verify`.
 2. Set ASC_HARNESS and ASC_MODEL to your actual full harness and model names.
 3. Keep disposable trial sandboxes strictly separate from permanent production workspaces:
    - Disposable sandbox trial: derive `skills-creat` and `hub` in a temp folder, pack `text-report`, bind ONLY a trial host folder (never real `~/.agents/skills`), show me the ultra-thin `SKILL.md` stub (1 instruction line, 7 lines total), and run the first heartbeat pulse.
@@ -82,14 +88,14 @@ Please set up and walk me through "ShengSheng · Eve of RSI (ASC 2.0)" in an iso
 Four clear operating boundaries make the whole loop click:
 1. **Thin Entry, On-Demand Depth**: Hosts register only a tiny `SKILL.md` stub (1 instruction line, 7 lines / ~200 bytes total); full instructions (`GUIDE.md`, `ASC-RUN.md`) and matching OKF topics load only when triggered.
 2. **Isolated Cell Workspace vs. Clean Project**: Locked environments, temporary jobs, and write locks live inside each cell's `.local/`; user projects hold only inputs, `.asc/tasks/` checkpoints, and final deliverables for clean cross-session `resume`.
-3. **Contract-Typed Composition & Anti-Triangle DAG Gate (v2.2)**: Multi-cell workflows (`A + B + C = X`) declare versioned `exports / consumes` (`asc.<domain>.<cap>@<major>`) in `skill.json`, exchange `< 500B` `asc.mjs contract` cards, and locate providers through allowlisted `asc.mjs resolve` (with `ASC_SUITE_MAP` support for standalone zero-prereq bundles); `heartbeat.mjs graph` and `SessionStart` block hardcoded sibling paths, cycles, transitive triangles (`C→A→B` & `C→B`), and dev-suite leaks.
+3. **Contract-Typed Composition & Anti-Triangle DAG Gate (v2.2 / current v2.2.1)**: Multi-cell workflows (`A + B + C = X`) declare versioned `exports / consumes` (`asc.<domain>.<cap>@<major>`) in `skill.json`, exchange `< 500B` `asc.mjs contract` cards, and locate providers through allowlisted `asc.mjs resolve` (with `ASC_SUITE_MAP` support for standalone zero-prereq bundles); `heartbeat.mjs graph` and `SessionStart` block hardcoded sibling paths, cycles, transitive triangles (`C→A→B` & `C→B`), and dev-suite leaks.
 4. **Reversible Growth, Shell-Layer Self-Healing & Lossless Compaction**: Cross-host shell hooks (`SessionStart` / `PostToolUse` / `Stop`) replace OS scheduled tasks—silently healing stubs on startup and waking reflection at most once per error-recovery turn; pre-call `ensure` passes in milliseconds or auto-heals; queued rules clear full acceptance before atomically advancing `refs/asc/live`; `compact` losslessly archives epochs into `history/INDEX.md` to keep every cell's Git root lean.
 
 <details>
 <summary><strong>AI-Native Prompt: Package one of your complex workflows into a portable ASC cell</strong></summary>
 
 ```text
-Help me package a complex workflow from my current workspace into a portable, thin-entry ASC 2.0 self-growing skill cell.
+Help me package a complex workflow from my current workspace into a portable, thin-entry ASC 2.0 (v2.2.1) self-growing skill cell with versioned contract ports.
 
 [Reference Paths]
 - Domain Authoring Contract: https://github.com/yuxuan6426/eve-of-rsi/blob/main/creator/AUTHORING.md
@@ -109,7 +115,7 @@ Help me package a complex workflow from my current workspace into a portable, th
 <summary><strong>AI-Native Prompt: Drill reversible OKF learning & gated rule evolution</strong></summary>
 
 ```text
-Inside a disposable clone of my deployed ASC 2.0 cell, walk through one full loop of "OKF learn → gated rule proposal → atomic refs/asc/live switch → single-rule withdrawal".
+Inside a disposable clone of my deployed ASC 2.0 (v2.2.1) cell, walk through one full loop of "OKF learn → gated rule proposal → atomic refs/asc/live switch → single-rule withdrawal".
 
 [Reference Paths]
 - Runtime & Learning Contract: https://github.com/yuxuan6426/eve-of-rsi/blob/main/cell/ASC-RUN.md
@@ -128,7 +134,7 @@ Inside a disposable clone of my deployed ASC 2.0 cell, walk through one full loo
 <summary><strong>AI-Native Prompt: Audit &amp; decouple multi-cell topology (eliminate over-linking &amp; transitive triangles)</strong></summary>
 
 ```text
-Audit and decouple cross-skill dependencies in my ASC 2.0 v2.2 workspace so multi-cell workflows compose cleanly without over-linking.
+Audit and decouple cross-skill dependencies in my ASC 2.0 (v2.2.1) workspace so multi-cell workflows compose cleanly without over-linking.
 
 [Reference Paths]
 - Formal Contract & Topology Spec: https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.en.md
@@ -152,9 +158,9 @@ Simple prompts rarely expose why protocol-level isolation matters; complex, heav
 - **Decoupled Multimodal Media & Physics Animation Constellation · `media-evidence` + `video-voice` + `music-production` + `video-assembly` + `physanim`** (full teaching pipeline: [`teaching-experiment-video`](https://github.com/yuxuan6426/teaching-experiment-video)): Peer constellation cells isolate their locked Conda/Python runtimes and hand off strictly through versioned `exports / consumes` contracts and 48kHz PCM WAV / word-timestamp artifact protocols, while high-order practice cells encapsulate only domain-specific physics and foley deltas—guarded against path piercing and transitive triangles by the workspace DAG gate.
 - **Fact-Verified Single-Page Resume & Career Growth Ledger · [`yuchen486/targeted-resume`](https://github.com/yuchen486/targeted-resume)**: Shows clean data isolation paired with continuous personal growth. Private career facts stay strictly inside a local data boundary, grow across sessions via `growth` with instant revert, and compile tailored black-and-white A4 PDFs/HTML gated by `audit:copy` and `inspect:pdf`.
 
-## Reference Workspace & Ecosystem (16 Curated Cells)
+## Reference Workspace & Ecosystem (17 Curated Cells)
 
-The orphan branch **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md)** mirrors a real sanitized workspace root (production vs. dev-only registry isolation, workspace-wide contract DAG & anti-triangle gate `topology.mjs`, cross-host `hooks/asc-hook.mjs` replacing Windows scheduled tasks, multi-root host deduplication, and crash-recovery drill) with **16 browsable cells** upgraded to the latest v2.2 (`ensure` / `compact` / `contract` / `resolve`) 17-file kernel:
+The orphan branch **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md)** mirrors a real sanitized workspace root (production vs. dev-only registry isolation, workspace-wide contract DAG & anti-triangle gate `topology.mjs`, cross-host `hooks/asc-hook.mjs` replacing Windows scheduled tasks, multi-root host deduplication, and crash-recovery drill) with **17 browsable cells** upgraded to the latest `v2.2.1` (`ensure` / `compact` / `contract` / `resolve`) 17-file kernel:
 
 - **Meta, Release & Blueprint Engineering (7)**:
   - **`skills-creat`**: Creator cell with `check-host` and multi-root discovery deduplication (`lib/discovery.mjs`);
@@ -171,17 +177,18 @@ The orphan branch **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-
 - **Multi-Cloud GPU Compute Orchestration (2)**:
   - **`inkstone-compute`** (upstream: [`yuxuan6426/inkstone-compute`](https://github.com/yuxuan6426/inkstone-compute)): Intern Discovery cloud disk, training job submission, and dev-instance workflow;
   - **`moark-compute`** (upstream: [`yuxuan6426/moark-compute`](https://github.com/yuxuan6426/moark-compute)): Browserless Moark GPU container scheduling, SSH execution, and SFTP sync.
-- **Decoupled Multimodal Media & Study Publishing (4)**:
+- **Decoupled Multimodal Media & Document Publishing (5)**:
   - **`media-evidence`**: Reference media & local video breakdown cell delivering timecoded shot lists and sourced production specs;
   - **`video-voice`**: Narration script & speech-timestamp synthesis cell producing WAV audio, synced subtitles, and verified cache replay;
   - **`video-assembly`**: Footage, voiceover, BGM, and subtitle assembly cell delivering final video, timeline, and decoupled draft plans;
-  - **`exam-review-forge`**: Multi-source study materials to dual-format (`.docx` + `.pdf`) exam review publishing pipeline with 5 offline hard gates.
+  - **`gemini-doc-typeset`**: Standalone multi-preset Gemini Task Mode dual-format (`.docx` + `.pdf`) pure-white typesetting & offline gate cell (`handout`/`paper`/`spec`/`general`), exporting `asc.doc.gemini-typeset-pack@1`;
+  - **`exam-review-forge`**: Multi-source study materials pipeline consuming `asc.doc.gemini-typeset-pack@1` while keeping course scanning, dual-track clustering, and pure B&W figure checks cleanly decoupled.
 
 <details>
-<summary><strong>AI-Native Prompt: Cold-boot the 16-cell reference workspace with shell hooks & heartbeat</strong></summary>
+<summary><strong>AI-Native Prompt: Cold-boot the 17-cell reference workspace with shell hooks & heartbeat</strong></summary>
 
 ```text
-Clone and bootstrap the "ShengSheng · Eve of RSI" 16-cell reference workspace (`workspace-showcase`) to see shell-layer hooks, heartbeat self-check, and crash-safe rule recovery in action.
+Clone and bootstrap the "ShengSheng · Eve of RSI" (ASC 2.0 · v2.2.1) 17-cell reference workspace (`workspace-showcase`) to see contract DAG gates, shell-layer hooks, heartbeat self-check, and crash-safe rule recovery in action.
 
 [Reference Paths]
 - Branch Guide: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md
@@ -252,7 +259,7 @@ You will see the tiny `SKILL.md` stub (1 instruction line, 7 lines total with fr
 <summary><strong>AI-Native Prompt: Extend or contribute to the ASC 2.0 core template</strong></summary>
 
 ```text
-Read the specification and maintenance conventions of "ShengSheng · Eve of RSI" before helping me extend the ASC 2.0 kernel.
+Read the specification and maintenance conventions of "ShengSheng · Eve of RSI" (ASC 2.0 · v2.2.1) before helping me extend the ASC 2.0 kernel.
 
 [Required Reading]
 - Agent Conventions: https://github.com/yuxuan6426/eve-of-rsi/blob/main/AGENTS.md

@@ -30,9 +30,9 @@
 
 迁移工具从技能入口提取指南路径，兼容旧入口和新版说明。用上一次母版提交生成的文本套件完成独立克隆、入口修复和领域验收。
 
-## 2026-12-31 v2.2 契约组合与反过度链接拓扑门禁复验
+## 2026-12-31 v2.2 / v2.2.1 契约组合、反过度链接门禁与版本口径对齐复验
 
-新增 [契约与拓扑门禁用例](../test/topology.test.mjs)，随 `npm run verify`（70 文件，核心母版 17 文件）与 `npm test`（16 项自动化用例全量通过）一并执行：
+新增 [契约与拓扑门禁用例](../test/topology.test.mjs)，并将 `package.json`、Git Tag、`SPEC.md`、`README.md`、架构 SVG、`gh-pages` 与 `workspace-showcase`（17 颗示范细胞，新增 `gemini-doc-typeset` 并与 `exam-review-forge` 完成 `asc.doc.gemini-typeset-pack@1` 契约解耦）统一对齐至 **`v2.2.1`**，随 `npm run verify`（70 文件，核心母版 17 文件）与 `npm test`（16 项自动化用例全量通过）一并执行：
 
 1. **契约卡片与单细胞边界**：验证 `exports / consumes` 版本化契约格式、`asc.mjs contract` 输出严格小于 500 字节，并在 `pack` 阶段阻断硬编码跨仓工作区路径、越界相对路径与脐带式 `probeSuite` 耦合。
 2. **白名单能力寻址**：验证 `asc.mjs resolve` 拒绝未在 `consumes` 声明的越权调用，支持 `ASC_SUITE_MAP` 零前置打包寻址与生产台账解析，永不读取 `registry-dev.json`。
