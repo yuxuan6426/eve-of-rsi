@@ -25,19 +25,20 @@
 
 Suppose you spend an evening getting a multi-step pipeline working inside Codex and package it with Codex's own skill builder. Tomorrow you switch to Antigravity, Claude Code, or WorkBuddy. Even if the new harness can read your prose, **it does not interpret the workflow under the same execution contract**—one misunderstood step silently derails the whole run.
 
-Use agents long enough and the rest piles up too: `SKILL.md` files bloat until system context chokes before work even starts; skill scripts tangle with user repos and fight over Python/Node runtimes; hard-won fixes vanish when a chat closes; and letting an agent rewrite its own prompts risks breaking yesterday's working workflow.
+Use agents long enough and the rest piles up too: `SKILL.md` files bloat until system context chokes before work even starts; skill scripts tangle with user repos and fight over Python/Node runtimes; hard-won fixes vanish when a chat closes; letting an agent rewrite its own prompts risks breaking yesterday's working workflow; and once multiple skills start collaborating (`A` calls `B`, then `C` copies `A`'s chain and hard-links both `A` and `B`), your skill library tangles into a brittle spiderweb where changing one tool breaks three downstream workflows.
 
-**ShengSheng · Eve of RSI** (powered by **ASC 2.0 · Autonomous Self-Growing Skill Cell**) solves all five problems at once—turning complex capabilities into standalone, self-contained, safely growing, self-healing **Git skill cells** that bring calm predictability back to human-agent work.
+**ShengSheng · Eve of RSI** (powered by **ASC 2.0 · Autonomous Self-Growing Skill Cell**) solves all six problems at once—turning complex capabilities into standalone, contract-typed, safely growing, self-healing **Git skill cells** that bring calm predictability back to human-agent work.
 
-## Why Use ShengSheng? Five Concrete Benefits
+## Why Use ShengSheng? Six Concrete Benefits
 
 | The Pain You Hit Today | How ShengSheng (ASC 2.0) Solves It | What You Gain Immediately |
 | :--- | :--- | :--- |
 | **1. Switching harnesses drifts complex workflows** | Moves steps, I/O contracts, locked runtimes, and acceptance checks out of fragile prose into one deterministic protocol & CLI | **Pack once, run identically everywhere**: a complex cell built in Codex runs under the exact same contract in Antigravity, Claude Code, or WorkBuddy—no guessing |
 | **2. `SKILL.md` bloats and eats your context window** | Registers only an **ultra-thin stub** into any host skills folder (1 instruction line, 7 lines / ~200 bytes total with frontmatter & owner tag) | **Zero always-on context bloat**: install dozens of cells without dulling the model; `GUIDE.md`, runtime rules, and relevant OKF notes load strictly on demand |
-| **3. Dependency clashes, hardcoded path leaks & messy repos** | **Isolated cell workspaces vs. clean projects**; v2.2 adds versioned contract ports (`contract` / `resolve`) & workspace DAG gates (`heartbeat graph`) | **Spotless repos, zero cross-suite piercing, instant migration**: peer cells compose strictly through allowlisted contracts (blocking cycles, triangles & hardcoded paths) and cold-boot anywhere from Git |
+| **3. Dependency clashes & messy project folders** | **Cell runs in its own workspace; project owns only work files**: locked runtimes, scratch jobs, and write locks live inside the cell's `.local/` | **Clean repos, zero secret leaks, instant machine migration**: projects stay spotless with inputs, checkpoints, and deliverables; clone any cell repo on a new machine to cold-boot |
 | **4. Lessons vanish overnight; edits break old runs** | Post-verification reflection commits proven fixes into cell-owned **OKF knowledge**; behavioral rules must clear full domain tests before atomic activation | **Real compounding growth that stays reversible**: knowledge transfers across sessions and harnesses; failing rules never ship; any single rule can be retracted while in-flight tasks stay pinned |
 | **5. Broken entries, bloated history & intrusive OS cron jobs** | **Event-driven shell hooks ([asc-hook.mjs](hub/asc-hook.mjs)) + sub-10ms `ensure` + lossless `compact`**, completely retiring OS scheduled tasks | **Zero background daemons, millisecond self-healing, bounded Git roots**: `SessionStart` heals drifted stubs with zero subprocesses; `Stop` nudges deduplicated reflection only on error-recovery turns; `compact` archives epochs losslessly into `history/epoch-NNN.jsonl` |
+| **6. Multi-skill composition tangles into a brittle spiderweb** | **Versioned `exports / consumes` contracts + `< 500B` contract cards + allowlisted `resolve` + workspace DAG gate** ([topology.mjs](cell/lib/topology.mjs) / [resolve.mjs](cell/lib/resolve.mjs)) | **Compose cells like clean chips without coupling**: high-order cells keep only pure domain deltas instead of copying transport stacks or piercing sibling paths; `heartbeat.mjs graph` blocks cycles, transitive triangles (`C→A→B` & `C→B`), and dev leaks while `ASC_SUITE_MAP` enables zero-prereq bundling |
 
 ## AI-Native One-Click Entry (Paste into Any Coding Agent)
 
@@ -74,10 +75,11 @@ Please set up and walk me through "ShengSheng · Eve of RSI (ASC 2.0)" in an iso
 
 > Even the Swiss blueprint banners and architecture diagrams on this page were produced by [`blueprint-figure-svg`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/blueprint-figure-svg)—a standalone cell we packed mid-session, bound once into `~/.agents/skills`, and immediately shared across Codex and Antigravity via the same ultra-thin entry.
 
-Three clear operating boundaries make the whole loop click:
+Four clear operating boundaries make the whole loop click:
 1. **Thin Entry, On-Demand Depth**: Hosts register only a tiny `SKILL.md` stub (1 instruction line, 7 lines / ~200 bytes total); full instructions (`GUIDE.md`, `ASC-RUN.md`) and matching OKF topics load only when triggered.
-2. **Isolated Workspaces & Contract DAG Topology (v2.2)**: Locked environments and temp jobs live inside each cell's `.local/`; cross-cell composition runs strictly through versioned `exports / consumes` contracts and allowlisted resolution (`asc.mjs contract` / `resolve`) guarded by `heartbeat.mjs graph` against cycles, triangles, and path piercing.
-3. **Reversible Growth, Shell-Layer Self-Healing & Lossless Compaction**: Cross-host shell hooks (`SessionStart` / `PostToolUse` / `Stop`) replace OS scheduled tasks—silently healing stubs on startup and waking reflection at most once per error-recovery turn; pre-call `ensure` passes in milliseconds or auto-heals; queued rules clear full acceptance before atomically advancing `refs/asc/live`; `compact` losslessly archives epochs into `history/INDEX.md` to keep every cell's Git root lean.
+2. **Isolated Cell Workspace vs. Clean Project**: Locked environments, temporary jobs, and write locks live inside each cell's `.local/`; user projects hold only inputs, `.asc/tasks/` checkpoints, and final deliverables for clean cross-session `resume`.
+3. **Contract-Typed Composition & Anti-Triangle DAG Gate (v2.2)**: Multi-cell workflows (`A + B + C = X`) declare versioned `exports / consumes` (`asc.<domain>.<cap>@<major>`) in `skill.json`, exchange `< 500B` `asc.mjs contract` cards, and locate providers through allowlisted `asc.mjs resolve` (with `ASC_SUITE_MAP` support for standalone zero-prereq bundles); `heartbeat.mjs graph` and `SessionStart` block hardcoded sibling paths, cycles, transitive triangles (`C→A→B` & `C→B`), and dev-suite leaks.
+4. **Reversible Growth, Shell-Layer Self-Healing & Lossless Compaction**: Cross-host shell hooks (`SessionStart` / `PostToolUse` / `Stop`) replace OS scheduled tasks—silently healing stubs on startup and waking reflection at most once per error-recovery turn; pre-call `ensure` passes in milliseconds or auto-heals; queued rules clear full acceptance before atomically advancing `refs/asc/live`; `compact` losslessly archives epochs into `history/INDEX.md` to keep every cell's Git root lean.
 
 <details>
 <summary><strong>AI-Native Prompt: Package one of your complex workflows into a portable ASC cell</strong></summary>
@@ -118,17 +120,37 @@ Inside a disposable clone of my deployed ASC 2.0 cell, walk through one full loo
 
 </details>
 
+<details>
+<summary><strong>AI-Native Prompt: Audit &amp; decouple multi-cell topology (eliminate over-linking &amp; transitive triangles)</strong></summary>
+
+```text
+Audit and decouple cross-skill dependencies in my ASC 2.0 v2.2 workspace so multi-cell workflows compose cleanly without over-linking.
+
+[Reference Paths]
+- Formal Contract & Topology Spec: https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.en.md
+- Topology & Blast-Radius Engine: https://github.com/yuxuan6426/eve-of-rsi/blob/main/cell/lib/topology.mjs
+- Allowlisted Capability Resolver: https://github.com/yuxuan6426/eve-of-rsi/blob/main/cell/lib/resolve.mjs
+- Domain Manifest Authoring Guide: https://github.com/yuxuan6426/eve-of-rsi/blob/main/creator/AUTHORING.md
+
+[Requirements]
+1. Scan every cell for hardcoded sibling paths, relative cross-suite escapes, duplicated transport stacks, or undeclared links.
+2. Promote reusable foundations into explicit `exports` (`asc.<domain>.<cap>@<major>`) with `< 500B` `asc.mjs contract` cards; keep high-order cells to pure domain deltas resolving providers via allowlisted `consumes` + `asc.mjs resolve` (compatible with `ASC_SUITE_MAP`).
+3. Run `node heartbeat.mjs graph` and `node heartbeat.mjs run` to verify zero cycles, zero transitive triangles (`C→A→B` & `C→B`), zero undeclared edges, and zero dev-registry leaks, then output the Mermaid DAG and blast radius.
+```
+
+</details>
+
 ## Three Real-World Complex Workflow Practices
 
 Simple prompts rarely expose why protocol-level isolation matters; complex, heavy-dependency, multi-stage production pipelines do:
 
-- **Branded Office Bot Forge · [`yuxuan6426/asc-bot-forge`](https://github.com/yuxuan6426/asc-bot-forge)**: Itself a standalone ASC 2.0 cell repository packaging a neutral-white office starter, 5 layout archetypes, WCAG contrast gates, git-free portable runners, and a 7-dimension zero-leak Windows installer builder.
+- **Branded Office Bot Forge · [`yuxuan6426/asc-bot-forge`](https://github.com/yuxuan6426/asc-bot-forge)**: Itself a standalone ASC 2.0 cell repository packaging OpenMausBot overlays, a 1+12 local & Chinese LLM matrix, Web/Desktop confined MCP, automatic `ASC_SUITE_MAP` zero-prereq multi-suite contract injection, and bundle zero-leak auditing.
 - **Decoupled Multimodal Media & Physics Animation Constellation · `media-evidence` + `video-voice` + `music-production` + `video-assembly` + `physanim`** (full teaching pipeline: [`teaching-experiment-video`](https://github.com/yuxuan6426/teaching-experiment-video)): Peer constellation cells isolate their locked Conda/Python runtimes and hand off strictly through versioned `exports / consumes` contracts and 48kHz PCM WAV / word-timestamp artifact protocols, while high-order practice cells encapsulate only domain-specific physics and foley deltas—guarded against path piercing and transitive triangles by the workspace DAG gate.
 - **Fact-Verified Single-Page Resume & Career Growth Ledger · [`yuchen486/targeted-resume`](https://github.com/yuchen486/targeted-resume)**: Shows clean data isolation paired with continuous personal growth. Private career facts stay strictly inside a local data boundary, grow across sessions via `growth` with instant revert, and compile tailored black-and-white A4 PDFs/HTML gated by `audit:copy` and `inspect:pdf`.
 
 ## Reference Workspace & Ecosystem (16 Curated Cells)
 
-The orphan branch **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md)** mirrors a real sanitized workspace root (production vs. dev-only registry isolation, cross-host `hooks/asc-hook.mjs` replacing Windows scheduled tasks, multi-root host deduplication, and crash-recovery drill) with **16 browsable cells** upgraded to the latest `ensure` / `compact` kernel:
+The orphan branch **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md)** mirrors a real sanitized workspace root (production vs. dev-only registry isolation, workspace-wide contract DAG & anti-triangle gate `topology.mjs`, cross-host `hooks/asc-hook.mjs` replacing Windows scheduled tasks, multi-root host deduplication, and crash-recovery drill) with **16 browsable cells** upgraded to the latest v2.2 (`ensure` / `compact` / `contract` / `resolve`) 17-file kernel:
 
 - **Meta, Release & Blueprint Engineering (7)**:
   - **`skills-creat`**: Creator cell with `check-host` and multi-root discovery deduplication (`lib/discovery.mjs`);
@@ -195,7 +217,9 @@ cd "$demo_dir"
 node skills-creat/asc.mjs pack --source skills-creat/example --out text-report "${actor[@]}"
 node text-report/asc.mjs bind --host ./host-skills
 cat ./host-skills/text-report/SKILL.md
+node text-report/asc.mjs contract
 node hub/heartbeat.mjs register --suite ./text-report
+node hub/heartbeat.mjs graph
 node hub/heartbeat.mjs run
 
 # 3. Plan a project task → pause at checkpoint → resume from another terminal

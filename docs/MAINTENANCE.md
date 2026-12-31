@@ -9,6 +9,7 @@
 | 单个领域的工具、经验和规则 | 对应领域源包或已部署独立套件 | 按领域用例复验，记录真实的输出和条件 |
 | 心跳与壳层 Hook | [心跳实现](../hub/heartbeat.mjs) · [壳层 Hook](../hub/asc-hook.mjs) · [工作区说明](../hub/README.md) | 检查单套件失败隔离、薄入口静默自愈、报错唤醒反刍与非循环门禁 |
 | 调用前自检与历史压缩 | [ensure 实现](../cell/lib/ensure.mjs) · [compact 实现](../cell/lib/compact.mjs) | 核对毫秒级快路径、慢路径自愈、无损归档 SHA-256 与 `refs/asc/live` 原子切换 |
+| 契约组合、白名单寻址与反过度链接拓扑门禁 | [拓扑门禁](../cell/lib/topology.mjs) · [能力寻址](../cell/lib/resolve.mjs) · [心跳全图检查](../hub/heartbeat.mjs) | 核对 `< 500B` 契约卡片、硬编码/越界路径拦截、`ASC_SUITE_MAP` 零前置寻址、DAG 环路/传递三角与开发态泄露门禁 |
 | 任务进度、输入与结果 | 发起任务的业务项目 | 从项目记录和固定版本重放 |
 | 文档、公开兼容范围和案例 | [项目说明](PROJECT.md) · [验收记录](VERIFICATION.md) · [发布证据](COMPATIBILITY.md) | 复跑示例，对照提交、日志和测试，逐项更新证据 |
 

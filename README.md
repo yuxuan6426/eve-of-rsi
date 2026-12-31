@@ -25,19 +25,20 @@
 
 今天你花了一整晚在 Codex 里跑通了一条复杂工作流，顺手让它封装成一个 Skill；明天你切换到 Antigravity、Claude Code 或 WorkBuddy 想复用它，问题立刻暴露——它原本不是按这套宿主写的，就算新模型勉强读懂了自然语言说明，**只要有一处步骤理解偏移，整条复杂链路就会悄无声息地跑歪**。
 
-更糟的是，用得越久，烦恼越密：技能装多了，`SKILL.md` 越写越长，还没开工就把系统上下文塞爆；技能脚本和业务项目搅在一起，依赖互相打架；昨晚踩平的坑，今早换个对话又重踩一遍；想让 AI 自己迭代技能，又怕它随手改坏昨天好好的流程。
+更糟的是，用得越久，烦恼越密：技能装多了，`SKILL.md` 越写越长，还没开工就把系统上下文塞爆；技能脚本和业务项目搅在一起，依赖互相打架；昨晚踩平的坑，今早换个对话又重踩一遍；想让 AI 自己迭代技能，又怕它随手改坏昨天好好的流程；而当多个技能开始串联协作（`A` 引用 `B`，`C` 照抄 `A` 的链路把 `A` 和 `B` 一块绑死），整套技能体系更会迅速退化成牵一发崩全身的蜘蛛网。
 
-**「生生 · Eve of RSI」**（底层协议 **ASC 2.0 · Autonomous Self-Growing Skill Cell**）就是为彻底解决这五个真实痛点而设计的——把每一项复杂能力封装成独立运转、自带边界、会安全成长、也会自我修复的 **Git 技能细胞**，在 **RSI 前夜**，把秩序与平静还给长期和 AI 共事的人。
+**「生生 · Eve of RSI」**（底层协议 **ASC 2.0 · Autonomous Self-Growing Skill Cell**）就是为彻底解决这六个真实痛点而设计的——把每一项复杂能力封装成独立运转、自带边界、契约清晰、会安全成长、也会自我修复的 **Git 技能细胞**，在 **RSI 前夜**，把秩序与平静还给长期和 AI 共事的人。
 
-## 为什么要用生生？你能直接获得的 5 个好处
+## 为什么要用生生？你能直接获得的 6 个好处
 
 | 你正在被折磨的问题 | 生生（ASC 2.0）怎么解决 | 用了之后带来的实际好处 |
 | :--- | :--- | :--- |
 | **1. 换个 Harness 就跑偏** | 把步骤、输入输出契约、环境与验收抽离出提示词，固化进统一协议与独立细胞 CLI | **一次封装，全宿主同义执行**：Codex 封好的复杂技能，切到 Antigravity / Claude Code / WorkBuddy 走同一套协议，绝不靠模型临场猜意图 |
 | **2. `SKILL.md` 越写越长，塞爆上下文** | 注册到任何宿主目录的永远只有**极简薄入口**（正文仅 1 行指令，含元信息与归属标记共 7 行 / ~200 字节） | **常驻零负担、按需逐层加载**：平时几乎不占 Token；只有真正命中任务时，才按需展开 `GUIDE.md`、运行说明与相关经验，装几十个技能依然不降智 |
-| **3. 依赖打架、硬路径穿仓、弄脏业务项目** | **套件内跑工作区，业务留在项目**；v2.2 新增版本化契约端口（`contract` / `resolve`）与工作区全图 DAG 门禁（`heartbeat graph`） | **目录极度干净、跨仓零穿透、迁机秒复现**：删改项目不伤技能，多细胞按契约接力拒绝硬路径与传递三角，换台电脑克隆细胞仓即可冷启动 |
+| **3. 依赖打架、临时文件弄脏业务项目** | **套件内跑工作区，业务留在项目**：运行环境、临时作业与写锁隔离在细胞内部 `.local/`，项目只放输入、检查点与成品 | **目录极度干净、隐私绝不混入、迁机秒复现**：删改项目不伤技能，升级技能不脏项目；不同技能的 Python / Node 依赖互不冲突，换台电脑克隆细胞仓即可冷启动 |
 | **4. 教过的坑明天忘，改了又怕改坏** | 验收通过后自动把有效方法写进细胞自有 **OKF 经验库**；想改变行为的新规则须先闯过全量验收门禁再原子启用 | **能力真的越用越强，且随时可逆**：经验跨会话跨宿主复用；规则不通过门禁绝不上线，上线后可随时单条撤回，且正在跑的旧任务不受影响 |
 | **5. 入口漂移、历史膨胀、计划任务像病毒** | **事件驱动壳层 Hook（[asc-hook.mjs](hub/asc-hook.mjs)）+ 调用前 `ensure` + 无损历史压缩 `compact`**，彻底告别系统计划任务 | **零底层常驻、毫秒级自愈、轻盈可回溯**：会话启动零子进程静默修复薄入口，报错恢复轮单次去重反刍；提交数达阈值自动无损归档至 `history/epoch-NNN.jsonl` 并瘦身 Git 根 |
+| **6. 多技能组合变成“蜘蛛网”过度链接** | **版本化 `exports / consumes` 契约 + `< 500B` 契约卡 + `resolve` 白名单寻址 + 全图 DAG 门禁**（[topology.mjs](cell/lib/topology.mjs) / [resolve.mjs](cell/lib/resolve.mjs)） | **像高内聚芯片一样自由插拔组合**：高阶细胞只写本领域纯 LoRA 增量，不复制下层网关或写死跨仓路径；`heartbeat.mjs graph` 自动阻断环路、传递三角（`C→A→B` 且 `C→B`）与开发态泄露，还支持 `ASC_SUITE_MAP` 零前置打包分发 |
 
 ## AI-Native 一键接入（复制给任意 Coding Agent）
 
@@ -74,10 +75,11 @@
 
 > 连你此刻看到的整套瑞士蓝图头图与架构图，也是我们在打磨这份仓库时当场封装出的独立细胞 [`blueprint-figure-svg`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/blueprint-figure-svg) 自举生成并经 2× 无头渲染审校完成的——注册进 `~/.agents/skills` 后，Codex 与 Antigravity 共享同一份极简薄入口，立刻可用。
 
-核心工作逻辑只有三句话：
+核心工作逻辑只有四句话：
 1. **薄入口接入**：宿主只加载正文 1 行的极简 `SKILL.md`（含元信息与归属注释共 7 行 / ~200 字节）；命中任务时才按需读取细胞内的 `GUIDE.md`、`ASC-RUN.md` 与相关 OKF 经验。
-2. **双边界隔离与契约拓扑（v2.2）**：细胞在自己的 `.local/` 锁环境与临时区里干活，跨细胞协作只走版本化 `exports / consumes` 契约与白名单解析器（`asc.mjs contract` / `resolve`），由 `heartbeat.mjs graph` 全图 DAG 门禁拦截循环依赖、传递三角与跨仓硬路径；业务项目只留输入、检查点与成品。
-3. **可逆自生长、壳层自愈与无损压缩**：三宿主壳层 Hook（`SessionStart` / `PostToolUse` / `Stop`）替代系统计划任务——启动零子进程自愈薄入口、报错恢复轮至多唤醒一次去重反刍；调用前 `ensure` 毫秒级放行或单细胞自愈；规则变更经 `queue` 入箱、通过全量验收才原子推进 `refs/asc/live` 且支持单条撤回；提交达阈值通过 `compact` 无损归档至 `history/INDEX.md` 并保持单根精简。
+2. **双边界隔离**：细胞在自己的 `.local/` 锁环境与临时区里干活，绝不污染业务项目；业务项目干净持有输入、检查点（`.asc/tasks/`）与最终成品，随时支持跨会话、跨宿主 `resume`。
+3. **契约化组合与零三角拓扑门禁（v2.2）**：多细胞协作（`A + B + C = X`）一律在 `skill.json` 显式声明版本化 `exports / consumes`（`asc.<domain>.<cap>@<major>`），通过 `< 500B` 的 `asc.mjs contract` 极简契约卡与 `asc.mjs resolve` 白名单寻址（支持 `ASC_SUITE_MAP` 独立打包注入）协作；主心跳 `heartbeat.mjs graph` 与 `SessionStart` 钩子自动拦截路径硬编码穿透、循环依赖、传递三角（`C→A→B` 且 `C→B`）及开发态泄露。
+4. **可逆自生长、壳层自愈与无损压缩**：三宿主壳层 Hook（`SessionStart` / `PostToolUse` / `Stop`）替代系统计划任务——启动零子进程自愈薄入口、报错恢复轮至多唤醒一次去重反刍；调用前 `ensure` 毫秒级放行或单细胞自愈；规则变更经 `queue` 入箱、通过全量验收才原子推进 `refs/asc/live` 且支持单条撤回；提交达阈值通过 `compact` 无损归档至 `history/INDEX.md` 并保持单根精简。
 
 <details>
 <summary><strong>AI-Native Prompt：把你现有的复杂工作流封装成跨宿主通用的第一颗自生长细胞</strong></summary>
@@ -118,17 +120,37 @@
 
 </details>
 
+<details>
+<summary><strong>AI-Native Prompt：审计并解耦多细胞组合拓扑（消除过度链接、路径穿透与传递三角）</strong></summary>
+
+```text
+请按「生生 · Eve of RSI（ASC 2.0 v2.2）」契约与拓扑门禁规范，对我工作区内的多技能引用链路做全图解耦审计。
+
+【参考路径】
+- 契约与反过度链接正式规范：https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.md
+- 拓扑门禁与爆炸半径分析实现：https://github.com/yuxuan6426/eve-of-rsi/blob/main/cell/lib/topology.mjs
+- 白名单能力寻址器实现：https://github.com/yuxuan6426/eve-of-rsi/blob/main/cell/lib/resolve.mjs
+- 领域包契约声明约定：https://github.com/yuxuan6426/eve-of-rsi/blob/main/creator/AUTHORING.md
+
+【要求】
+1. 扫描所有套件是否存在写死兄弟套件绝对/越界相对路径、复制底层网关代码或隐式串联引用。
+2. 将底层可复用基座沉淀为显式 exports（asc.<domain>.<cap>@<major>），确保每颗细胞的 asc.mjs contract 输出严格 < 500 字节；高阶细胞仅保留本领域纯 LoRA 增量，并通过 consumes 白名单 + asc.mjs resolve（兼容 ASC_SUITE_MAP 零前置分发）寻址。
+3. 运行 node heartbeat.mjs graph 与 node heartbeat.mjs run，确认零环路、零传递三角（C→A→B 且 C→B）、零未声明隐式边与零开发态套件泄露，并输出 Mermaid 契约依赖图与各基座细胞的爆炸半径。
+```
+
+</details>
+
 ## 三个真实复杂任务的最佳实践
 
 简单问答看不出这套协议的威力，真正体现差距的是**重依赖、多步骤、绝不能中途跑偏或弄丢进度**的真实复杂任务：
 
-- **品牌化桌面办公 Bot 工坊 · [`yuxuan6426/asc-bot-forge`](https://github.com/yuxuan6426/asc-bot-forge)**：本身即独立的 ASC 2.0 细胞仓库，把纯白无色偏母版、5 套差异化布局原型、WCAG 对比度门禁、免 Git 便携运行器与 7 维零泄露 Windows 安装包封装固化进可重复验收的细胞工作流，实现「开发遵循 ASC 2.0，客户裸机安装即用」。
+- **品牌化桌面办公 Bot 工坊 · [`yuxuan6426/asc-bot-forge`](https://github.com/yuxuan6426/asc-bot-forge)**：本身即独立的 ASC 2.0 细胞仓库，把 OpenMausBot 二次开发、1+12 模型矩阵、双端受限 MCP、多套件 `ASC_SUITE_MAP` 零前置契约注入与安装包零泄露扫描固化进可重复验收的细胞工作流，实现「开发遵循 ASC 2.0，客户裸机安装即用」。
 - **解耦多模态音视频与科学教学成片组群 · `media-evidence` + `video-voice` + `music-production` + `video-assembly` + `physanim`**（全链路教学视频案例见 [`teaching-experiment-video`](https://github.com/yuxuan6426/teaching-experiment-video)）：同族组群细胞各自管理独立 Conda/Python 锁环境，通过版本化 `exports / consumes` 契约与标准 48kHz WAV / 词级时间码工件协议接力；高阶教学动画细胞仅固化物理求解与接触帧动效 LoRA 增量，主心跳全图 DAG 门禁拦截任何跨仓路径穿透与传递三角，换宿主或单点升级均零击穿续跑。
 - **岗位定制一页简历与职业事实增长库 · [`yuchen486/targeted-resume`](https://github.com/yuchen486/targeted-resume)**：最直观地体现“数据边界干净 + 能力随日常持续生长”。个人履历与联系方式严格隔离在私有数据边界内，跨会话通过 `growth` 持续录入新成果并随时可撤回；每次投递按真实 JD 硬判据导出纯黑白 A4 单页 PDF 与离线 HTML，并强制通过文案审计（`audit:copy`）与 PDF 视觉检视（`inspect:pdf`）。
 
 ## 生产参考工作区与生态联动（16 颗示范细胞）
 
-独立分支 **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase)** 1:1 复刻脱敏后的真实工作区根目录（生产/开发态双台账隔离、三宿主事件驱动壳层 Hook `hooks/asc-hook.mjs`、跨宿主同名入口去重、规则故障恢复演练），内置 **16 颗**已升级至最新 `ensure` / `compact` 内核、开箱可浏览源码的实战细胞：
+独立分支 **[`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase)** 1:1 复刻脱敏后的真实工作区根目录（生产/开发态双台账隔离、全图契约 DAG 与零三角拓扑门禁 `topology.mjs`、三宿主事件驱动壳层 Hook `hooks/asc-hook.mjs`、跨宿主同名入口去重、规则故障恢复演练），内置 **16 颗**已升级至最新 v2.2（`ensure` / `compact` / `contract` / `resolve`）17 文件内核、开箱可浏览源码的实战细胞：
 
 - **元能力、发布与蓝图（7 颗）**：
   - **`skills-creat`**：造细胞的母细胞，内置 `check-host` 与跨宿主多发现根去重 `lib/discovery.mjs`；
@@ -195,7 +217,9 @@ cd "$demo_dir"
 node skills-creat/asc.mjs pack --source skills-creat/example --out text-report "${actor[@]}"
 node text-report/asc.mjs bind --host ./host-skills
 cat ./host-skills/text-report/SKILL.md
+node text-report/asc.mjs contract
 node hub/heartbeat.mjs register --suite ./text-report
+node hub/heartbeat.mjs graph
 node hub/heartbeat.mjs run
 
 # 3. 发起项目任务 → 停在检查点 → 换终端续跑交付
