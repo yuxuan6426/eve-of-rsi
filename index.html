@@ -55,12 +55,14 @@
           </p>
           <div class="hero-actions">
             <button id="heroCopyBtn" class="btn btn-signal" type="button" data-i18n="heroCtaCopy">一键复制 AI-Native 接入 Prompt</button>
-            <a class="btn btn-outline" href="#anatomy" data-i18n="heroCtaExplore">体验 4 大工作逻辑 ↓</a>
+            <a class="btn btn-outline" href="#anatomy" data-i18n="heroCtaExplore">体验 5 大工作逻辑 ↓</a>
           </div>
           <div class="hero-links">
             <a href="https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase" target="_blank" rel="noreferrer" data-i18n="linkShowcase">16 细胞生产参考工作区 ↗</a>
             <span>·</span>
             <a href="https://github.com/yuxuan6426/eve-of-rsi/blob/main/SPEC.md" target="_blank" rel="noreferrer" data-i18n="linkSpec">ASC 2.0 正式规范 ↗</a>
+            <span>·</span>
+            <a href="https://github.com/yuxuan6426/eve-of-rsi/blob/main/cell/lib/topology.mjs" target="_blank" rel="noreferrer" data-i18n="linkTopo">契约与零三角门禁 ↗</a>
             <span>·</span>
             <a href="https://github.com/yuxuan6426/eve-of-rsi/blob/main/hub/asc-hook.mjs" target="_blank" rel="noreferrer" data-i18n="linkHook">三宿主壳层 Hook ↗</a>
           </div>
@@ -141,22 +143,26 @@ Read "&lt;cell-path&gt;/GUIDE.md" first. It loads the ASC runtime instructions a
           <p data-i18n="anatSub">点开下面 4 个真实场景，直观搞懂“为什么这样设计”以及“用了之后到底省了多少心”。</p>
         </div>
 
-        <div class="anat-tabs" role="tablist" aria-label="Four operating pillars">
+        <div class="anat-tabs" role="tablist" aria-label="Five operating pillars">
           <button class="anat-tab active" type="button" data-panel="portable">
             <span>01</span>
-            <strong data-i18n="tab1">跨宿主零偏移 &amp; 按需加载</strong>
+            <strong data-i18n="tab1">跨宿主同义与按需加载</strong>
           </button>
           <button class="anat-tab" type="button" data-panel="isolation">
             <span>02</span>
-            <strong data-i18n="tab2">套件内跑工作区，业务留项目</strong>
+            <strong data-i18n="tab2">套件与项目双边界隔离</strong>
+          </button>
+          <button class="anat-tab" type="button" data-panel="contracts">
+            <span>03</span>
+            <strong data-i18n="tab5">契约组合与零三角门禁</strong>
           </button>
           <button class="anat-tab" type="button" data-panel="growth">
-            <span>03</span>
-            <strong data-i18n="tab3">能力安全成长 &amp; 单条撤回</strong>
+            <span>04</span>
+            <strong data-i18n="tab3">可逆成长与单条撤回</strong>
           </button>
           <button class="anat-tab" type="button" data-panel="healing">
-            <span>04</span>
-            <strong data-i18n="tab4">亲手“搞破坏”看心跳自愈</strong>
+            <span>05</span>
+            <strong data-i18n="tab4">故障注入与心跳自愈</strong>
           </button>
         </div>
 
@@ -217,9 +223,24 @@ Read "&lt;cell-path&gt;/GUIDE.md" first. It loads the ASC runtime instructions a
           <div class="four-wins">
             <div class="win-item"><strong data-i18n="w1t">项目零污染</strong><span data-i18n="w1d">删改业务目录绝不伤技能</span></div>
             <div class="win-item"><strong data-i18n="w2t">依赖不打架</strong><span data-i18n="w2d">每颗细胞独享锁定运行时</span></div>
-            <div class="win-item"><strong data-i18n="w3t">隐私零外泄</strong><span data-i18n="w3d">显式清单自动阻断 .env</span></div>
+            <div class="win-item"><strong data-i18n="w3t">契约零穿透</strong><span data-i18n="w3d">白名单解析 + DAG 门禁防穿仓</span></div>
             <div class="win-item"><strong data-i18n="w4t">迁机秒复现</strong><span data-i18n="w4d">脱离母版也能从 Git 冷启动</span></div>
           </div>
+        </div>
+
+        <!-- PANEL 2.5: CONTRACT COMPOSITION & ANTI-TRIANGLE DAG -->
+        <div class="anat-panel" id="panel-contracts">
+          <div class="panel-intro">
+            <h3 data-i18n="p5Head">多个技能一起干活，怎么避免“牵一发崩全身”的蜘蛛网耦合？</h3>
+            <p data-i18n="p5Body">当技能 A 引用了 B，新技能 C 又照抄 A 的链路同时绑死 A 和 B，或者写死兄弟目录相对路径，整个技能库就会迅速腐化。v2.2 引入版本化 <code>exports / consumes</code> 契约、<code>&lt; 500B</code> 契约卡片与主心跳全图 DAG 门禁——切换下方三种组合态直观对比：</p>
+          </div>
+          <div class="pill-group" style="margin-bottom:18px;">
+            <button class="topo-pill active" type="button" data-topo="clean" data-i18n="t0Tab">① 纯 LoRA 增量 + &lt;500B 契约卡</button>
+            <button class="topo-pill" type="button" data-topo="triangle" data-i18n="t1Tab">② 拦截“过度链接”传递三角与穿仓</button>
+            <button class="topo-pill" type="button" data-topo="bundle" data-i18n="t2Tab">③ ASC_SUITE_MAP 零前置独立打包</button>
+          </div>
+          <div class="ladder-grid" id="topoView"></div>
+          <div class="benefit-strip" id="topoBenefit"></div>
         </div>
 
         <!-- PANEL 3: REVERSIBLE GROWTH -->
@@ -246,6 +267,7 @@ Read "&lt;cell-path&gt;/GUIDE.md" first. It loads the ASC runtime instructions a
             <button class="fault-btn active" type="button" data-fault="host" data-i18n="fHost">模拟：宿主升级把 SKILL.md 入口弄丢</button>
             <button class="fault-btn" type="button" data-fault="env" data-i18n="fEnv">模拟：误删细胞虚拟环境或换了旧 Node</button>
             <button class="fault-btn" type="button" data-fault="crash" data-i18n="fCrash">模拟：复杂任务跑一半断电强退</button>
+            <button class="fault-btn" type="button" data-fault="topo" data-i18n="fTopo">模拟：新技能写死兄弟路径或引入传递三角</button>
           </div>
           <div class="fault-stage" id="faultView"></div>
         </div>
@@ -349,6 +371,7 @@ Read "&lt;cell-path&gt;/GUIDE.md" first. It loads the ASC runtime instructions a
             <button class="ptab active" type="button" data-prompt="quickstart" data-i18n="ptab1">01 · 3 分钟沙箱体验薄入口与断点续跑</button>
             <button class="ptab" type="button" data-prompt="showcase" data-i18n="ptab2">02 · 一键冷启动 16 细胞生产参考工作区</button>
             <button class="ptab" type="button" data-prompt="author" data-i18n="ptab3">03 · 把你现有的复杂流程封成第一颗细胞</button>
+            <button class="ptab" type="button" data-prompt="topology" data-i18n="ptab4">04 · 全图契约解耦与消除过度链接审计</button>
           </div>
           <div class="prompt-body">
             <div class="prompt-bar">

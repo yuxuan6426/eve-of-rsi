@@ -180,7 +180,7 @@ code {
 .diff-col li { margin-bottom: 8px; }
 
 /* Anatomy Interactive Lab */
-.anat-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+.anat-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
 .anat-tab {
   text-align: left; padding: 14px 16px; border: 1.4px solid var(--border-soft);
   background: var(--card); color: var(--ink-2); cursor: pointer; display: flex; flex-direction: column; gap: 5px;
@@ -199,11 +199,11 @@ code {
 
 .sim-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
 .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
-.sim-pill, .mode-pill, .grow-pill, .fault-btn {
+.sim-pill, .mode-pill, .grow-pill, .topo-pill, .fault-btn {
   padding: 7px 13px; border: 1.2px solid var(--border-soft);
   background: var(--bg-tint); color: var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 700; cursor: pointer;
 }
-.sim-pill.active, .grow-pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.sim-pill.active, .grow-pill.active, .topo-pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .mode-pill.active, .fault-btn.active { background: var(--signal); color: #fff; border-color: var(--signal); }
 [data-theme="dark"] .mode-pill.active, [data-theme="dark"] .fault-btn.active { color: #0b1120; }
 

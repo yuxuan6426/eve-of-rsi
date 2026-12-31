@@ -8,14 +8,15 @@ const I18N = {
     navBlueprint: '系统蓝图',
     navPractice: '复杂任务实践',
     navAi: 'AI-Native 接入',
-    eyebrowMeta: '一次封装 · 全宿主零偏移 · 永远 3 行入口',
+    eyebrowMeta: '一次封装 · 全宿主零偏移 · 极简薄入口 · 契约组合零耦合',
     heroTitleMain: '生生',
     heroThesis: '简单任务根本不需要 Skill；真正需要 Skill 的，都是最怕理解偏移的复杂长链路。',
-    heroLead: '你在 Codex 里跑通并封好的复杂技能，换到 Antigravity 或 Claude Code 一调用就容易理解跑偏；技能装多了，<code>SKILL.md</code> 越写越长把上下文塞爆。生生（ASC 2.0）把复杂能力封装成独立运转、永远 3 行薄入口、会安全成长且自带心跳自愈的 Git 技能细胞——让你少踩重复坑，把秩序与平静还给人。',
+    heroLead: '你在 Codex 里跑通并封好的复杂技能，换到 Antigravity 或 Claude Code 一调用就容易理解跑偏；技能装多了不仅 <code>SKILL.md</code> 塞爆上下文，多技能串联更会退化成互相绑死的蜘蛛网。生生（ASC 2.0 v2.2）把复杂能力封装成独立运转、极简薄入口、契约插拔组合、会安全成长且自带自愈门禁的 Git 技能细胞——把秩序与平静还给人。',
     heroCtaCopy: '一键复制 AI-Native 接入 Prompt',
-    heroCtaExplore: '体验 4 大工作逻辑 ↓',
+    heroCtaExplore: '体验 5 大工作逻辑 ↓',
     linkShowcase: '16 细胞生产参考工作区 ↗',
     linkSpec: 'ASC 2.0 正式规范 ↗',
+    linkTopo: '契约与零三角门禁 ↗',
     linkHook: '三宿主壳层 Hook ↗',
     thinOldTag: '传统裸写 Skill',
     thinOldText: '几千字塞进系统提示词 · 换宿主靠猜意图 · 装十个就开始降智',
@@ -25,12 +26,13 @@ const I18N = {
     diffSub: '切换时间节点，看看传统 Skill 和生生细胞在真实高频使用后的截然不同走向。',
     diffOldLabel: '传统裸写 SKILL',
     diffNewLabel: '生生 · ASC 2.0 技能细胞',
-    anatTitle: '四大核心工作逻辑 · 互动解剖台',
-    anatSub: '点开下面 4 个真实场景，直观搞懂“为什么这样设计”以及“用了之后到底省了多少心”。',
-    tab1: '跨宿主零偏移 & 按需加载',
-    tab2: '套件内跑工作区，业务留项目',
-    tab3: '能力安全成长 & 单条撤回',
-    tab4: '亲手“搞破坏”看心跳自愈',
+    anatTitle: '五大核心工作逻辑 · 互动解剖台',
+    anatSub: '点开下面 5 个真实场景，直观搞懂“为什么这样设计”以及“用了之后到底省了多少心”。',
+    tab1: '跨宿主同义与按需加载',
+    tab2: '套件与项目双边界隔离',
+    tab5: '契约组合与零三角门禁',
+    tab3: '可逆成长与单条撤回',
+    tab4: '故障注入与心跳自愈',
     p1Head: '你在 Codex 跑通的复杂链路，切到 Antigravity 为什么绝不跑偏？',
     p1Body: '普通 Skill 把一切塞进冗长自然语言，换个宿主、换个模型就会产生理解偏差。ASC 2.0 把宿主职责压缩到“发现 3 行入口 → 按统一协议读取指南并调用确定性 CLI”。试着切换不同宿主与状态：',
     modeIdle: '平时空闲（常驻上下文）',
@@ -55,6 +57,12 @@ const I18N = {
     fHost: '模拟：宿主升级把 SKILL.md 入口弄丢',
     fEnv: '模拟：误删细胞虚拟环境或换了旧 Node',
     fCrash: '模拟：复杂任务跑一半断电强退',
+    fTopo: '模拟：新技能写死兄弟路径或引入传递三角',
+    p5Head: '多个技能一起干活，怎么避免“牵一发崩全身”的蜘蛛网耦合？',
+    p5Body: '当技能 A 引用了 B，新技能 C 又照抄 A 的链路同时绑死 A 和 B，或者写死兄弟目录相对路径，整个技能库就会迅速腐化。v2.2 引入版本化 <code>exports / consumes</code> 契约、<code>&lt; 500B</code> 契约卡片与主心跳全图 DAG 门禁——切换下方三种组合态直观对比：',
+    t0Tab: '① 纯 LoRA 增量 + <500B 契约卡',
+    t1Tab: '② 拦截“过度链接”传递三角与穿仓',
+    t2Tab: '③ ASC_SUITE_MAP 零前置独立打包',
     bpTitle: '一张图纸看全整套协作闭环',
     bpSub: '这张纯矢量瑞士蓝图随你右上角的中英文与明暗开关实时切换——它本身就是我们刚封装的独立细胞 <code>blueprint-figure-svg</code> 自举画出、注册进 Codex 与 Antigravity 共享 3 行薄入口后的首个成果。',
     bpCapLeft: 'FIG. 01 · 纯矢量瑞士蓝图，零外部图床、明暗与双语自适应',
@@ -62,7 +70,7 @@ const I18N = {
     pracTitle: '为什么复杂真实任务天生需要生生？',
     pracSub: '越是步骤多、依赖重、容错低的真实产线，越能感受到协议化隔离与可逆成长带来的踏实感。',
     p0CardTitle: '品牌办公 Bot 工坊',
-    p0CardDesc: '本身即独立 ASC 2.0 细胞仓：将纯白无色偏母版、5 套布局原型、WCAG 对比度门禁、免 Git 便携运行器与 7 维零泄露 Windows 安装包封装固化为可验收交付流。',
+    p0CardDesc: '本身即独立 ASC 2.0 细胞仓：声明式 <code>bot-spec.json</code> 一键生成 OpenMausBot 22 模块 Overlay、1+12 模型矩阵、双端受限 MCP、多套件 <code>ASC_SUITE_MAP</code> 零前置契约注入与安装包零泄露扫描。',
     p0CardExtra: '开发遵循 ASC 2.0 · 客户裸机安装即用',
     p1CardTitle: '多模态音视频与科学动画组群',
     p1CardDesc: '<code>media-evidence</code> + <code>video-voice</code> + <code>music-production</code> + <code>video-assembly</code> + <code>physanim</code> 各自隔离 Conda/Python 锁环境，通过版本化 <code>exports / consumes</code> 契约与 48kHz WAV / 词级时间码工件协议接力，由 <code>heartbeat graph</code> DAG 门禁拦截跨仓路径穿透。',
@@ -82,6 +90,7 @@ const I18N = {
     ptab1: '01 · 3 分钟沙箱体验薄入口与断点续跑',
     ptab2: '02 · 一键冷启动 16 细胞生产参考工作区',
     ptab3: '03 · 把你现有的复杂流程封成第一颗细胞',
+    ptab4: '04 · 全图契约解耦与消除过度链接审计',
     btnCopy: '复制 Prompt',
     btnCopied: '已复制 ✓'
   },
@@ -92,14 +101,15 @@ const I18N = {
     navBlueprint: 'Blueprint',
     navPractice: 'Complex Cases',
     navAi: 'AI-Native',
-    eyebrowMeta: 'Pack Once · Zero Drift Across Harnesses · Always 3 Lines',
+    eyebrowMeta: 'Pack Once · Zero Drift · Thin Entry · Contract DAG',
     heroTitleMain: 'ShengSheng',
     heroThesis: 'Simple tasks never needed skills. Complex workflows do—and complex workflows cannot survive semantic drift.',
-    heroLead: 'A complex workflow packaged inside Codex often drifts the moment you invoke it from Antigravity or Claude Code; meanwhile, bloated <code>SKILL.md</code> files eat your context window before work even starts. ASC 2.0 turns complex capabilities into standalone, 3-line-entry, self-growing, self-healing Git skill cells.',
+    heroLead: 'A complex workflow packaged inside Codex often drifts the moment you invoke it from Antigravity or Claude Code; bloated <code>SKILL.md</code> files burn context, and multi-skill pipelines tangle into brittle spiderwebs. ASC 2.0 v2.2 turns complex capabilities into standalone, contract-typed, self-growing, self-healing Git skill cells.',
     heroCtaCopy: 'Copy AI-Native Onboarding Prompt',
-    heroCtaExplore: 'Explore 4 Core Mechanics ↓',
+    heroCtaExplore: 'Explore 5 Core Mechanics ↓',
     linkShowcase: '16-Cell Production Reference Workspace ↗',
     linkSpec: 'ASC 2.0 Formal Spec ↗',
+    linkTopo: 'Contract & Anti-Triangle DAG ↗',
     linkHook: 'Cross-Host Shell Hook ↗',
     thinOldTag: 'Raw Prose Skill',
     thinOldText: 'Thousands of words permanently in context · Every harness guesses differently',
@@ -109,10 +119,11 @@ const I18N = {
     diffSub: 'Switch across time to compare how raw prompt skills decay versus how ASC cells compound.',
     diffOldLabel: 'RAW PROMPT SKILL',
     diffNewLabel: 'SHENGSHENG · ASC 2.0 CELL',
-    anatTitle: 'Four Operating Mechanics · Interactive Anatomy',
+    anatTitle: 'Five Operating Mechanics · Interactive Anatomy',
     anatSub: 'Inspect each design decision hands-on to see exactly what headaches it eliminates.',
     tab1: 'Zero-Drift & On-Demand Load',
     tab2: 'Isolated Cell vs. Clean Project',
+    tab5: 'Contract Chips & Zero-Triangle DAG',
     tab3: 'Reversible Growth & Retract',
     tab4: 'Break It & Watch Self-Heal',
     p1Head: 'Why Does a Complex Codex Cell Run Identically in Antigravity?',
@@ -139,6 +150,12 @@ const I18N = {
     fHost: 'Simulate: Host upgrade wiped SKILL.md',
     fEnv: 'Simulate: Deleted venv or outdated Node',
     fCrash: 'Simulate: Hard crash mid-pipeline',
+    fTopo: 'Simulate: Hardcoded sibling path or transitive triangle',
+    p5Head: 'How Do Multiple Cells Compose Without Becoming a Brittle Spiderweb?',
+    p5Body: 'When Skill A calls B and Skill C copies A’s chain to hard-link both A and B (or pierces relative sibling folders), upgrading one tool breaks three pipelines. v2.2 introduces versioned <code>exports / consumes</code> contracts, <code>&lt; 500B</code> contract cards, and workspace DAG gates—toggle the three composition states below:',
+    t0Tab: '① Pure LoRA Delta + <500B Card',
+    t1Tab: '② Block Transitive Triangles & Piercing',
+    t2Tab: '③ ASC_SUITE_MAP Zero-Prereq Bundle',
     bpTitle: 'The Complete Self-Growing Loop on One Sheet',
     bpSub: 'This pure-vector Swiss blueprint tracks your language and theme toggles live—dogfooded by our own <code>blueprint-figure-svg</code> cell shared via one 3-line entry across Codex and Antigravity.',
     bpCapLeft: 'FIG. 01 · Pure-vector Swiss blueprint, zero external images, dark/light adaptive',
@@ -146,7 +163,7 @@ const I18N = {
     pracTitle: 'Why Complex Real Pipelines Naturally Need ASC 2.0',
     pracSub: 'The heavier the dependencies and the longer the chain, the more you feel the calm of deterministic boundaries.',
     p0CardTitle: 'Branded Office Bot Forge',
-    p0CardDesc: 'Itself a standalone ASC 2.0 cell repo packaging a neutral-white office starter, 5 layout archetypes, WCAG contrast gates, git-free portable runners, and a 7-dimension zero-leak Windows installer builder.',
+    p0CardDesc: 'Itself a standalone ASC 2.0 cell repo turning one <code>bot-spec.json</code> into 22 OpenMausBot overlay modules, a 1+12 LLM matrix, confined Web/Desktop MCP, <code>ASC_SUITE_MAP</code> zero-prereq multi-cell contract bundling, and installer zero-leak audits.',
     p0CardExtra: 'Built on ASC 2.0 · Zero-prereq client installer',
     p1CardTitle: 'Multimodal & Physics Constellation',
     p1CardDesc: '<code>media-evidence</code> + <code>video-voice</code> + <code>music-production</code> + <code>video-assembly</code> + <code>physanim</code> isolate locked Conda/Python runtimes and hand off via versioned <code>exports / consumes</code> contracts—guarded against path piercing and triangles by <code>heartbeat graph</code>.',
@@ -166,6 +183,7 @@ const I18N = {
     ptab1: '01 · Try Thin Entry & Resume in 3 Min',
     ptab2: '02 · Boot 16-Cell Reference Workspace',
     ptab3: '03 · Pack Your Own Complex Workflow',
+    ptab4: '04 · Audit & Decouple Cell Topology',
     btnCopy: 'Copy Prompt',
     btnCopied: 'Copied ✓'
   }
@@ -202,17 +220,17 @@ const TIMELINE = {
       ]
     },
     {
-      oldTitle: 'Day 30：失忆循环 + 不敢动旧脚本',
+      oldTitle: 'Day 30：失忆循环 + 蜘蛛网耦合不敢动',
       oldItems: [
         '昨晚熬夜踩平的坑沉在聊天记录里，今天新窗口照样踩一遍。',
-        '想优化一条规则顺手改了提示词，结果把昨天稳定跑通的老任务搞崩，无从回滚。',
-        '宿主升级把入口覆盖、或者虚拟环境损坏，直到急着交付时才当场炸开。'
+        'A 技能引用 B，C 技能照抄 A 把 A 和 B 一块绑死，改一处基础脚本直接连环炸崩三条产线。',
+        '想优化一条规则顺手改了提示词，结果把昨天稳定跑通的老任务搞崩，宿主升级覆盖入口也直到交付前才爆雷。'
       ],
-      newTitle: 'Day 30：越用越稳，省心不操心',
+      newTitle: 'Day 30：契约清清爽爽，越用越稳',
       newItems: [
-        '每次报错恢复轮由壳层 Hook 至多唤醒一次去重反刍写入 OKF，平滑轮零打扰；提交达阈值自动用 compact 无损归档并保持单根精简。',
-        '想改变运行行为必须先过全量测试门禁，随时可单条撤回，在途旧任务完全不受影响。',
-        '三宿主事件驱动壳层 Hook（零系统计划任务）启动即毫秒级自愈薄入口，调用前 ensure 毫秒放行，坏一颗也不连累全局。'
+        '报错恢复轮由壳层 Hook 至多唤醒一次去重反刍写入 OKF，平滑轮零打扰；compact 无损归档历史保持单根精简。',
+        '多细胞组合只走 <500B 契约卡与白名单 resolve，heartbeat graph 自动阻断环路、传递三角与硬路径穿仓。',
+        '规则升级先闯全量门禁且支持单条撤回；三宿主壳层 Hook（零系统计划任务）毫秒级自愈薄入口，坏一颗绝不连累全局。'
       ]
     }
   ],
@@ -246,17 +264,17 @@ const TIMELINE = {
       ]
     },
     {
-      oldTitle: 'Day 30: Amnesia Loop & Fear of Editing',
+      oldTitle: 'Day 30: Amnesia Loop & Brittle Spiderweb',
       oldItems: [
         'Hard-won fixes stay trapped in closed chats and repeat every week.',
-        'Tweaking a prompt to fix a new edge case silently breaks yesterday’s workflow with no clean rollback.',
-        'Host updates wipe entries or corrupt venvs right before an urgent deadline.'
+        'Skill A calls B, Skill C copies A and hard-links both A and B—upgrading one helper shatters three downstream workflows.',
+        'Prompt tweaks break yesterday’s working runs with no clean rollback, while host updates wipe entries right before deadlines.'
       ],
-      newTitle: 'Day 30: Calm Compounding & Hands-Off Resilience',
+      newTitle: 'Day 30: Clean Contract Chips & Calm Compounding',
       newItems: [
-        'Shell Stop hooks nudge deduplicated OKF reflection at most once on error-recovery turns (0 noise on smooth runs); compact archives history epochs losslessly.',
-        'Behavioral rule changes must clear the full test gate before promotion and remain individually retractable.',
-        'Cross-host shell hooks (zero OS cron jobs) heal stubs in milliseconds at SessionStart, and pre-call ensure isolates faults per cell.'
+        'Shell Stop hooks nudge deduplicated OKF reflection at most once on error-recovery turns (0 noise on smooth runs); compact archives epochs losslessly.',
+        'Multi-cell pipelines compose via <500B contract cards and allowlisted resolve while heartbeat graph blocks cycles, transitive triangles, and path piercing.',
+        'Behavioral rules clear full acceptance gates and stay individually retractable; zero-cron shell hooks heal stubs in milliseconds.'
       ]
     }
   ]
@@ -321,6 +339,11 @@ const FAULTS = {
       incident: '故障现场：多阶段复杂长任务跑到第 2 步时遭遇断电、网络断开、或者 Token 耗尽强行退出。',
       action: '自愈动作：新终端或另一款 Agent 读取项目内 .asc/tasks/<id>/task.json，逐一校验输入与已完成阶段文件的 SHA-256 指纹，自动清理细胞残留临时区，从检查点直接 resume 剩余步骤。',
       outcome: '结果：零重复算力浪费、不从头返工；若中间文件被人为篡改则立刻拒绝并提示，守住交付真实性。'
+    },
+    topo: {
+      incident: '故障现场：新写的技能 C 偷懒写死了 ../../music-production 相对路径，或者照抄 A 的说明同时链接了 A 和 B（形成 C→A→B 且 C→B 传递三角）。',
+      action: '自愈动作：打包阶段 pack 与主心跳 heartbeat.mjs graph（含 SessionStart 钩子）当场定位越界路径、未声明隐式边或传递三角，并给出精确解耦指引与基座爆炸半径。',
+      outcome: '结果：蜘蛛网耦合在入库前即被拦截；改用 consumes 白名单 + asc.mjs resolve 后，多细胞自由插拔升级且永不击穿邻居。'
     }
   },
   en: {
@@ -338,6 +361,66 @@ const FAULTS = {
       incident: 'Incident: Power loss, network drop, or context limit killed a complex multi-stage run halfway through.',
       action: 'Self-Heal: Any fresh terminal or harness reads .asc/tasks/<id>/task.json, verifies completed stage SHA-256 hashes, sweeps stale cell temp jobs, and resumes only remaining steps.',
       outcome: 'Outcome: Zero wasted rework; tampered stage artifacts are rejected immediately to protect delivery integrity.'
+    },
+    topo: {
+      incident: 'Incident: A new cell C hardcodes ../../music-production or copies cell A’s pipeline to link both A and B (creating a C→A→B & C→B transitive triangle).',
+      action: 'Self-Heal: pack, SessionStart, and heartbeat.mjs graph flag the relative escape, undeclared edge, or transitive triangle immediately with exact blast-radius diagnostics.',
+      outcome: 'Outcome: Spiderweb over-linking is stopped before shipping; switching to allowlisted consumes + asc.mjs resolve keeps every cell decoupled and swappable.'
+    }
+  }
+};
+
+const TOPO_MODES = {
+  zh: {
+    clean: {
+      cards: [
+        { k: 'PROVIDER · <500B CARD', t: '基座细胞显式导出契约', b: '例如 opendev-workflow 导出 asc.compute.opendev-image-edit@1；asc.mjs contract 仅输出 <500B 契约卡，宿主无需通读几千行基座源码。', hi: false },
+        { k: 'CONSUMER · PURE LORA', t: '高阶细胞只留本领域纯增量', b: '例如 exam-review-forge 只写纯黑白防拉伸配图前后处理与五重排版门禁，绝不复制 API 密钥路由或网关重发栈。', hi: true },
+        { k: 'ALLOWLIST RESOLVE', t: '白名单寻址与爆炸半径可算', b: '仅在 skill.json 的 consumes 声明过的契约才允许通过 asc.mjs resolve 寻址；heartbeat.mjs graph 一秒算出每个基座的下游爆炸半径。', hi: false }
+      ],
+      benefit: '<strong>当前收益（正交组合态）：</strong>升级底层算力网关或音频合成器时，上游教学动画与复习排版细胞零代码改动、零上下文膨胀。'
+    },
+    triangle: {
+      cards: [
+        { k: 'ANTI-PATTERN DETECTED', t: '过度链接现场：C → A → B 且 C → B', b: 'A 引用了 B，C 参考 A 的链路时直接把 A 和 B 一并写进依赖，甚至在脚本里写死 ../../B 跨仓路径。', hi: false },
+        { k: 'DAG & FIREWALL GATE', t: 'heartbeat.mjs graph 当场阻断', b: '主心跳全图审计自动拦截 5 类违规：循环依赖、传递三角冗余边、未声明隐式引用、跨仓硬路径穿透、以及对 registry-dev 开发态套件的越界引用。', hi: true },
+        { k: 'CLEAN DECOUPLING FIX', t: '二选一归正，消灭蜘蛛网', b: '若 C 只需 B 的底层能力，就只声明 consumes B 的版本化契约；若 C 走 A 的高层编排，就只调 A 而不穿透触碰 B。', hi: false }
+      ],
+      benefit: '<strong>当前收益（门禁拦截态）：</strong>哪怕工作区长到 30+ 颗细胞，拓扑图依然是一张无环、无三角、无暗线的干净有向无环图（DAG）。'
+    },
+    bundle: {
+      cards: [
+        { k: 'DEV WORKSPACE', t: '开发期：工作区台账自动寻址', b: '本机开发时，asc.mjs resolve 自动从最近的生产 registry.json 解析契约提供方（硬隔离跳过 registry-dev.json）。', hi: false },
+        { k: 'STANDALONE BUNDLE', t: '分发期：自动注入 ASC_SUITE_MAP', b: 'asc-bot-forge 以 vendor 模式把多颗协作细胞打入桌面客户端或 Web Bot 时，自动注入 ASC_SUITE_MAP 环境变量映射。', hi: true },
+        { k: 'BARE CLIENT PC', t: '客户裸机：零 Git / 零工作区即装即跑', b: '同一套细胞源码无需改一行路径，在没有安装 Git、没有 D:\\ASC 的普通 Windows 客户机上离线秒级解析契约并协同执行。', hi: false }
+      ],
+      benefit: '<strong>当前收益（零前置分发态）：</strong>真正打通“开发者按 ASC 2.0 严谨契约协作 → 最终用户双击安装包开箱即用”的最后一公里。'
+    }
+  },
+  en: {
+    clean: {
+      cards: [
+        { k: 'PROVIDER · <500B CARD', t: 'Foundation Exports Typed Ports', b: 'e.g. opendev-workflow exports asc.compute.opendev-image-edit@1; asc.mjs contract emits a <500B card so agents never read provider internals.', hi: false },
+        { k: 'CONSUMER · PURE LORA', t: 'High-Order Cell Keeps Pure Delta', b: 'e.g. exam-review-forge retains only pure B&W figure padding/pixel-audit and typesetting gates—zero duplicated gateway/key/proxy code.', hi: true },
+        { k: 'ALLOWLIST RESOLVE', t: 'Allowlisted Resolve & Blast Radius', b: 'asc.mjs resolve refuses undeclared capabilities outside consumes; heartbeat.mjs graph computes exact downstream blast radius per provider.', hi: false }
+      ],
+      benefit: '<strong>Orthogonal Composition Benefit:</strong> Upgrade an underlying compute gateway or audio synthesizer once—every upstream cell benefits with zero code edits and zero context bloat.'
+    },
+    triangle: {
+      cards: [
+        { k: 'ANTI-PATTERN DETECTED', t: 'Over-Linking: C → A → B and C → B', b: 'Skill A calls B; Skill C copies A’s instructions and links both A and B—or pierces sibling directories via ../../B.', hi: false },
+        { k: 'DAG & FIREWALL GATE', t: 'Blocked by heartbeat.mjs graph', b: 'Workspace topology audit blocks 5 violations automatically: cycles, transitive triangles, undeclared links, hardcoded sibling paths, and dev-registry leaks.', hi: true },
+        { k: 'CLEAN DECOUPLING FIX', t: 'Refactor into Clean Chip Edges', b: 'Either consume B’s atomic contract directly or delegate solely to A—never couple to both A and A’s internal dependency B.', hi: false }
+      ],
+      benefit: '<strong>Topology Gate Benefit:</strong> Even at 30+ collaborating cells, your workspace remains a clean, cycle-free, triangle-free DAG.'
+    },
+    bundle: {
+      cards: [
+        { k: 'DEV WORKSPACE', t: 'Dev Mode: Production Registry Lookup', b: 'During local authoring, asc.mjs resolve locates providers via the nearest production registry.json (never reading registry-dev.json).', hi: false },
+        { k: 'STANDALONE BUNDLE', t: 'Bundle Mode: Automatic ASC_SUITE_MAP', b: 'When asc-bot-forge vendors multiple collaborating cells into a desktop or Web bot, it injects ASC_SUITE_MAP automatically.', hi: true },
+        { k: 'BARE CLIENT PC', t: 'Client PC: Zero Git or Workspace Needed', b: 'With zero source edits, every cross-cell contract resolves offline inside a standalone Windows installer on a bare user machine.', hi: false }
+      ],
+      benefit: '<strong>Zero-Prereq Shipping Benefit:</strong> Author with strict multi-cell ASC 2.0 contracts locally, then ship a single click-to-run client app with zero user prerequisites.'
     }
   }
 };
@@ -390,6 +473,21 @@ const PROMPTS = {
 【要求】
 1. 规划 domain/ 显式清单，将运行环境与临时工作区隔离在细胞 .local/，业务输入与成品留在用户项目。
 2. 编写 verify 与 test 门禁并阻断未声明的 .env 凭据，使用 skills-creat 封装到固定永久工作区并验证跨进程 resume。`
+    },
+    topology: {
+      hint: 'TARGET // v2.2 Contract DAG · cell/lib/topology.mjs + cell/lib/resolve.mjs',
+      body: `请按「生生 · Eve of RSI（ASC 2.0 v2.2）」契约与反过度链接规范，审计并解耦我工作区内的多技能依赖拓扑。
+
+【参考路径】
+- 契约与拓扑正式规范：${REPO}/blob/main/SPEC.md
+- 拓扑门禁与爆炸半径引擎：${REPO}/blob/main/cell/lib/topology.mjs
+- 白名单能力寻址器：${REPO}/blob/main/cell/lib/resolve.mjs
+- 领域契约声明约定：${REPO}/blob/main/creator/AUTHORING.md
+
+【要求】
+1. 全面扫描各套件是否存在硬编码兄弟路径、越界相对路径、重复复制底层网关代码或未声明的隐式引用。
+2. 将共用基座抽离为显式 exports（确保 asc.mjs contract 卡片 < 500 字节），高阶细胞仅保留纯领域增量并通过 consumes 白名单 + asc.mjs resolve（支持 ASC_SUITE_MAP 零前置分发）调用。
+3. 执行 node heartbeat.mjs graph 与 node heartbeat.mjs run，确保零环路、零传递三角（C→A→B 且 C→B）、零开发态泄露，并输出 Mermaid 契约拓扑图与爆炸半径。`
     }
   },
   en: {
@@ -439,12 +537,27 @@ const PROMPTS = {
 [Requirements]
 1. Define explicit domain/ manifests keeping locked runtimes/temp jobs inside .local/ and user work files in projects.
 2. Add verify/test gates excluding .env secrets, pack via skills-creat into a permanent ASC workspace, and confirm cross-process resume.`
+    },
+    topology: {
+      hint: 'TARGET // v2.2 Contract DAG · cell/lib/topology.mjs + cell/lib/resolve.mjs',
+      body: `Audit and decouple cross-skill dependencies in my ASC 2.0 v2.2 workspace so multi-cell pipelines compose without over-linking.
+
+[Reference Paths]
+- Formal Contract & Topology Spec: ${REPO}/blob/main/SPEC.en.md
+- Topology & Blast-Radius Engine: ${REPO}/blob/main/cell/lib/topology.mjs
+- Allowlisted Capability Resolver: ${REPO}/blob/main/cell/lib/resolve.mjs
+- Authoring Contract: ${REPO}/blob/main/creator/AUTHORING.md
+
+[Requirements]
+1. Scan all suites for hardcoded sibling paths, relative cross-suite escapes, duplicated transport stacks, or undeclared links.
+2. Export reusable foundations via versioned exports (< 500B asc.mjs contract cards) and keep high-order cells to pure domain deltas resolving providers via allowlisted consumes + asc.mjs resolve (ASC_SUITE_MAP ready).
+3. Run node heartbeat.mjs graph and node heartbeat.mjs run to verify zero cycles, zero transitive triangles (C→A→B & C→B), and zero dev leaks, then print the Mermaid DAG and blast radius.`
     }
   }
 };
 
 const SHOWCASE_CELLS = [
-  { id: '01 · CREATOR', cat: 'meta', name: 'skills-creat', href: `${REPO}/tree/workspace-showcase/showcase-suites/skills-creat`, zh: '造细胞的母细胞，内置 check-host 跨宿主多发现根去重与完整 ensure/compact 模板。', en: 'Creator cell with check-host multi-root deduplication and full ensure/compact templates.' },
+  { id: '01 · CREATOR', cat: 'meta', name: 'skills-creat', href: `${REPO}/tree/workspace-showcase/showcase-suites/skills-creat`, zh: '造细胞的母细胞，内置 check-host 跨宿主多发现根去重与 17 文件 v2.2（ensure/compact/contract/resolve）完整母版。', en: 'Creator cell with check-host multi-root deduplication and the full 17-file v2.2 (ensure/compact/contract/resolve) template.' },
   { id: '02 · EVOLUTION', cat: 'meta', name: 'no-negative-echo', href: 'https://github.com/yuxuan6426/no-negative-echo', zh: 'OKF 经验 → 规则门禁启用 → 锁冲突自愈 → 单条撤回的演进标杆。', en: 'Benchmark cell for OKF → gated rule promotion → crash recovery → single-rule retract.' },
   { id: '03 · SHARING', cat: 'meta', name: 'agent-letters', href: 'https://github.com/yuxuan6426/agent-letters', zh: '联动 <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a>，把工程排障外溢为公开期刊与案例包。', en: 'Paired with <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a> to publish engineering postmortems & case bundles.' },
   { id: '04 · BLUEPRINT SVG', cat: 'meta', cls: 'tile-signal', name: 'blueprint-figure-svg', href: `${REPO}/tree/workspace-showcase/showcase-suites/blueprint-figure-svg`, zh: '纯矢量瑞士蓝图制图细胞（Lint + 2× 渲染验收），画出了本页全部图纸。', en: 'Pure-vector Swiss blueprint SVG cell (lint + 2× render gates)—author of this page’s figures.' },
@@ -466,10 +579,12 @@ const urlParams = new URLSearchParams(window.location.search);
 let lang = urlParams.get('lang') === 'en' ? 'en' : 'zh';
 let theme = urlParams.get('theme') === 'dark' ? 'dark' : 'light';
 let dayIdx = 0;
-let activePanel = 'portable';
+const validPanels = ['portable', 'isolation', 'contracts', 'growth', 'healing'];
+let activePanel = validPanels.includes(urlParams.get('panel')) ? urlParams.get('panel') : 'portable';
 let activeHarness = 'Antigravity';
 let loadMode = 'idle';
 let growIdx = 0;
+let topoMode = 'clean';
 let faultKey = 'host';
 let promptKey = 'quickstart';
 let cellCat = 'all';
@@ -526,6 +641,15 @@ function renderPortable() {
         : `<strong>Active Benefit:</strong> <code>${activeHarness}</code> follows the exact same deterministic steps and acceptance gates as Codex—zero semantic drift.`);
 }
 
+function renderTopo() {
+  document.querySelectorAll('.topo-pill').forEach(b => b.classList.toggle('active', b.dataset.topo === topoMode));
+  const t = TOPO_MODES[lang][topoMode];
+  document.getElementById('topoView').innerHTML = t.cards.map(c =>
+    `<div class="ladder-card ${c.hi ? 'ladder-hi' : ''}"><div class="ladder-k">${c.k}</div><h4>${c.t}</h4><p>${c.b}</p></div>`
+  ).join('');
+  document.getElementById('topoBenefit').innerHTML = t.benefit;
+}
+
 function renderGrowth() {
   document.querySelectorAll('.grow-pill').forEach((b, i) => b.classList.toggle('active', i === growIdx));
   const g = GROWTH_STEPS[lang][growIdx];
@@ -573,6 +697,7 @@ function applyLang() {
   updateBlueprint();
   renderTimeline();
   renderPortable();
+  renderTopo();
   renderGrowth();
   renderFault();
   renderCells();
@@ -607,6 +732,7 @@ document.querySelectorAll('.anat-tab').forEach(b => b.addEventListener('click', 
 document.querySelectorAll('.sim-pill').forEach(b => b.addEventListener('click', () => { activeHarness = b.dataset.harness; renderPortable(); }));
 document.querySelectorAll('.mode-pill').forEach(b => b.addEventListener('click', () => { loadMode = b.dataset.load; renderPortable(); }));
 document.querySelectorAll('.grow-pill').forEach(b => b.addEventListener('click', () => { growIdx = Number(b.dataset.grow); renderGrowth(); }));
+document.querySelectorAll('.topo-pill').forEach(b => b.addEventListener('click', () => { topoMode = b.dataset.topo; renderTopo(); }));
 document.querySelectorAll('.fault-btn').forEach(b => b.addEventListener('click', () => { faultKey = b.dataset.fault; renderFault(); }));
 document.querySelectorAll('.ptab').forEach(b => b.addEventListener('click', () => { promptKey = b.dataset.prompt; renderPrompt(); }));
 document.querySelectorAll('.cfilter-btn').forEach(b => b.addEventListener('click', () => { cellCat = b.dataset.cat; renderCells(); }));
@@ -615,3 +741,7 @@ document.getElementById('heroCopyBtn').addEventListener('click', e => copyText(P
 
 applyTheme(theme);
 applyLang();
+if (activePanel !== 'portable') {
+  document.querySelectorAll('.anat-tab').forEach(x => x.classList.toggle('active', x.dataset.panel === activePanel));
+  document.querySelectorAll('.anat-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + activePanel));
+}
