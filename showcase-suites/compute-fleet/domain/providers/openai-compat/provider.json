@@ -1,0 +1,28 @@
+{
+  "id": "openai-compat",
+  "name": "Generic OpenAI-Compatible",
+  "docUrl": "https://platform.openai.com/docs/api-reference",
+  "baseUrl": "https://api.openai.com/v1",
+  "protocol": "openai-compatible",
+  "defaultEnvVar": "OPENAI_COMPAT_API_KEY",
+  "currency": "USD",
+  "endpoints": {
+    "models": "/models",
+    "chat": "/chat/completions"
+  },
+  "auth": {
+    "header": "Authorization",
+    "prefix": "Bearer "
+  },
+  "capabilities": {
+    "chat": true,
+    "structuredJson": true,
+    "vision": true,
+    "balanceProbe": false
+  },
+  "recommendedModels": {
+    "text": [],
+    "structured": [],
+    "vision": []
+  }
+}

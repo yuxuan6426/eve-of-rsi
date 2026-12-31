@@ -1,0 +1,18 @@
+{
+  "id": "vision-inspect",
+  "title": "批量多模态识图与图表解析",
+  "taskType": "vision",
+  "description": "批量读取本地 PNG/JPG/WebP 图片，编码送入支持视觉输入的模型提取文字、图表结构与关键指标。",
+  "systemPrompt": "你是精准的视觉材料解析助手。逐项提取图片中的文字、数值与布局结构；看不清的内容如实说明。",
+  "promptTemplate": "请解析图片（{{filename}}），提取其中全部可见文字、核心数值与结构信息。",
+  "maxTokens": "auto",
+  "temperature": 0.2,
+  "sampleItems": [
+    {
+      "custom_id": "vis-001",
+      "sourceFile": "chart.png",
+      "imagePaths": ["./chart.png"],
+      "prompt": "请读取这张图片中的文字和图表信息。"
+    }
+  ]
+}

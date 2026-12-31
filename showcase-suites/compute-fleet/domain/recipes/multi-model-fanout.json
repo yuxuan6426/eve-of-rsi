@@ -1,0 +1,16 @@
+{
+  "id": "multi-model-fanout",
+  "title": "多模型并行扇出对比",
+  "taskType": "text",
+  "description": "将同一批提示词自动扇出到多个指定模型并行执行，适合批量对比回答质量或分散单模型吞吐压力。",
+  "systemPrompt": "直接给出准确、结构化的回答。",
+  "promptTemplate": "{{input}}",
+  "maxTokens": "auto",
+  "temperature": 0.4,
+  "sampleItems": [
+    {
+      "custom_id": "fanout-001",
+      "inputText": "用三句话总结高并发批处理管线中 AIMD 控速与断点续跑的价值。"
+    }
+  ]
+}

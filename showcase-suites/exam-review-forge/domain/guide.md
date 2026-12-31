@@ -36,7 +36,7 @@ node <suite>/domain/cli.mjs init-course --dir <course-dir> --slug <short-slug> -
 - 所有手机横置照片经 `ImageOps.exif_transpose()` 自动纠偏正立（1600px JPEG）供视觉识别；大体积课件采用 PyMuPDF **零算力**构建关键词页码索引。
 
 ### Stage 2：多模态高精度证据提取（音频分段精听 + 视觉 OCR + 原卷纠偏）
-- **试卷 / 题库 / 作业 / 重点照片 OCR**：调用 `opendev-workflow`（`gpt-6.3-astra`，`maxTokens: 32768`，JSONL 断点续跑，永久代码级硬拦截 Claude）；对排版脏乱、答案错位的原始题库必须逐套独立重算纠偏并输出纠偏留证报告；
+- **试卷 / 题库 / 作业 / 重点照片 OCR**：优先通过公开契约 `asc.compute.fleet-batch@1`（[`compute-fleet`](https://github.com/yuxuan6426/compute-fleet)，支持多平台多 Key 慢并发分片与实测校准输出上限）或 `opendev-workflow`（`gpt-6.3-astra`，`maxTokens: 32768`，JSONL 断点续跑，永久代码级硬拦截 Claude）执行批量提取；对排版脏乱、答案错位的原始题库必须逐套独立重算纠偏并输出纠偏留证报告；
 - **课堂划重点录音（关键铁律）**：**绝不直接信任 Whisper 转写长课堂录音**！务必用支持原生音频的多模态子代理将录音按 **5–6 分钟分段精听**，精确提取真实试卷结构、点名习题/公式、明确不考章节与考卷勘误提醒。
 
 ### Stage 3：多维交叉对照、反向探针分级与计算单元聚类

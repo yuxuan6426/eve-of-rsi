@@ -1,0 +1,17 @@
+{
+  "id": "text-batch",
+  "title": "批量文本与文档处理",
+  "taskType": "text",
+  "description": "对批量文档、语料或条目执行高吞吐总结、改写、翻译或批量评审，支持多平台多 Key 槽位分片与断点续跑。",
+  "systemPrompt": "你是严谨高效的文本处理专家。严格基于输入原文交付清晰、简洁的结构化结果，不编造未出现的信息。",
+  "promptTemplate": "请处理以下条目（{{filename}}），给出精炼结果：\n\n{{input}}",
+  "maxTokens": "auto",
+  "temperature": 0.3,
+  "sampleItems": [
+    {
+      "custom_id": "text-001",
+      "sourceFile": "sample-1.md",
+      "inputText": "在这里填入需要批处理的原始文本内容。"
+    }
+  ]
+}

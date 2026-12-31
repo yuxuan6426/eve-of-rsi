@@ -1,0 +1,21 @@
+{
+  "jobName": "sample-hackathon-batch",
+  "taskType": "text",
+  "isolationMode": "auto",
+  "fleet": [
+    {
+      "providerId": "aiping",
+      "slots": [
+        { "id": "lead-key-1", "envVar": "AIPING_API_KEY_1", "proxyUrl": "http://127.0.0.1:18081" },
+        { "id": "member-key-2", "envVar": "AIPING_API_KEY_2", "proxyUrl": "http://127.0.0.1:18082" }
+      ]
+    }
+  ],
+  "models": ["Qwen3-32B", "DeepSeek-V3.2"],
+  "systemPrompt": "你是严谨的文本分析助手。",
+  "promptTemplate": "提炼要点：{{input}}",
+  "items": [
+    { "custom_id": "item-001", "inputText": "示例文本一：多平台多槽位算力调度。" },
+    { "custom_id": "item-002", "inputText": "示例文本二：JSONL 原子检查点与断点续跑。" }
+  ]
+}

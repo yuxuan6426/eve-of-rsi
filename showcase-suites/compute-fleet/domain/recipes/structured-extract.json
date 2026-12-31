@@ -1,0 +1,18 @@
+{
+  "id": "structured-extract",
+  "title": "批量结构化 JSON 提取",
+  "taskType": "structured",
+  "description": "对批量原始材料抽取严格 JSON 字段，并自动校验输出 JSON 合法性写入 results.jsonl。",
+  "systemPrompt": "你是结构化信息抽取助手。只输出合法 JSON 对象，不要包含额外解释文本。",
+  "promptTemplate": "请从以下材料（{{filename}}）中提取结构化字段（title, category, key_points, action_items），仅返回 JSON：\n\n{{input}}",
+  "responseFormat": { "type": "json_object" },
+  "maxTokens": "auto",
+  "temperature": 0.1,
+  "sampleItems": [
+    {
+      "custom_id": "json-001",
+      "sourceFile": "record-1.txt",
+      "inputText": "活动名称：春季黑客松；时间：48小时；核心交付：可运行的批处理算力调度工具。"
+    }
+  ]
+}

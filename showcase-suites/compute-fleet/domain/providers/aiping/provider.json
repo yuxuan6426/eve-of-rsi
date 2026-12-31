@@ -1,0 +1,53 @@
+{
+  "id": "aiping",
+  "name": "AI Ping",
+  "docUrl": "https://aiping.cn",
+  "baseUrl": "https://aiping.cn/api/v1",
+  "protocol": "openai-compatible",
+  "defaultEnvVar": "AIPING_API_KEY",
+  "currency": "CNY",
+  "endpoints": {
+    "models": "/models",
+    "balance": "/user/remain/points",
+    "chat": "/chat/completions"
+  },
+  "auth": {
+    "header": "Authorization",
+    "prefix": "Bearer "
+  },
+  "capabilities": {
+    "chat": true,
+    "structuredJson": true,
+    "vision": true,
+    "balanceProbe": true,
+    "providerRouting": true
+  },
+  "recommendedModels": {
+    "text": [
+      "Qwen3-32B",
+      "DeepSeek-V3.2",
+      "GLM-4.5-Air",
+      "Kimi-K3.2-Flash"
+    ],
+    "structured": [
+      "Qwen3-32B",
+      "DeepSeek-V3.2",
+      "Qwen2.5-32B-Instruct"
+    ],
+    "vision": [
+      "GLM-4.5V",
+      "Qwen3-VL-30B-A3B-Instruct"
+    ]
+  },
+  "calibratedLimits": {
+    "verifiedAt": "2026-12-31T11:20:42.356Z",
+    "mode": "gentle",
+    "model": "Qwen3-32B",
+    "omitMaxTokensSupported": true,
+    "maxOutputTokens": null,
+    "recommendedTimeoutMs": 240000,
+    "safeConcurrency": 2,
+    "structuredJsonSupported": true,
+    "chatLatencyMs": 5485
+  }
+}

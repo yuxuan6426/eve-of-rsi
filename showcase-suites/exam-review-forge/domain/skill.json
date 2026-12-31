@@ -21,6 +21,18 @@
       "fallback": "Pass pre-rendered diagram PNGs via --offline-raw-dir for pure B&W pixel lock and offline packaging"
     },
     {
+      "contract": "asc.compute.fleet-probe@1",
+      "provider": "compute-fleet",
+      "optional": true,
+      "fallback": "Use single-platform compute probe or run offline course scan directly"
+    },
+    {
+      "contract": "asc.compute.fleet-batch@1",
+      "provider": "compute-fleet",
+      "optional": true,
+      "fallback": "Run single-platform batch runner or supply pre-extracted OCR/review results offline"
+    },
+    {
       "contract": "asc.doc.gemini-typeset-pack@1",
       "provider": "gemini-doc-typeset",
       "optional": true,

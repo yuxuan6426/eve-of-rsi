@@ -13,24 +13,24 @@
 <p align="center">
   <img alt="Protocol ASC 2.0" src="https://img.shields.io/badge/Protocol-ASC%202.0-C2410C?style=flat-square" />
   <img alt="Release v2.2.1" src="https://img.shields.io/badge/Release-v2.2.1-0F172A?style=flat-square" />
-  <img alt="17 Showcase Cells" src="https://img.shields.io/badge/Cells-17%20Reference%20Cells-1E3A5F?style=flat-square" />
+  <img alt="18 Showcase Cells" src="https://img.shields.io/badge/Cells-18%20Reference%20Cells-1E3A5F?style=flat-square" />
   <img alt="Zero-Cron Shell Hook" src="https://img.shields.io/badge/Hooks-Antigravity%20%7C%20Codex%20%7C%20Claude-0F172A?style=flat-square" />
   <img alt="Apache-2.0 License" src="https://img.shields.io/badge/License-Apache--2.0-334155?style=flat-square" />
 </p>
 
 ---
 
-> This orphan branch mirrors a sanitized, production-ready workspace root built on **ShengSheng · Eve of RSI (ASC 2.0 Protocol · Release `v2.2.1`)**—featuring production/dev-only registry isolation, workspace-wide contract DAG & anti-triangle gates (`topology.mjs`), event-driven cross-host shell hooks (`hooks/asc-hook.mjs`), and **17 browsable reference cells** upgraded to `ensure`, `compact`, `contract`, and `resolve`.
+> This orphan branch mirrors a sanitized, production-ready workspace root built on **ShengSheng · Eve of RSI (ASC 2.0 Protocol · Release `v2.2.1`)**—featuring production/dev-only registry isolation, workspace-wide contract DAG & anti-triangle gates (`topology.mjs`), event-driven cross-host shell hooks (`hooks/asc-hook.mjs`), and **18 browsable reference cells** upgraded to `ensure`, `compact`, `contract`, and `resolve`.
 > For the formal protocol spec, core cell templates, and full framework suite, see the **[`main` branch](https://github.com/yuxuan6426/eve-of-rsi/blob/main/README.en.md)**; source of the product site lives on [`gh-pages`](https://github.com/yuxuan6426/eve-of-rsi/tree/gh-pages).
 
-[Workspace Maintenance (ZH)](workflows/workspace-maintenance.md) · [Project Task Continuity (ZH)](workflows/project-tasks.md) · [Office Bot Forge](https://github.com/yuxuan6426/asc-bot-forge) · [Decoupled Teaching Video Pipeline](https://github.com/yuxuan6426/teaching-experiment-video) · [`targeted-resume` Ledger](https://github.com/yuchen486/targeted-resume)
+[Workspace Maintenance (ZH)](workflows/workspace-maintenance.md) · [Project Task Continuity (ZH)](workflows/project-tasks.md) · [Compute Fleet Batch Cell](https://github.com/yuxuan6426/compute-fleet) · [Office Bot Forge](https://github.com/yuxuan6426/asc-bot-forge) · [Decoupled Teaching Video Pipeline](https://github.com/yuxuan6426/teaching-experiment-video) · [`targeted-resume` Ledger](https://github.com/yuchen486/targeted-resume)
 
 ## AI-Native One-Command Cold Boot (Paste into Any Coding Agent)
 
-Paste the prompt below into **Codex / Claude Code / Antigravity / WorkBuddy / Cursor** to clone this reference workspace into a permanent local directory, initialize all 17 standalone Git cells, pass the master heartbeat, and drill lock-crash rule recovery:
+Paste the prompt below into **Codex / Claude Code / Antigravity / WorkBuddy / Cursor** to clone this reference workspace into a permanent local directory, initialize all 18 standalone Git cells, pass the master heartbeat, and drill lock-crash rule recovery:
 
 ```text
-Clone and cold-boot the "ShengSheng · Eve of RSI" (ASC 2.0 · v2.2.1) 17-cell production reference workspace (workspace-showcase), then run the master heartbeat, contract DAG audit, and rule-recovery drill.
+Clone and cold-boot the "ShengSheng · Eve of RSI" (ASC 2.0 · v2.2.1) 18-cell production reference workspace (workspace-showcase), then run the master heartbeat, contract DAG audit, and rule-recovery drill.
 
 [Reference Paths]
 - Branch Guide: https://github.com/yuxuan6426/eve-of-rsi/blob/workspace-showcase/README.en.md
@@ -43,14 +43,14 @@ Clone and cold-boot the "ShengSheng · Eve of RSI" (ASC 2.0 · v2.2.1) 17-cell p
 1. Verify Node.js 24+, Git, a configured Git identity, Python 3.10+, and Chrome/Edge (used by blueprint-figure-svg and blueprint-pages-kit for 2x headless rendering checks).
 2. NEVER clone a permanent ASC workspace into a temp folder, chat date folder (e.g. Documents/Codex/YYYY-MM-DD/), or outputs/! Confirm a fixed permanent root first (Windows: D:\ASC or %USERPROFILE%\ASC; macOS/Linux: ~/ASC), then run:
    git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git <permanent-root>
-3. Inside that permanent root, run `node maintenance/bootstrap-showcase.mjs` (initializes all 17 standalone Git cells and patrols the 13 zero-Conda portable cells by default; pass `--all` on machines with Conda/MATLAB toolchains; pass `--allow-ephemeral` only for disposable trials).
+3. Inside that permanent root, run `node maintenance/bootstrap-showcase.mjs` (initializes all 18 standalone Git cells and patrols the 14 zero-Conda portable cells by default; pass `--all` on machines with Conda/MATLAB toolchains; pass `--allow-ephemeral` only for disposable trials).
 4. Run `node maintenance/verify-rule-recovery.mjs "<Your Full Harness>" "<Your Full Model>"` to verify lock-crash recovery and single-rule retraction.
 5. Report the permanent path, bootstrap summary, and heartbeat receipt, and propose the hooks/asc-hook.mjs configuration for my harness (Antigravity / Codex / Claude Code) before editing any global config.
 ```
 
 ## What Lives in This Branch?
 
-No private project files, no OS scheduled tasks—just a lean operations skeleton backed by event-driven shell hooks, dual production/dev registries, and 17 readable cell snapshots:
+No private project files, no OS scheduled tasks—just a lean operations skeleton backed by event-driven shell hooks, dual production/dev registries, and 18 readable cell snapshots:
 
 ```text
 .
@@ -63,17 +63,17 @@ No private project files, no OS scheduled tasks—just a lean operations skeleto
 ├── hooks/
 │   └── asc-hook.mjs                      # Cross-host shell lifecycle hook for Antigravity / Codex / Claude Code (SessionStart / PostToolUse / Stop)
 ├── maintenance/
-│   ├── bootstrap-showcase.mjs            # Initializes all 17 showcase-suites/ snapshots into suites/ standalone Git cells (with permanent-path guard)
+│   ├── bootstrap-showcase.mjs            # Initializes all 18 showcase-suites/ snapshots into suites/ standalone Git cells (with permanent-path guard)
 │   ├── verify-rule-recovery.mjs          # End-to-end lock-crash recovery & single-rule retraction drill
 │   ├── restore-suites.mjs                # Rebuilds the workspace cleanly from standalone cell Git remotes via registry.json
 │   └── recover-codex-entries.mjs         # Codex host-entry rehearsal, atomic rollback & replay helper
 ├── workflows/
 │   ├── project-tasks.md                  # Cross-session project invocation & checkpoint resume conventions
 │   └── workspace-maintenance.md          # Host discovery, shell hooks, history compaction & data ownership policy
-└── showcase-suites/                      # 17 browsable reference cells upgraded to the v2.2.1 (ensure/compact/contract/resolve) 17-file kernel
+└── showcase-suites/                      # 18 browsable reference cells upgraded to the v2.2.1 (ensure/compact/contract/resolve) 17-file kernel
 ```
 
-## 17 Curated Reference Cells
+## 18 Curated Reference Cells
 
 ### 1. Meta, Release & Blueprint Engineering (7)
 
@@ -101,7 +101,10 @@ No private project files, no OS scheduled tasks—just a lean operations skeleto
 - **`sculta`** — Parametric 3D CAD modeling & offline Three.js preview (locked `environment.json`) with automatic exploded-view web viewer.
   Files: [domain/guide.md](showcase-suites/sculta/domain/guide.md) · [domain/adapter.mjs](showcase-suites/sculta/domain/adapter.mjs)
 
-### 3. Multi-Cloud GPU Compute Orchestration (2)
+### 3. Multi-Cloud & Third-Party Compute Orchestration (3)
+
+- **`compute-fleet`** — Multi-provider, multi-key batch scheduler cell (standalone repo: [`yuxuan6426/compute-fleet`](https://github.com/yuxuan6426/compute-fleet) · [Product Site](https://yuxuan6426.github.io/compute-fleet/?lang=en)): isolated onboarding from env + docs URL, live `calibrate` with full-output `auto` defaults, adaptive proxy/soft isolation, 429 AIMD, and resumable JSONL runs; exports `asc.compute.fleet-probe@1`, `fleet-batch@1`, and `fleet-onboard@1`.
+  Files: [domain/guide.md](showcase-suites/compute-fleet/domain/guide.md) · [domain/skill.json](showcase-suites/compute-fleet/domain/skill.json)
 
 - **`inkstone-compute`** — Intern Discovery cloud compute (upstream: [`yuxuan6426/inkstone-compute`](https://github.com/yuxuan6426/inkstone-compute)): cloud disk sync, training jobs, and dev instances.
   Files: [domain/guide.md](showcase-suites/inkstone-compute/domain/guide.md) · [domain/adapter.mjs](showcase-suites/inkstone-compute/domain/adapter.mjs)
@@ -118,7 +121,7 @@ No private project files, no OS scheduled tasks—just a lean operations skeleto
   Files: [domain/guide.md](showcase-suites/video-assembly/domain/guide.md) · [domain/environment.json](showcase-suites/video-assembly/domain/environment.json)
 - **`gemini-doc-typeset`** — Standalone multi-preset Gemini Task Mode dual-format (`.docx` + `.pdf`) typesetting & offline gate cell (`handout`/`paper`/`spec`/`general`), exporting `asc.doc.gemini-typeset-pack@1`.
   Files: [domain/guide.md](showcase-suites/gemini-doc-typeset/domain/guide.md) · [domain/skill.json](showcase-suites/gemini-doc-typeset/domain/skill.json)
-- **`exam-review-forge`** — Multi-source study materials pipeline consuming `asc.doc.gemini-typeset-pack@1` while keeping course scanning, dual-track clustering, and pure B&W figure checks cleanly decoupled.
+- **`exam-review-forge`** — Multi-source study materials pipeline optionally consuming [`compute-fleet`](showcase-suites/compute-fleet/domain/skill.json) (`asc.compute.fleet-probe@1` / `fleet-batch@1`) and [`gemini-doc-typeset`](showcase-suites/gemini-doc-typeset/domain/skill.json) (`asc.doc.gemini-typeset-pack@1`) while keeping course scanning, dual-track clustering, and pure B&W figure checks cleanly decoupled.
   Files: [domain/guide.md](showcase-suites/exam-review-forge/domain/guide.md) · [OKF Index](showcase-suites/exam-review-forge/domain/okf/index.md)
 
 ## Manual Cold-Boot Commands
@@ -128,7 +131,7 @@ No private project files, no OS scheduled tasks—just a lean operations skeleto
 git clone -b workspace-showcase --single-branch https://github.com/yuxuan6426/eve-of-rsi.git ~/ASC
 cd ~/ASC
 
-# 1. Initialize all 17 standalone Git cells under suites/ and patrol the 13 zero-Conda portable cells
+# 1. Initialize all 18 standalone Git cells under suites/ and patrol the 14 zero-Conda portable cells
 # (Pass --all to also register & pulse the 4 Conda/toolchain cells; --allow-ephemeral only for temp trials)
 node maintenance/bootstrap-showcase.mjs
 
