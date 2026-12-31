@@ -31,14 +31,18 @@
 
 ## 为什么要用生生？你能直接获得的 6 个好处
 
-| 你正在被折磨的问题 | 生生（ASC 2.0）怎么解决 | 用了之后带来的实际好处 |
-| :--- | :--- | :--- |
-| **1. 换个 Harness 就跑偏** | 把步骤、输入输出契约、环境与验收抽离出提示词，固化进统一协议与独立细胞 CLI | **一次封装，全宿主同义执行**：Codex 封好的复杂技能，切到 Antigravity / Claude Code / WorkBuddy 走同一套协议，绝不靠模型临场猜意图 |
-| **2. `SKILL.md` 越写越长，塞爆上下文** | 注册到任何宿主目录的永远只有**极简薄入口**（正文仅 1 行指令，含元信息与归属标记共 7 行 / ~200 字节） | **常驻零负担、按需逐层加载**：平时几乎不占 Token；只有真正命中任务时，才按需展开 `GUIDE.md`、运行说明与相关经验，装几十个技能依然不降智 |
-| **3. 依赖打架、临时文件弄脏业务项目** | **套件内跑工作区，业务留在项目**：运行环境、临时作业与写锁隔离在细胞内部 `.local/`，项目只放输入、检查点与成品 | **目录极度干净、隐私绝不混入、迁机秒复现**：删改项目不伤技能，升级技能不脏项目；不同技能的 Python / Node 依赖互不冲突，换台电脑克隆细胞仓即可冷启动 |
-| **4. 教过的坑明天忘，改了又怕改坏** | 验收通过后自动把有效方法写进细胞自有 **OKF 经验库**；想改变行为的新规则须先闯过全量验收门禁再原子启用 | **能力真的越用越强，且随时可逆**：经验跨会话跨宿主复用；规则不通过门禁绝不上线，上线后可随时单条撤回，且正在跑的旧任务不受影响 |
-| **5. 入口漂移、历史膨胀、计划任务像病毒** | **事件驱动壳层 Hook（[asc-hook.mjs](hub/asc-hook.mjs)）+ 调用前 `ensure` + 无损历史压缩 `compact`**，彻底告别系统计划任务 | **零底层常驻、毫秒级自愈、轻盈可回溯**：会话启动零子进程静默修复薄入口，报错恢复轮单次去重反刍；提交数达阈值自动无损归档至 `history/epoch-NNN.jsonl` 并瘦身 Git 根 |
-| **6. 多技能组合变成“蜘蛛网”过度链接** | **版本化 `exports / consumes` 契约 + `< 500B` 契约卡 + `resolve` 白名单寻址 + 全图 DAG 门禁**（[topology.mjs](cell/lib/topology.mjs) / [resolve.mjs](cell/lib/resolve.mjs)） | **像高内聚芯片一样自由插拔组合**：高阶细胞只写本领域纯 LoRA 增量，不复制下层网关或写死跨仓路径；`heartbeat.mjs graph` 自动阻断环路、传递三角（`C→A→B` 且 `C→B`）与开发态泄露，还支持 `ASC_SUITE_MAP` 零前置打包分发 |
+- **1. 换个 Harness 就跑偏 → 一次封装，全宿主同义执行**
+  把步骤、输入输出契约、环境与验收抽离出提示词，固化进统一协议与独立细胞 CLI；Codex 封好的复杂技能，切到 Antigravity、Claude Code 或 WorkBuddy 走同一套确定性协议，不靠模型临场猜意图。
+- **2. `SKILL.md` 越写越长，塞爆上下文 → 常驻零负担、按需逐层加载**
+  注册到任何宿主目录的永远只有极简薄入口（正文仅 1 行指令，含元信息与归属标记共 7 行 / ~200 字节）；命中任务时才按需展开 `GUIDE.md`、运行说明与相关经验，装几十个技能依然不降智。
+- **3. 依赖打架、临时文件弄脏业务项目 → 目录极度干净、迁机秒复现**
+  运行环境、临时作业与写锁隔离在细胞内部 `.local/`，业务项目只保留输入、检查点与成品；不同技能的 Python / Node 依赖互不冲突，私有材料绝不混入技能包，换台电脑克隆细胞仓即可冷启动。
+- **4. 教过的坑明天忘，改了又怕改坏 → 能力越用越强，且随时可逆**
+  验收通过后自动把有效方法写进细胞自有 **OKF 经验库**；想改变行为的新规则须先闯过全量验收门禁再原子启用，上线后支持随时单条撤回，正在跑的旧任务不受影响。
+- **5. 入口漂移、历史膨胀、计划任务像病毒 → 零常驻、毫秒级自愈、轻盈可回溯**
+  事件驱动壳层 Hook（[asc-hook.mjs](hub/asc-hook.mjs)）+ 调用前 `ensure` + 无损历史压缩 `compact`，彻底告别系统计划任务；会话启动零子进程静默修复薄入口，报错恢复轮单次去重反刍，提交达阈值自动无损归档至 `history/epoch-NNN.jsonl`。
+- **6. 多技能组合变成“蜘蛛网”过度链接 → 像高内聚芯片一样自由插拔组合**
+  版本化 `exports / consumes` 契约 + `< 500B` 契约卡 + `resolve` 白名单寻址 + 全图 DAG 门禁（[topology.mjs](cell/lib/topology.mjs) / [resolve.mjs](cell/lib/resolve.mjs)）；高阶细胞只写本领域纯 LoRA 增量，`heartbeat.mjs graph` 自动阻断环路、传递三角（`C→A→B` 且 `C→B`）与开发态泄露，并支持 `ASC_SUITE_MAP` 零前置打包分发。
 
 ## AI-Native 一键接入（复制给任意 Coding Agent）
 
@@ -236,15 +240,13 @@ cat result.json
 
 ## 文档导航
 
-| 文档 | 内容 |
-| :--- | :--- |
-| [SPEC.md](SPEC.md) | ASC 2.0 正式规范：归属边界、薄入口发现、检查点、OKF 与原子规则事务 |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 系统架构蓝图、任务与经验回流时序、维护入口契约 |
-| [creator/AUTHORING.md](creator/AUTHORING.md) | 编写你自己的跨宿主领域包与规则候选提案 |
-| [docs/WINDOWS.md](docs/WINDOWS.md) | Windows PowerShell 7 完整上手与 WorkBuddy / Codex 接入 |
-| [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | 兼容范围与真实生产实践摘要 |
-| [docs/VERIFICATION.md](docs/VERIFICATION.md) | 自动化验收用例矩阵与复现记录 |
-| [docs/MAINTENANCE.md](docs/MAINTENANCE.md) | 变更归属、复验步骤与 `learn` 经验回流演练 |
+- **[SPEC.md](SPEC.md)** — ASC 2.0 正式规范：归属边界、薄入口发现、检查点、OKF、契约拓扑与原子规则事务
+- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — 系统架构蓝图、任务与经验回流时序、维护入口契约
+- **[creator/AUTHORING.md](creator/AUTHORING.md)** — 编写跨宿主领域包、契约声明与规则候选提案
+- **[docs/WINDOWS.md](docs/WINDOWS.md)** — Windows PowerShell 7 完整上手与 WorkBuddy / Codex / Antigravity 接入
+- **[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)** — 兼容范围与真实生产实践摘要
+- **[docs/VERIFICATION.md](docs/VERIFICATION.md)** — 自动化验收用例矩阵与复现记录
+- **[docs/MAINTENANCE.md](docs/MAINTENANCE.md)** — 变更归属、复验步骤与 `learn` 经验回流演练
 
 <details>
 <summary><strong>AI-Native Prompt：基于母版内核二次开发或贡献 PR</strong></summary>

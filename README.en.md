@@ -31,14 +31,18 @@ Use agents long enough and the rest piles up too: `SKILL.md` files bloat until s
 
 ## Why Use ShengSheng? Six Concrete Benefits
 
-| The Pain You Hit Today | How ShengSheng (ASC 2.0) Solves It | What You Gain Immediately |
-| :--- | :--- | :--- |
-| **1. Switching harnesses drifts complex workflows** | Moves steps, I/O contracts, locked runtimes, and acceptance checks out of fragile prose into one deterministic protocol & CLI | **Pack once, run identically everywhere**: a complex cell built in Codex runs under the exact same contract in Antigravity, Claude Code, or WorkBuddy—no guessing |
-| **2. `SKILL.md` bloats and eats your context window** | Registers only an **ultra-thin stub** into any host skills folder (1 instruction line, 7 lines / ~200 bytes total with frontmatter & owner tag) | **Zero always-on context bloat**: install dozens of cells without dulling the model; `GUIDE.md`, runtime rules, and relevant OKF notes load strictly on demand |
-| **3. Dependency clashes & messy project folders** | **Cell runs in its own workspace; project owns only work files**: locked runtimes, scratch jobs, and write locks live inside the cell's `.local/` | **Clean repos, zero secret leaks, instant machine migration**: projects stay spotless with inputs, checkpoints, and deliverables; clone any cell repo on a new machine to cold-boot |
-| **4. Lessons vanish overnight; edits break old runs** | Post-verification reflection commits proven fixes into cell-owned **OKF knowledge**; behavioral rules must clear full domain tests before atomic activation | **Real compounding growth that stays reversible**: knowledge transfers across sessions and harnesses; failing rules never ship; any single rule can be retracted while in-flight tasks stay pinned |
-| **5. Broken entries, bloated history & intrusive OS cron jobs** | **Event-driven shell hooks ([asc-hook.mjs](hub/asc-hook.mjs)) + sub-10ms `ensure` + lossless `compact`**, completely retiring OS scheduled tasks | **Zero background daemons, millisecond self-healing, bounded Git roots**: `SessionStart` heals drifted stubs with zero subprocesses; `Stop` nudges deduplicated reflection only on error-recovery turns; `compact` archives epochs losslessly into `history/epoch-NNN.jsonl` |
-| **6. Multi-skill composition tangles into a brittle spiderweb** | **Versioned `exports / consumes` contracts + `< 500B` contract cards + allowlisted `resolve` + workspace DAG gate** ([topology.mjs](cell/lib/topology.mjs) / [resolve.mjs](cell/lib/resolve.mjs)) | **Compose cells like clean chips without coupling**: high-order cells keep only pure domain deltas instead of copying transport stacks or piercing sibling paths; `heartbeat.mjs graph` blocks cycles, transitive triangles (`C→A→B` & `C→B`), and dev leaks while `ASC_SUITE_MAP` enables zero-prereq bundling |
+- **1. Switching harnesses drifts complex workflows → Pack once, run identically everywhere**
+  Moves steps, I/O contracts, locked runtimes, and acceptance checks out of fragile prose into one deterministic protocol and CLI; a cell built in Codex runs identically in Antigravity, Claude Code, or WorkBuddy without guesswork.
+- **2. `SKILL.md` bloats and eats your context window → Zero always-on context bloat**
+  Registers only an ultra-thin stub into any host skills folder (1 instruction line, 7 lines / ~200 bytes total); `GUIDE.md`, runtime rules, and relevant OKF notes load strictly on demand even with dozens of installed cells.
+- **3. Dependency clashes & messy project folders → Clean repos & instant cold-boot migration**
+  Locked runtimes, scratch jobs, and write locks live inside the cell's `.local/` while projects hold only inputs, checkpoints, and deliverables—zero secret leaks, zero Python/Node collisions, and instant cold boot from Git on a new machine.
+- **4. Lessons vanish overnight; edits break old runs → Compounding growth that stays reversible**
+  Verified fixes commit to cell-owned **OKF knowledge**; behavioral rules must clear full acceptance gates before atomic activation, any single rule can be retracted cleanly, and in-flight tasks stay pinned.
+- **5. Broken entries, bloated history & intrusive OS cron jobs → Zero daemons, millisecond self-healing**
+  Event-driven shell hooks ([asc-hook.mjs](hub/asc-hook.mjs)) + sub-10ms `ensure` + lossless `compact` replace OS scheduled tasks—`SessionStart` heals drifted stubs with zero subprocesses, `Stop` nudges deduplicated reflection only on error-recovery turns, and `compact` archives epochs into `history/epoch-NNN.jsonl`.
+- **6. Multi-skill composition tangles into a spiderweb → Clean composable chips with DAG gates**
+  Versioned `exports / consumes` contracts + `< 500B` contract cards + allowlisted `resolve` + workspace DAG gate ([topology.mjs](cell/lib/topology.mjs) / [resolve.mjs](cell/lib/resolve.mjs)) keep high-order cells to pure domain deltas, block cycles, transitive triangles (`C→A→B` & `C→B`), and dev leaks, and support zero-prereq `ASC_SUITE_MAP` bundling.
 
 ## AI-Native One-Click Entry (Paste into Any Coding Agent)
 
@@ -236,15 +240,13 @@ You will see the tiny `SKILL.md` stub (1 instruction line, 7 lines total with fr
 
 ## Documentation
 
-| Document | Scope |
-| :--- | :--- |
-| [SPEC.en.md](SPEC.en.md) ([ZH](SPEC.md)) | Formal ASC 2.0 specification: ownership, thin entries, checkpoints, OKF & rule transactions |
-| [docs/ARCHITECTURE.en.md](docs/ARCHITECTURE.en.md) ([ZH](docs/ARCHITECTURE.md)) | Architecture blueprint, data flow, and maintenance contracts |
-| [creator/AUTHORING.md](creator/AUTHORING.md) | Authoring portable domain packages and rule proposals |
-| [docs/WINDOWS.en.md](docs/WINDOWS.en.md) ([ZH](docs/WINDOWS.md)) | Windows PowerShell 7 quickstart and Codex / Antigravity / WorkBuddy binding |
-| [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | Compatibility scope and production practice summaries |
-| [docs/VERIFICATION.md](docs/VERIFICATION.md) | Automated verification matrix and replay log |
-| [docs/MAINTENANCE.md](docs/MAINTENANCE.md) | Change ownership, verification checklist, and `learn` walkthrough |
+- **[SPEC.en.md](SPEC.en.md)** ([ZH](SPEC.md)) — Formal ASC 2.0 specification: ownership, thin entries, checkpoints, OKF, contract topology & rule transactions
+- **[docs/ARCHITECTURE.en.md](docs/ARCHITECTURE.en.md)** ([ZH](docs/ARCHITECTURE.md)) — Architecture blueprint, data flow, and maintenance contracts
+- **[creator/AUTHORING.md](creator/AUTHORING.md)** — Authoring portable domain packages, contracts, and rule proposals
+- **[docs/WINDOWS.en.md](docs/WINDOWS.en.md)** ([ZH](docs/WINDOWS.md)) — Windows PowerShell 7 quickstart and Codex / Antigravity / WorkBuddy binding
+- **[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)** — Compatibility scope and production practice summaries
+- **[docs/VERIFICATION.md](docs/VERIFICATION.md)** — Automated verification matrix and replay log
+- **[docs/MAINTENANCE.md](docs/MAINTENANCE.md)** — Change ownership, verification checklist, and `learn` walkthrough
 
 <details>
 <summary><strong>AI-Native Prompt: Extend or contribute to the ASC 2.0 core template</strong></summary>
