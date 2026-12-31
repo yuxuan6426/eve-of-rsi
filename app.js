@@ -11,10 +11,10 @@ const I18N = {
     eyebrowMeta: '一次封装 · 全宿主零偏移 · 极简薄入口 · 契约组合零耦合',
     heroTitleMain: '生生',
     heroThesis: '简单任务根本不需要 Skill；真正需要 Skill 的，都是最怕理解偏移的复杂长链路。',
-    heroLead: '你在 Codex 里跑通并封好的复杂技能，换到 Antigravity 或 Claude Code 一调用就容易理解跑偏；技能装多了不仅 <code>SKILL.md</code> 塞爆上下文，多技能串联更会退化成互相绑死的蜘蛛网。生生（ASC 2.0 v2.2）把复杂能力封装成独立运转、极简薄入口、契约插拔组合、会安全成长且自带自愈门禁的 Git 技能细胞——把秩序与平静还给人。',
+    heroLead: '你在 Codex 里跑通并封好的复杂技能，换到 Antigravity 或 Claude Code 一调用就容易理解跑偏；技能装多了不仅 <code>SKILL.md</code> 塞爆上下文，多技能串联更会退化成互相绑死的蜘蛛网。生生（协议系列 ASC 2.0 · 当前发行版 <code>v2.2.1</code>）把复杂能力封装成独立运转、极简薄入口、契约插拔组合、会安全成长且自带自愈门禁的 Git 技能细胞——把秩序与平静还给人。',
     heroCtaCopy: '一键复制 AI-Native 接入 Prompt',
     heroCtaExplore: '体验 5 大工作逻辑 ↓',
-    linkShowcase: '16 细胞生产参考工作区 ↗',
+    linkShowcase: '17 细胞生产参考工作区 ↗',
     linkSpec: 'ASC 2.0 正式规范 ↗',
     linkTopo: '契约与零三角门禁 ↗',
     linkHook: '三宿主壳层 Hook ↗',
@@ -78,17 +78,17 @@ const I18N = {
     p2CardTitle: '职业经历与事实增长库',
     p2CardDesc: '私有履历与联系方式严格锁在本地数据边界，日常新成果跨会话通过 <code>growth</code> 持续入账并随时可撤回；按真实招聘 JD 硬判据输出纯黑白 A4 单页 PDF 与离线 HTML，由 <code>audit:copy</code> 与 <code>inspect:pdf</code> 守住底线。',
     p2CardExtra: '私有数据零外泄 · 支持无损历史压缩',
-    cellsTitle: '参考工作区分支 <code>workspace-showcase</code> · 16 颗 v2.2 契约解耦示范细胞',
+    cellsTitle: '参考工作区分支 <code>workspace-showcase</code> · 17 颗 v2.2.1 契约解耦示范细胞',
     cellsLink: '浏览分支源码 ↗',
-    cfAll: '全部 (16)',
+    cfAll: '全部 (17)',
     cfMeta: '元能力与蓝图 (7)',
     cfSci: '科研与三维可视化 (3)',
     cfGpu: '跨云算力调度 (2)',
-    cfMedia: '多模态音视频与排版 (4)',
+    cfMedia: '多模态音视频与排版 (5)',
     aiTitle: '人看懂为什么好用，干活直接交给 Agent',
     aiSub: '选好场景，复制带精确 GitHub 路径链接的 AI-Native Prompt，贴给 Codex / Antigravity / Claude Code / WorkBuddy 即可上手。',
     ptab1: '01 · 3 分钟沙箱体验薄入口与断点续跑',
-    ptab2: '02 · 一键冷启动 16 细胞生产参考工作区',
+    ptab2: '02 · 一键冷启动 17 细胞生产参考工作区',
     ptab3: '03 · 把你现有的复杂流程封成第一颗细胞',
     ptab4: '04 · 全图契约解耦与消除过度链接审计',
     btnCopy: '复制 Prompt',
@@ -104,10 +104,10 @@ const I18N = {
     eyebrowMeta: 'Pack Once · Zero Drift · Thin Entry · Contract DAG',
     heroTitleMain: 'ShengSheng',
     heroThesis: 'Simple tasks never needed skills. Complex workflows do—and complex workflows cannot survive semantic drift.',
-    heroLead: 'A complex workflow packaged inside Codex often drifts the moment you invoke it from Antigravity or Claude Code; bloated <code>SKILL.md</code> files burn context, and multi-skill pipelines tangle into brittle spiderwebs. ASC 2.0 v2.2 turns complex capabilities into standalone, contract-typed, self-growing, self-healing Git skill cells.',
+    heroLead: 'A complex workflow packaged inside Codex often drifts the moment you invoke it from Antigravity or Claude Code; bloated <code>SKILL.md</code> files burn context, and multi-skill pipelines tangle into brittle spiderwebs. ShengSheng (Protocol ASC 2.0 · Release <code>v2.2.1</code>) turns complex capabilities into standalone, contract-typed, self-growing, self-healing Git skill cells.',
     heroCtaCopy: 'Copy AI-Native Onboarding Prompt',
     heroCtaExplore: 'Explore 5 Core Mechanics ↓',
-    linkShowcase: '16-Cell Production Reference Workspace ↗',
+    linkShowcase: '17-Cell Production Reference Workspace ↗',
     linkSpec: 'ASC 2.0 Formal Spec ↗',
     linkTopo: 'Contract & Anti-Triangle DAG ↗',
     linkHook: 'Cross-Host Shell Hook ↗',
@@ -171,17 +171,17 @@ const I18N = {
     p2CardTitle: 'Living Career Fact Ledger',
     p2CardDesc: 'Private career history stays strictly isolated while new shipped milestones accumulate via <code>growth</code> (with instant revert); exports tailored A4 PDFs/HTML gated by <code>audit:copy</code> and <code>inspect:pdf</code>.',
     p2CardExtra: 'Private facts stay local · Lossless history compaction',
-    cellsTitle: 'Reference Branch <code>workspace-showcase</code> · 16 Curated Cells (v2.2 DAG)',
+    cellsTitle: 'Reference Branch <code>workspace-showcase</code> · 17 Curated Cells (v2.2.1 DAG)',
     cellsLink: 'Browse Branch ↗',
-    cfAll: 'All (16)',
+    cfAll: 'All (17)',
     cfMeta: 'Meta & Blueprint (7)',
     cfSci: 'Sci & 3D Viz (3)',
     cfGpu: 'Cloud GPU (2)',
-    cfMedia: 'Media & Exam (4)',
+    cfMedia: 'Media & Publishing (5)',
     aiTitle: 'Clear Value for Humans. One-Click Execution for Agents.',
     aiSub: 'Choose a goal and paste the repo-linked AI-native prompt straight into Codex, Antigravity, Claude Code, or WorkBuddy.',
     ptab1: '01 · Try Thin Entry & Resume in 3 Min',
-    ptab2: '02 · Boot 16-Cell Reference Workspace',
+    ptab2: '02 · Boot 17-Cell Reference Workspace',
     ptab3: '03 · Pack Your Own Complex Workflow',
     ptab4: '04 · Audit & Decouple Cell Topology',
     btnCopy: 'Copy Prompt',
@@ -428,17 +428,18 @@ const TOPO_MODES = {
 const PROMPTS = {
   zh: {
     quickstart: {
-      hint: 'TARGET // main · SPEC.md + AGENTS.md + WINDOWS.md',
-      body: `请为我部署并体验「生生 · Eve of RSI（ASC 2.0）」自生长技能细胞环境。
+      hint: 'TARGET // main (v2.2.1) · SPEC.md + AGENTS.md + WINDOWS.md',
+      body: `请为我部署并体验「生生 · Eve of RSI」（协议系列：ASC 2.0，当前发行版：v2.2.1）自生长技能细胞环境。
 
-【参考来源】
+【参考来源（与 v2.2.1 Tag 及 package.json 严格一致）】
 - 仓库主页：${REPO}
+- 当前发行版：${REPO}/releases/tag/v2.2.1
 - 正式规范：${REPO}/blob/main/SPEC.md
 - 代理约定：${REPO}/blob/main/AGENTS.md
 - Windows 指引：${REPO}/blob/main/docs/WINDOWS.md
 
 【执行步骤】
-1. 核对本机具备 Node.js 24+、Git 与有效 Git 提交身份；克隆仓库并执行 npm run verify。
+1. 核对本机具备 Node.js 24+、Git 与有效 Git 提交身份；克隆仓库并核对 package.json 为 2.2.1（或最新主干），执行 npm run verify。
 2. 将 ASC_HARNESS 与 ASC_MODEL 设为本次实际 Harness 全称与完整模型名。
 3. 明确区分「一次性体验」与「正式长期部署」：
    - 一次性体验：在临时沙箱派生 skills-creat 与 hub，封装 text-report，仅绑定临时宿主目录（不要写入正式 ~/.agents/skills），给我看生成的极简薄入口 SKILL.md（正文 1 行，含元信息共 7 行）并完成首轮心跳体检。
@@ -446,8 +447,8 @@ const PROMPTS = {
 4. 运行示例任务到 normalize 检查点后暂停，另起进程 status → resume 完成交付，确认业务目录保持干净。`
     },
     showcase: {
-      hint: 'TARGET // workspace-showcase · 16 v2.2 Cells + Contract DAG + Shell Hook',
-      body: `请为我克隆并冷启动「生生 · Eve of RSI」的 16 细胞生产参考工作区（workspace-showcase，v2.2 契约解耦版）。
+      hint: 'TARGET // workspace-showcase · 17 v2.2.1 Cells + Contract DAG + Shell Hook',
+      body: `请为我克隆并冷启动「生生 · Eve of RSI」（ASC 2.0 协议 · v2.2.1 发行版）的 17 细胞生产参考工作区（workspace-showcase）。
 
 【参考路径】
 - 分支说明：${REPO}/blob/workspace-showcase/README.md
@@ -458,12 +459,12 @@ const PROMPTS = {
 【执行步骤】
 1. 严禁克隆在临时目录、对话日期目录（如 Documents/Codex/YYYY-MM-DD/）或 outputs/ 下！先确认固定永久根目录（Windows 推荐 D:\\ASC 或 %USERPROFILE%\\ASC，macOS/Linux 推荐 ~/ASC），再执行：
    git clone -b workspace-showcase --single-branch ${REPO}.git <固定永久路径>
-2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（默认初始化全部 16 颗细胞并体检 12 颗跨平台零 Conda 细胞；具备 Conda/MATLAB 工具链可追加 --all），随后运行 node heartbeat.mjs graph 核验全图无环/无传递三角/契约一致。
+2. 进入该永久目录运行 node maintenance/bootstrap-showcase.mjs（默认初始化全部 17 颗细胞并体检 13 颗跨平台零 Conda 细胞；具备 Conda/MATLAB 工具链可追加 --all），随后运行 node heartbeat.mjs graph 核验全图无环/无传递三角/契约一致。
 3. 按我的宿主（Antigravity / Codex / Claude Code）挂载 hooks/asc-hook.mjs，并运行 node maintenance/verify-rule-recovery.mjs "<实际 Harness>" "<实际模型全称>" 体验锁冲突自愈与单条规则撤回。`
     },
     author: {
-      hint: 'TARGET // creator/AUTHORING.md + examples/',
-      body: `请按「生生 · Eve of RSI（ASC 2.0）」协议，把我当前项目的复杂工作流封装成一颗跨 Harness 零偏移、极简薄入口的自生长细胞。
+      hint: 'TARGET // v2.2.1 · creator/AUTHORING.md + examples/',
+      body: `请按「生生 · Eve of RSI」（ASC 2.0 协议 · v2.2.1 发行版）规范，把我当前项目的复杂工作流封装成一颗跨 Harness 零偏移、极简薄入口、带版本化契约声明的自生长细胞。
 
 【参考路径】
 - 领域包编写契约：${REPO}/blob/main/creator/AUTHORING.md
@@ -475,8 +476,8 @@ const PROMPTS = {
 2. 编写 verify 与 test 门禁并阻断未声明的 .env 凭据，使用 skills-creat 封装到固定永久工作区并验证跨进程 resume。`
     },
     topology: {
-      hint: 'TARGET // v2.2 Contract DAG · cell/lib/topology.mjs + cell/lib/resolve.mjs',
-      body: `请按「生生 · Eve of RSI（ASC 2.0 v2.2）」契约与反过度链接规范，审计并解耦我工作区内的多技能依赖拓扑。
+      hint: 'TARGET // v2.2.1 Contract DAG · cell/lib/topology.mjs + cell/lib/resolve.mjs',
+      body: `请按「生生 · Eve of RSI」（ASC 2.0 协议 · v2.2.1 发行版）契约与反过度链接规范，审计并解耦我工作区内的多技能依赖拓扑。
 
 【参考路径】
 - 契约与拓扑正式规范：${REPO}/blob/main/SPEC.md
@@ -492,17 +493,18 @@ const PROMPTS = {
   },
   en: {
     quickstart: {
-      hint: 'TARGET // main · SPEC.en.md + AGENTS.md + WINDOWS.en.md',
-      body: `Please set up and walk me through "ShengSheng · Eve of RSI (ASC 2.0)".
+      hint: 'TARGET // main (v2.2.1) · SPEC.en.md + AGENTS.md + WINDOWS.en.md',
+      body: `Please set up and walk me through "ShengSheng · Eve of RSI" (Protocol: ASC 2.0, Release: v2.2.1).
 
-[Reference Paths]
+[Reference Paths (aligned with v2.2.1 tag & package.json)]
 - Repository: ${REPO}/blob/main/README.en.md
+- Release Tag: ${REPO}/releases/tag/v2.2.1
 - Formal Spec: ${REPO}/blob/main/SPEC.en.md
 - Agent Conventions: ${REPO}/blob/main/AGENTS.md
 - Windows Quickstart: ${REPO}/blob/main/docs/WINDOWS.en.md
 
 [Steps]
-1. Verify Node.js 24+, Git, and Git identity; clone and pass npm run verify.
+1. Verify Node.js 24+, Git, and Git identity; clone, confirm package.json is 2.2.1 (or latest main), and pass npm run verify.
 2. Set ASC_HARNESS and ASC_MODEL to your actual full harness and model names.
 3. Keep disposable sandboxes strictly separate from permanent workspaces:
    - Sandbox trial: derive skills-creat and hub in a temp folder, pack text-report, bind ONLY a trial host folder (never real ~/.agents/skills), show me the ultra-thin SKILL.md (1 instruction line, 7 lines total), and run heartbeat.
@@ -510,8 +512,8 @@ const PROMPTS = {
 4. Pause a sample task at normalize, resume from a separate process, and confirm the user project stays clean.`
     },
     showcase: {
-      hint: 'TARGET // workspace-showcase · 16 v2.2 Cells + Contract DAG + Shell Hook',
-      body: `Clone and cold-boot the 16-cell reference production workspace (workspace-showcase, v2.2 contract DAG edition) of "ShengSheng · Eve of RSI".
+      hint: 'TARGET // workspace-showcase · 17 v2.2.1 Cells + Contract DAG + Shell Hook',
+      body: `Clone and cold-boot the 17-cell reference production workspace (workspace-showcase, ASC 2.0 · v2.2.1) of "ShengSheng · Eve of RSI".
 
 [Reference Paths]
 - Branch Guide: ${REPO}/blob/workspace-showcase/README.en.md
@@ -522,12 +524,12 @@ const PROMPTS = {
 [Steps]
 1. NEVER clone a permanent workspace into temp, a chat date folder (e.g. Documents/Codex/YYYY-MM-DD/), or outputs/! Confirm a fixed permanent root first (Windows: D:\\ASC or %USERPROFILE%\\ASC; macOS/Linux: ~/ASC), then run:
    git clone -b workspace-showcase --single-branch ${REPO}.git <permanent-root>
-2. Execute node maintenance/bootstrap-showcase.mjs inside that permanent root, then run node heartbeat.mjs graph to verify zero cycles, zero transitive triangles, and clean contract ports across all cells.
+2. Execute node maintenance/bootstrap-showcase.mjs inside that permanent root, then run node heartbeat.mjs graph to verify zero cycles, zero transitive triangles, and clean contract ports across all 17 cells.
 3. Wire hooks/asc-hook.mjs into my harness (Antigravity / Codex / Claude Code) and run node maintenance/verify-rule-recovery.mjs "<Your Harness>" "<Your Model>" to verify lock-crash recovery and single-rule retraction.`
     },
     author: {
-      hint: 'TARGET // creator/AUTHORING.md + examples/',
-      body: `Package a complex workflow from my project into a portable, thin-entry ASC 2.0 self-growing skill cell.
+      hint: 'TARGET // v2.2.1 · creator/AUTHORING.md + examples/',
+      body: `Package a complex workflow from my project into a portable, thin-entry ASC 2.0 (v2.2.1) self-growing skill cell with versioned contract ports.
 
 [Reference Paths]
 - Authoring Contract: ${REPO}/blob/main/creator/AUTHORING.md
@@ -539,8 +541,8 @@ const PROMPTS = {
 2. Add verify/test gates excluding .env secrets, pack via skills-creat into a permanent ASC workspace, and confirm cross-process resume.`
     },
     topology: {
-      hint: 'TARGET // v2.2 Contract DAG · cell/lib/topology.mjs + cell/lib/resolve.mjs',
-      body: `Audit and decouple cross-skill dependencies in my ASC 2.0 v2.2 workspace so multi-cell pipelines compose without over-linking.
+      hint: 'TARGET // v2.2.1 Contract DAG · cell/lib/topology.mjs + cell/lib/resolve.mjs',
+      body: `Audit and decouple cross-skill dependencies in my ASC 2.0 (v2.2.1) workspace so multi-cell pipelines compose without over-linking.
 
 [Reference Paths]
 - Formal Contract & Topology Spec: ${REPO}/blob/main/SPEC.en.md
@@ -557,7 +559,7 @@ const PROMPTS = {
 };
 
 const SHOWCASE_CELLS = [
-  { id: '01 · CREATOR', cat: 'meta', name: 'skills-creat', href: `${REPO}/tree/workspace-showcase/showcase-suites/skills-creat`, zh: '造细胞的母细胞，内置 check-host 跨宿主多发现根去重与 17 文件 v2.2（ensure/compact/contract/resolve）完整母版。', en: 'Creator cell with check-host multi-root deduplication and the full 17-file v2.2 (ensure/compact/contract/resolve) template.' },
+  { id: '01 · CREATOR', cat: 'meta', name: 'skills-creat', href: `${REPO}/tree/workspace-showcase/showcase-suites/skills-creat`, zh: '造细胞的母细胞，内置 check-host 跨宿主多发现根去重与 17 文件 v2.2.1（ensure/compact/contract/resolve）完整母版。', en: 'Creator cell with check-host multi-root deduplication and the full 17-file v2.2.1 (ensure/compact/contract/resolve) template.' },
   { id: '02 · EVOLUTION', cat: 'meta', name: 'no-negative-echo', href: 'https://github.com/yuxuan6426/no-negative-echo', zh: 'OKF 经验 → 规则门禁启用 → 锁冲突自愈 → 单条撤回的演进标杆。', en: 'Benchmark cell for OKF → gated rule promotion → crash recovery → single-rule retract.' },
   { id: '03 · SHARING', cat: 'meta', name: 'agent-letters', href: 'https://github.com/yuxuan6426/agent-letters', zh: '联动 <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a>，把工程排障外溢为公开期刊与案例包。', en: 'Paired with <a href="https://letters.yuxuan.wiki" target="_blank" rel="noreferrer">letters.yuxuan.wiki</a> to publish engineering postmortems & case bundles.' },
   { id: '04 · BLUEPRINT SVG', cat: 'meta', cls: 'tile-signal', name: 'blueprint-figure-svg', href: `${REPO}/tree/workspace-showcase/showcase-suites/blueprint-figure-svg`, zh: '纯矢量瑞士蓝图制图细胞（Lint + 2× 渲染验收），画出了本页全部图纸。', en: 'Pure-vector Swiss blueprint SVG cell (lint + 2× render gates)—author of this page’s figures.' },
@@ -572,7 +574,8 @@ const SHOWCASE_CELLS = [
   { id: '13 · MEDIA BREAKDOWN', cat: 'media', name: 'media-evidence', href: `${REPO}/tree/workspace-showcase/showcase-suites/media-evidence`, zh: '参考媒体与本地视频拆解细胞，交付带精确时间码与来源核验的镜头清单。', en: 'Reference media & video breakdown delivering timecoded shot sheets and sourced specs.' },
   { id: '14 · VOICE & SUBS', cat: 'media', name: 'video-voice', href: `${REPO}/tree/workspace-showcase/showcase-suites/video-voice`, zh: '旁白清单与语音时间戳合成细胞，输出 WAV、精准字幕并支持已验收缓存重放。', en: 'Narration & speech-timestamp synthesis outputting WAV, synced subtitles & cache replay.' },
   { id: '15 · VIDEO ASSEMBLY', cat: 'media', name: 'video-assembly', href: `${REPO}/tree/workspace-showcase/showcase-suites/video-assembly`, zh: '画面、旁白、配乐与字幕成片装配细胞，交付成片、时间线与解耦草稿计划。', en: 'Multitrack footage, voiceover, BGM & subtitle assembly with decoupled draft plans.' },
-  { id: '16 · EXAM PUBLISHING', cat: 'media', cls: 'tile-signal', name: 'exam-review-forge', href: `${REPO}/tree/workspace-showcase/showcase-suites/exam-review-forge`, zh: '多源课程资料到「一份两式（.docx + .pdf）」复习排版细胞，含五重离线硬门禁。', en: 'Multi-source study materials to dual-format (.docx + .pdf) review packs with 5 offline gates.' }
+  { id: '16 · DOC TYPESET', cat: 'media', cls: 'tile-signal', name: 'gemini-doc-typeset', href: `${REPO}/tree/workspace-showcase/showcase-suites/gemini-doc-typeset`, zh: '独立多文体 Gemini 一份两式（.docx + .pdf）排版封装原子细胞（讲义/论文/项目方案/通用），导出 asc.doc.gemini-typeset-pack@1。', en: 'Standalone multi-preset Gemini dual-format (.docx + .pdf) typesetting cell (handout/paper/spec/general), exporting asc.doc.gemini-typeset-pack@1.' },
+  { id: '17 · EXAM PUBLISHING', cat: 'media', cls: 'tile-signal', name: 'exam-review-forge', href: `${REPO}/tree/workspace-showcase/showcase-suites/exam-review-forge`, zh: '多源课程资料复习流水线细胞，经 asc.doc.gemini-typeset-pack@1 与 gemini-doc-typeset 契约解耦。', en: 'Multi-source study materials pipeline decoupled via asc.doc.gemini-typeset-pack@1 from gemini-doc-typeset.' }
 ];
 
 const urlParams = new URLSearchParams(window.location.search);
