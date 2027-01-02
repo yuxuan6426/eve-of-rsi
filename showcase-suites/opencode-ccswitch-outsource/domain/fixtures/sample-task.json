@@ -1,0 +1,16 @@
+{
+  "name": "sample-ccswitch-outsource",
+  "model": "stepcanvas/step-canvas-internal",
+  "concurrency": 2,
+  "autoApprove": true,
+  "items": [
+    {
+      "id": "item-01",
+      "prompt": "Summarize the attached museum label and verify GB/T 30240 compliance."
+    },
+    {
+      "id": "item-02",
+      "prompt": "Extract bilingual terminology candidates from the exhibition panel."
+    }
+  ]
+}
